@@ -1,0 +1,10 @@
+werk/*
+!werk/.gitkeep
+resultaten/cgmes/
+__pycache__/
+*.pyc
+opbouw/casus/
+opbouw/esdl_klaar/
+opbouw/bronnen/tegels/
+opbouw/bronnen/buurten.gpkg*
+.DS_Store

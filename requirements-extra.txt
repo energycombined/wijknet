@@ -1,0 +1,8 @@
+# alleen voor voorbeelden/ (pypsa, highspy) en opbouw/ (de rest)
+pypsa
+highspy
+scipy
+shapely
+pyproj
+duckdb
+power-grid-model

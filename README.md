@@ -1,0 +1,49 @@
+# wijknet
+
+**Zon op elk dak, van het gas af: wat kan het net in jouw buurt aan?**
+
+Zes buurten in Leiden als doorrekenbaar elektriciteitsnet, gebouwd uit open data. Per buurt een 10 kV-ring met wijktrafo's, de woningen erachter, en een winter- en een zomerweek met kwartierwaarden. Klaar in ESDL en CGMES, met gereedschap om zon, warmtepompen, laadpalen of een batterij toe te voegen en binnen tien seconden te zien wat dat doet.
+
+![De zes buurten rond onderstation Leiden Noord](casussen/overzicht_kaart.png)
+
+## In drie stappen aan de slag
+
+```bash
+git clone https://github.com/energycombined/wijknet && cd wijknet
+pip install -r requirements.txt
+python3 gereedschap/reken.py casussen/noorderkwartier/esdl/noorderkwartier_net_winter.esdl --naam proef
+```
+
+Werk je met een AI-assistent? Geef hem de **[startprompt](STARTPROMPT.md)**. De assistent leest dan zelf [AGENTS.md](AGENTS.md).
+
+## De workshop
+
+Elke tafel krijgt één buurt en geeft na 30 minuten een advies aan de wethouder: [de opdracht](docs/opdracht.md). Dia's: [presentatie/](presentatie/).
+
+## De zes buurten
+
+Zie [casussen/overzicht.md](casussen/overzicht.md). Elke buurt heeft een eigen map met een README, een kaart, de uitkomsten voor nu, en de bestanden.
+
+## Wat staat waar
+
+| Map | Inhoud |
+|---|---|
+| [`casussen/`](casussen/) | per buurt: ESDL, CGMES, kaart, uitkomsten |
+| [`onderstation/`](onderstation/) | de zes ringen samen |
+| [`gereedschap/`](gereedschap/) | `reken.py`, `voeg_toe.py`, `vergelijk.py`, `esdl_naar_cgmes.py` |
+| [`voorbeelden/`](voorbeelden/) | PyPSA en ETM op dezelfde data |
+| [`docs/`](docs/) | opdracht, data, ESDL en CGMES, valkuilen, modellen, een nieuwe casus toevoegen |
+| [`opbouw/`](opbouw/) | hoe alles uit open data is gebouwd, met 23 controles per buurt |
+| [`resultaten/`](resultaten/) | hier komen de uitkomsten van `reken.py` |
+
+## Wat is echt
+
+De trafo's (capaciteit en gemeten piek), de woningen en de ligging van de kabels zijn echt. Welke trafo's samen een ring vormen, het kabeltype en de vraag per woning zijn aannames. De buurtprofielen zijn deels gemeten en deels berekend. Lees [docs/data.md](docs/data.md) voordat je een uitkomst gebruikt.
+
+Het laagspanningsnet in de straat is niet doorgerekend. Uitkomsten zijn een orde van grootte, geen netstudie.
+
+## Bronnen
+
+Liander (trafo's, kabelligging) · gezamenlijke netbeheerders via EDSN (gebiedsprofielen), met dank aan de documentatie van [Zenmo](https://github.com/Zenmo/gebiedsprofielen) · Kadaster (BAG) · CBS (buurtgrenzen) · OpenStreetMap-bijdragers (onderstation, kaartondergrond) · Europese Commissie, JRC (PVGIS). Details en licenties: [opbouw/BRONNEN.md](opbouw/BRONNEN.md).
+
+Gemaakt door Thomas van Dijk en Joep van Genuchten (TNO) voor een workshop over AI en open energiedata, 1 december 2026.

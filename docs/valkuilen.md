@@ -1,0 +1,20 @@
+# Valkuilen
+
+Fouten die we bij het bouwen zelf maakten of tegenkwamen. Een model rekent ze allemaal zonder klagen door.
+
+1. **Eenheden.** Een zonprofiel stond een factor duizend te klein in een eerder bestand. Niemand zag het, want "één paneel doet weinig" klonk plausibel.
+2. **De verkeerde week.** De eerste week van december leek een goede wintertoets. Het koudste uur van het jaar gaf 1,7 keer zoveel warmtepompvraag.
+3. **Te veel woningen op een trafo.** In Groenoord hingen 1.492 woningen aan vijf trafo's, tot de kabelligging liet zien dat tweederde elders aan hangt. De conclusie "Groenoord loopt het eerst vol" verdween.
+4. **Een piek zonder datum.** De gemeten trafopiek leek een winterpiek. De datum erbij was 30 juni.
+5. **Gemeten of berekend.** Het buurtprofiel ziet eruit als een meting. Voor kleinverbruik is alleen het jaartotaal gemeten.
+6. **Rekennauwkeurigheid.** Een loadflow die "geconvergeerd" meldt kan er per knoop 5 kW naast zitten als de tolerantie ruim staat. Wij rekenen met 1e-7.
+7. **Nominale spanning.** ESDL kent geen nominale trafospanning. 10 in plaats van 10,5 kV gaf 5% te hoge spanning.
+8. **Zomertijd.** Het profiel staat in kloktijd: in oktober vier dubbele kwartieren, in maart een gat.
+9. **Een batterij tegen kou.** Een tweeuursbatterij haalt een trafo niet onder zijn grens als de overbelasting een hele koude dag duurt.
+10. **Geldig is niet waar.** Een bestand dat door het schema komt kan nog steeds onzin bevatten.
+
+## Wat helpt
+
+- Twee rekenkernen naast elkaar (PowSyBl en power-grid-model).
+- Elk bestand teruglezen en de som vergelijken met de bron.
+- Bij elke uitkomst de vraag: is dit een orde van grootte die kan?

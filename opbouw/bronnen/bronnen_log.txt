@@ -1,0 +1,13 @@
+onderstation in OSM: 50/10kV Leiden Noord (52.16755, 4.49317), spanning 50000;10000; afwijking van configuratie 0 m
+Noorderkwartier: 35040 kwartieren stroom, 1 wijk(en), buurtcode BU05460301
+Groenoord: 35040 kwartieren stroom, 1 wijk(en), buurtcode BU05460300
+Slaaghwijk: 35040 kwartieren stroom, 1 wijk(en), buurtcode BU05460800
+Marewijk: 35040 kwartieren stroom, 1 wijk(en), buurtcode BU05460101
+De Camp: 35040 kwartieren stroom, 1 wijk(en), buurtcode BU05460100
+Stationskwartier: 35040 kwartieren stroom, 1 wijk(en), buurtcode BU05460200
+BAG Noorderkwartier: 5105 rijen in de omhullende, 4989 unieke verblijfsobjecten
+BAG Groenoord: 3939 rijen in de omhullende, 3866 unieke verblijfsobjecten
+BAG Slaaghwijk: 3622 rijen in de omhullende, 3561 unieke verblijfsobjecten
+BAG Marewijk: 2846 rijen in de omhullende, 2780 unieke verblijfsobjecten
+BAG De Camp: 1284 rijen in de omhullende, 1260 unieke verblijfsobjecten
+BAG Stationskwartier: 4858 rijen in de omhullende, 4754 unieke verblijfsobjecten

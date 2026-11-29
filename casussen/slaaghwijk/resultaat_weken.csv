@@ -1,0 +1,9 @@
+buurt,week,scenario,ring_max_mw,ring_min_mw,max_trafo_pct,trafos_boven_100,max_kabel_pct,spanning_min_pu,spanning_max_pu,kwartieren_teruglevering
+Slaaghwijk,winter,nu,2.312,0.692,88.702,0,16.455,0.977,0.998,0
+Slaaghwijk,winter,1 paneel per woning,2.312,0.692,88.702,0,16.455,0.977,0.998,0
+Slaaghwijk,winter,10 panelen per woning,2.312,-1.735,90.041,0,16.455,0.977,1.011,69
+Slaaghwijk,winter,warmtepomp in elke woning,3.355,1.107,100.898,2,24.192,0.976,0.997,0
+Slaaghwijk,zomer,nu,1.677,0.498,64.869,0,11.905,0.984,0.999,0
+Slaaghwijk,zomer,1 paneel per woning,1.555,0.108,64.869,0,11.004,0.984,1.0,0
+Slaaghwijk,zomer,10 panelen per woning,1.555,-4.773,199.544,11,40.004,0.985,1.028,300
+Slaaghwijk,zomer,warmtepomp in elke woning,1.768,0.516,64.869,0,12.417,0.984,0.999,0

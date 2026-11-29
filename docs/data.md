@@ -1,0 +1,48 @@
+# Wat is gemeten, wat berekend, wat een aanname
+
+Lees dit voordat je een uitkomst presenteert.
+
+## Per gegeven
+
+| Gegeven | Bron | Soort | Toelichting |
+|---|---|---|---|
+| Wijktrafo: plek, capaciteit (kVA) | Liander, Netbewust publiek laden 2026-01 | Register | |
+| Wijktrafo: hoogste belasting (kW) | idem | **Gemeten** | Eén piekwaarde per trafo met datum. In deze buurten bijna altijd 30 juni 2025: mogelijk een zomerpiek door zon, geen winteravond. |
+| Ligging laag- en middenspanningskabels, stations | Liander Open Data Elektra (ArcGIS, CC-BY 4.0) | Register | Alleen de ligging. Geen kabeltype, geen schakelstand, geen huisaansluiting. |
+| Woningen: adres, oppervlak, bouwjaar | BAG via PDOK | Register | |
+| Buurtgrenzen | CBS wijk- en buurtkaart 2025 | Register | |
+| Onderstation: plek en naam | OpenStreetMap | Register | Capaciteit 2 x 20 MVA is een aanname. |
+| Stroom per buurt per kwartier | Energiegebiedsprofielen (netbeheerders, EDSN) | **Deels gemeten, deels berekend** | Zie hieronder. |
+| Gas per buurt per uur | idem | **Deels gemeten, deels berekend** | Zie hieronder. |
+| Zonopbrengst per uur | PVGIS 5.3, weerjaar 2023 | Berekend | Ander weerjaar dan de profielen. |
+| Welke trafo's samen een ring vormen, netopening | wij | **Aanname** | De route tussen twee trafo's volgt wel echte kabels. |
+| Kabeltype en impedantie, trafo-impedantie | wij | **Aanname** | 3x240 Al, uk 4%. |
+| Welke woning aan welke trafo | wij, uit de kabelligging | **Afgeleid** | Kortste weg over de laagspanningskabels, alsof alles doorverbonden is. |
+| Vraag per trafo per kwartier | wij | **Afgeleid** | Gemeten trafopiek maal de vorm van het buurtprofiel. |
+| Vraag per woning | wij | **Aanname** | Trafovraag gedeeld door het aantal woningen. Geen meting. |
+| Warmtepomp per woning | wij | **Aanname** | Gas van de buurt x 8,79 kWh/m3 x 0,9 / COP 2,5, gelijk verdeeld. |
+
+## De gebiedsprofielen: wat is gemeten en wat niet
+
+De buurtreeks is de som van twee delen die in de data niet te scheiden zijn:
+
+- **Grootverbruik is gemeten.** Dat is telemetrie van de netbeheerder, per kwartier.
+- **Kleinverbruik is berekend, met een gemeten jaartotaal.** Per aansluiting is het jaarverbruik bekend uit de eigen meterstanden. Dat wordt over de kwartieren verdeeld met een profiel per netgebied, dat elke dag wordt bepaald uit een steekproef van slimme meters. De *hoeveelheid* per buurt is dus echt; de *vorm* over de dag is die van de regio, niet van de buurt.
+
+Wat je er dus wel en niet mee kunt:
+
+| Wel | Niet |
+|---|---|
+| Jaarverbruik en seizoenspatroon van een buurt | De echte piek van een woonbuurt op een koude avond |
+| Het weer van dat jaar (koude week, zonnige week) | Verschillen in dagritme tussen woonbuurten |
+| Buurten met veel bedrijven: daar is het grootste deel gemeten | |
+
+Echte pieken zijn scherper dan dit profiel. Daarom schalen we de vorm naar de gemeten trafopiek.
+
+Een bekende fout: grootverbruik gas ligt in veel buurten vóór 1 juni 2026 een factor tien of meer te hoog. Leiden is gekozen omdat dat hier het minst speelt.
+
+Achtergrond: [Zenmo, docs/bron.md](https://github.com/Zenmo/gebiedsprofielen/blob/main/docs/bron.md).
+
+## Woningen buiten de casus
+
+Niet elke woning in een buurt hangt aan een trafo waar open meetdata van is. Van de 10.240 woningen in de zes buurten zitten er 7.750 in de casussen. De rest hangt via de kabel aan een ander station en is weggelaten. In Groenoord is dat tweederde.

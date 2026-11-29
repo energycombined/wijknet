@@ -1,0 +1,6 @@
+# nodig om te rekenen (gereedschap/)
+pypowsybl>=1.17
+pyesdl
+numpy
+pandas
+matplotlib

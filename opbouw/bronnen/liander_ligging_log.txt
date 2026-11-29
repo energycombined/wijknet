@@ -1,0 +1,9 @@
+Bron: https://services1.arcgis.com/v6W5HAVrpgSg3vts/arcgis/rest/services/Liander_Open_Data_Elektra/FeatureServer
+Feature Service met het hoofdnet Laagspanning, Middenspanning en Elektra Stations van Liander, aangevuld met Hoogspanning (deels van Liander, deels van TenneT).
+Licentie volgens ArcGIS-item: CC-BY 4.0, eigenaar data_Alliander
+Opgehaald: 2026-11-29 08:40
+ls_kabel: 5197 objecten (laag 112)
+ms_kabel: 1833 objecten (laag 424)
+ms_station: 217 objecten (laag 642)
+ls_station: 118 objecten (laag 643)
+hs_station: 12 objecten (laag 641)

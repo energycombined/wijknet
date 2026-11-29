@@ -1,0 +1,65 @@
+# Voor AI-assistenten
+
+Lees dit helemaal voordat je iets doet. Het is kort.
+
+## Wat dit is
+
+Zes buurten in Leiden, elk als een 10 kV-ring met wijktrafo's aan onderstation Leiden Noord. Per buurt staat het net klaar in ESDL en CGMES, voor een winterweek (5 tot en met 11 januari 2026) en een zomerweek (1 tot en met 7 juni 2026), met kwartierwaarden. Het doel: assets toevoegen en zien wat dat doet met de trafo's.
+
+## Waar wat staat
+
+| Pad | Inhoud |
+|---|---|
+| `casussen/<buurt>/README.md` | feiten over de buurt: trafo's, woningen, uitkomsten nu |
+| `casussen/<buurt>/esdl/` | ESDL-bestanden, zie "Welke variant" |
+| `casussen/<buurt>/net.json` | hetzelfde net als platte JSON (stations, kabellengtes, routes) |
+| `gereedschap/reken.py` | rekent een ESDL door: loadflow per kwartier over de week |
+| `gereedschap/voeg_toe.py` | voegt zon, warmtepompen, laadpalen, batterij of een eigen profiel toe |
+| `gereedschap/vergelijk.py` | zet alle uitkomsten in `resultaten/` naast elkaar |
+| `gereedschap/esdl_naar_cgmes.py` | de vertaling ESDL naar CGMES die `reken.py` gebruikt |
+| `docs/data.md` | per gegeven: gemeten, berekend of aanname |
+| `docs/valkuilen.md` | fouten die we zelf maakten |
+| `opbouw/` | hoe alles uit open data is gebouwd; niet nodig om mee te rekenen |
+
+## Commando's
+
+```bash
+pip install -r requirements.txt          # voor voorbeelden/ en opbouw/ ook: -r requirements-extra.txt
+python3 gereedschap/reken.py casussen/noorderkwartier/esdl/noorderkwartier_net_winter.esdl --naam tafel1
+python3 gereedschap/voeg_toe.py IN.esdl UIT.esdl --trafo S05 --zon-kwp 200
+python3 gereedschap/voeg_toe.py IN.esdl UIT.esdl --trafo alle --warmtepompen 500
+python3 gereedschap/voeg_toe.py IN.esdl UIT.esdl --trafo S05 --batterij-kw 250 --batterij-kwh 500 --grens 80
+python3 gereedschap/reken.py UIT.esdl --naam tafel1_met_zon
+python3 gereedschap/vergelijk.py
+```
+
+Elke run van `reken.py` duurt ongeveer tien seconden en schrijft `resultaten/<naam>_<week>.json` en `.png`.
+
+## Welke variant
+
+Per buurt en per week staan er twee bestanden in `casussen/<buurt>/esdl/`:
+
+- `<buurt>_net_winter.esdl`, `_net_zomer.esdl`: per trafo één vraag. Klein en snel. **Begin hier.**
+- `<buurt>_huishoudens_verbruik_winter.esdl`, `_zomer.esdl`: elke woning apart, alleen verbruik. Gebruik dit als woningen van elkaar moeten verschillen. Alle woningen achter een trafo hebben hetzelfde profiel, dus per trafo is de uitkomst gelijk aan het net-bestand.
+
+Geen van beide bevat zon of warmtepompen: die voeg je toe.
+
+## Regels
+
+1. Reken altijd beide weken door. Warmtepompen knellen in de winter, zon in de zomer.
+2. Eenheden: profielen in watt, `capacity` van een trafo in VA, van een batterij in joule, spanning in volt, kabellengte in meter. Een profiel in kW met het label watt is de fout die we het vaakst zagen.
+3. Schrijf nooit over een bestand in `casussen/` heen. Bewaar je eigen varianten in `werk/`.
+4. Een asset telt alleen mee als het via een poort aan het net hangt (`connectedTo`) en een profiel heeft. Zonder profiel rekent `reken.py` met het opgestelde vermogen, de hele week lang, en meldt dat als aanname.
+5. Lees de regels `aanname`, `waarschuwing` en `fout` in de uitvoer van `reken.py` en geef ze door aan de gebruiker.
+6. Een trafo is "vol" boven 100% van zijn kVA. De spanning hoort tussen 0,90 en 1,10 pu te blijven.
+7. Zeg wat je niet weet. Het laagspanningsnet in de straat is niet doorgerekend; uitspraken over spanning bij woningen kun je hiermee niet doen.
+
+## Id's in de ESDL-bestanden
+
+`S01` trafo · `S01-MS` 10 kV-rail · `S01-LS` 400 V-rail · `S01-VRAAG` bestaande vraag · `K01` ringkabel · `OS-T1`, `OS-T2` onderstationstrafo's · `OS-MS-RAIL` · `NET-HS` voeding · `W-<bag-id>` woning · `NIEUW-001-S05` iets wat met `voeg_toe.py` is toegevoegd.
+
+Profielen in elk bestand: `vorm-afname` (1 = jaarpiek van de buurt), `vorm-zon` (W per Wp), `vorm-warmtepomp` (W elektrisch per woning).
+
+## Wat het model is en niet is
+
+Echt: de trafo's met capaciteit en gemeten piek, de woningen, de ligging van de kabels. Aanname: welke trafo's samen een ring vormen, de netopening, het kabeltype, dat elke woning achter een trafo hetzelfde profiel heeft. Zie `docs/data.md`. Geef uitkomsten daarom als orde van grootte, niet tot op de kilowatt.

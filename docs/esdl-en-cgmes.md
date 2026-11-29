@@ -1,0 +1,33 @@
+# ESDL en CGMES: wat staat waar
+
+Hetzelfde net staat klaar in twee talen.
+
+| | ESDL | CIM / CGMES 3.0 |
+|---|---|---|
+| Van | TNO | IEC 61970/61968, ENTSO-E |
+| Beschrijft | een heel energiesysteem: alle dragers, ligging, profielen, kosten | een elektriciteitsnet voor netberekeningen |
+| In ons bestand | trafo's en ringkabels met ligging, woningen met adres, zonnepanelen en warmtepompen, kwartierprofielen | stations, kabels en trafo's met impedantie (EQ), de belasting op één moment (SSH), knooppunten (TP), uitkomst loadflow (SV) |
+| Niet in ons bestand | impedanties (staan in `.electrical.json` ernaast) | woningen, profielen over de tijd, ligging |
+
+## Bestanden per buurt en week
+
+| Bestand | Inhoud | Gebruik |
+|---|---|---|
+| `_net_` | per trafo één vraag, geen zon of warmtepomp | begin hier |
+| `_huishoudens_verbruik_` | elke woning apart, alleen verbruik | per woning aanpassen, op de kaart bekijken |
+
+Scenario's maak je zelf met `gereedschap/voeg_toe.py`. Kant-en-klare scenariobestanden (elke woning een paneel, elke woning een warmtepomp, en varianten voor ESSIM) staan niet in de repo; ze komen uit `opbouw/herbouw.py`.
+
+## Waarom per trafo samengevoegd, en wanneer per woning
+
+Beide bestaan. Samengevoegd is de standaard, om drie redenen:
+
+1. **Er is geen meting per woning.** De vraag per woning is de trafovraag gedeeld door het aantal woningen. Duizend woningen met hetzelfde profiel geven per trafo exact dezelfde uitkomst als één opgetelde vraag.
+2. **Het laagspanningsnet wordt niet doorgerekend.** De berekening houdt op bij de 400 V-rail van de trafo. Waar een woning in de straat zit maakt voor de uitkomst dus niet uit.
+3. **Snelheid.** Een `_net_`-bestand heeft ongeveer 70 assets, een `_huishoudens_`-bestand 500 tot 2.800. MapEditor en ESSIM worden daar traag van.
+
+Per woning is zinvol zodra woningen van elkaar gaan verschillen: een deel van de straat krijgt zon, alleen woningen van voor 1950 een warmtepomp, of vraag naar oppervlak uit de BAG (`woningen.csv` heeft oppervlak en bouwjaar). `reken.py` leest beide soorten bestanden en telt zelf op per trafo.
+
+## Vertalen
+
+`gereedschap/esdl_naar_cgmes.py` zet elk ESDL-bestand om naar CGMES. Het volgt de poorten, niet de namen. Wat ESDL niet heeft (impedantie, blindvermogen) komt uit het zijbestand of uit standaardwaarden, en elke aanname staat in het rapport. Niet gedekt: schakelaars, trapstanden, driewikkelingstrafo's. Het CGMES is niet gevalideerd tegen de officiële regels.

@@ -1,0 +1,12 @@
+# wijknet
+
+> Zes buurten in Leiden als doorrekenbaar elektriciteitsnet (ESDL en CGMES), gebouwd uit open data, met gereedschap om assets toe te voegen en per kwartier een loadflow te draaien.
+
+- [AGENTS.md](AGENTS.md): regels en commando's voor AI-assistenten. Begin hier.
+- [STARTPROMPT.md](STARTPROMPT.md): de gezamenlijke startprompt voor de workshop.
+- [casussen/overzicht.md](casussen/overzicht.md): de zes buurten in een tabel.
+- [docs/data.md](docs/data.md): per gegeven of het gemeten, berekend of een aanname is.
+- [docs/esdl-en-cgmes.md](docs/esdl-en-cgmes.md): wat er in welk bestand staat.
+- [docs/valkuilen.md](docs/valkuilen.md): fouten die we zelf maakten.
+- [docs/modellen.md](docs/modellen.md): PowSyBl, power-grid-model, PyPSA, ETM, ESSIM.
+- [docs/nieuwe-casus.md](docs/nieuwe-casus.md): een andere stad of buurt toevoegen.
