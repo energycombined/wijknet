@@ -90,7 +90,7 @@ def voeg_samen(inz, week, uit):
         nieuw = []
         for a in list(ar.asset):
             g = a.geometry
-            if a.id not in nu_ids and isinstance(g, esdl.Point): nieuw.append(dict(soort=type(a).__name__, naam=a.name, lat=g.lat, lon=g.lon, kw=(getattr(a, "power", 0) or getattr(a, "maxChargeRate", 0) or 0) / 1000))
+            if a.id not in nu_ids and isinstance(g, esdl.Point): nieuw.append(dict(soort=type(a).__name__, naam=a.name or "", kwh=(getattr(a, "capacity", 0) or 0) / 3.6e6 if isinstance(a, esdl.Battery) else 0, lat=g.lat, lon=g.lon, kw=(getattr(a, "power", 0) or getattr(a, "maxChargeRate", 0) or 0) / 1000))
             a.id = pre + a.id
             for q in a.port:
                 q.id = pre + (q.id or ""); 
@@ -139,6 +139,59 @@ def kaart(info, kpi_w):
     H += [Line2D([], [], marker=m, ls="", color=c, markersize=8, label=f"toegevoegd: {n}") for n, c, m in SOORT.values()]
     ax.legend(handles=H, loc="lower left", fontsize=8, frameon=True, framealpha=.9); ax.set_aspect("equal"); ax.axis("off"); fig.tight_layout()
     return png(fig), lijst
+
+def kosten():
+    K = dict(warmtepomp_lucht=12000, zonnepanelen=1100, laadpaal=2000, batterij=400, trafo_verzwaren=150, stroom=0.25, gas=1.30)
+    try:
+        import csv
+        for r in csv.DictReader(open(os.path.join(HIER, "voorbeelden", "kosten.csv"))): K[r["post"]] = float(r["waarde"])
+    except Exception: pass
+    return K
+JAAR = dict(winter=7.5, zonnig=44.5)          # zo vaak telt elke week mee in een jaar (gewogen op het gasverbruik; aanname)
+
+def plannen(basis, laatste, info):
+    """Per buurt met een inzending: de twee weken voor en na, wat er is veranderd en wat het ongeveer kost."""
+    import matplotlib.pyplot as plt
+    K = kosten(); eu = lambda v: "€ " + f"{v:,.0f}".replace(",", "."); blokken = ""
+    for i, b in enumerate(BUURTEN):
+        sub = {w: laatste.get((b, w)) for w in WEKEN}
+        if not any(sub.values()): continue
+        fig, axs = plt.subplots(1, 2, figsize=(9.2, 2.7), sharey=True); regels = []; inv = []; jaar = []; verz = {}
+        for ax, (w, titel) in zip(axs, WEKEN.items()):
+            nu = basis[("nu", b, w)]; pl = sub[w]; t = np.arange(len(nu["voeding_mw"])) / 96
+            ax.plot(t, nu["voeding_mw"], color="#9aa3ad", lw=1.3, label="nu"); ax.axhline(0, color="k", lw=.5)
+            if pl is not None and len(pl["voeding_mw"]) == len(nu["voeding_mw"]): ax.plot(t, pl["voeding_mw"], color=KLEUR[i], lw=1.8, label="met het plan")
+            ax.set_title(titel.split(" 2")[0].split(" 5")[0] + ("" if pl else " (niet ingeleverd)"), fontsize=10, loc="left"); ax.set_xlim(0, 7); ax.set_xticks([d + .5 for d in range(7)]); ax.set_xticklabels(["ma", "di", "wo", "do", "vr", "za", "zo"]); ax.tick_params(axis="x", length=0); ax.spines[["top", "right"]].set_visible(False)
+            if pl is None: continue
+            vn, vp = vol(nu), vol(pl); regels.append(f"{w}: piek {nu['voeding_max_mw']:.2f} → <b>{pl['voeding_max_mw']:.2f} MW</b>, laagste {nu['voeding_min_mw']:.2f} → {pl['voeding_min_mw']:.2f} MW, wijktrafo's boven 100%: {vn} → <b>{vp}</b>")
+            for k_ in wijk(pl): verz[k_] = max(verz.get(k_, 0), (pl["trafo_max_pct"][k_] - 100) / 100 * pl["trafo_mva"][k_] * 1000)
+            jaar.append(("stroom", (sum(pl["voeding_mw"]) - sum(nu["voeding_mw"])) * 0.25 * 1000 * JAAR[w] * K["stroom"])); jaar.append(("gas", -float(pl.get("gas_vermeden_m3", 0)) * JAAR[w] * K["gas"]))
+        axs[0].set_ylabel("MW op de voeding"); h_, l_ = axs[0].get_legend_handles_labels(); h2, l2 = axs[1].get_legend_handles_labels(); H_ = dict(zip(l_ + l2, h_ + h2))
+        fig.legend(H_.values(), H_.keys(), fontsize=8, frameon=False, loc="upper right", ncol=2); fig.tight_layout(rect=(0, 0, 1, 0.93)); beeld = png(fig)
+        d = next((x for x in info if x["buurt"] == b), None) if info else None; nieuw = d["nieuw"] if d and d["ingeleverd"] else None
+        gnu = float(basis[("alles", b, "winter")].get("gas_vermeden_m3", 0)) if ("alles", b, "winter") in basis else 0; won = sum(1 for _ in [0])  # plaatshouder
+        try: won = sum(st["woningen"] for st in json.load(open(f"{HIER}/casussen/{slug(b)}/net.json"))["stations"])
+        except Exception: won = 0
+        gv = float(sub["winter"].get("gas_vermeden_m3", 0)) if sub["winter"] else 0; nwp = round(gv / gnu * won) if gnu else 0; wat = []
+        if nwp: wat.append(f"{nwp} van de {won} woningen een warmtepomp ({gv / gnu * 100:.0f}% van het gas weg)"); inv.append(("warmtepompen", nwp * K["warmtepomp_lucht"]))
+        if nieuw is not None:
+            kwp = sum(a["kw"] for a in nieuw if a["soort"] == "PVInstallation"); lp = sum(int(m.group(1)) if (m := re.match(r"(\d+) laadpalen", a["naam"])) else round(a["kw"] / 11) for a in nieuw if a["soort"] == "EVChargingStation")
+            bk = sum(a["kwh"] for a in nieuw if a["soort"] == "Battery"); bkw = sum(a["kw"] for a in nieuw if a["soort"] == "Battery"); ov = [a for a in nieuw if a["soort"] not in ("PVInstallation", "EVChargingStation", "Battery", "HeatPump")]
+            if kwp: wat.append(f"{kwp:,.0f} kWp zon".replace(",", ".")); inv.append(("zonnepanelen", kwp * K["zonnepanelen"]))
+            if lp: wat.append(f"{lp} laadpalen"); inv.append(("laadpalen", lp * K["laadpaal"]))
+            if bk: wat.append(f"batterijen: {bkw:,.0f} kW / {bk:,.0f} kWh".replace(",", ".")); inv.append(("batterijen", bk * K["batterij"]))
+            if ov: wat.append(f"{len(ov)} andere assets ({', '.join(sorted({a['soort'] for a in ov}))}): niet in de kosten")
+            if not wat: wat.append("niets toegevoegd ten opzichte van nu")
+        else: wat.append("<span style='color:#9aa3ad'>het .esdl-bestand is niet mee ingeleverd: zon, laadpalen en batterijen zijn niet te zien en zitten niet in de kosten</span>")
+        nodig = sum(v for v in verz.values() if v > 0)
+        if nodig > 0: inv.append((f"verzwaren van {sum(v > 0 for v in verz.values())} wijktrafo's die nog boven 100% zitten ({nodig:,.0f} kVA)".replace(",", "."), nodig * K["trafo_verzwaren"]))
+        js = {}
+        for n_, v in jaar: js[n_] = js.get(n_, 0) + v
+        rijen = "".join(f"<tr><td>{html.escape(n_)}</td><td style='text-align:right'>{eu(v)}</td></tr>" for n_, v in inv) + f"<tr><td><b>investering samen</b></td><td style='text-align:right'><b>{eu(sum(v for _, v in inv))}</b></td></tr>"
+        rijen += f"<tr><td>stroom per jaar ({'meer' if js.get('stroom', 0) >= 0 else 'minder'})</td><td style='text-align:right'>{eu(abs(js.get('stroom', 0)))}</td></tr><tr><td>gas per jaar (minder)</td><td style='text-align:right'>{eu(abs(js.get('gas', 0)))}</td></tr>"
+        wie = (sub["winter"] or sub["zonnig"])["naam"]
+        blokken += f'<div class="plan" style="border-left:8px solid {KLEUR[i]}"><div><h3>{i+1} {b} <span>{html.escape(str(wie))}</span></h3><p><b>Wat is veranderd</b><br>{"<br>".join(wat)}</p><p style="font-size:13px">{"<br>".join(regels)}</p></div><div><table>{rijen}</table><p class="klein">Kosten zijn aannames uit voorbeelden/kosten.csv. Jaarbedragen: de twee weken gewogen tot een jaar.</p></div><div><img src="{beeld}"></div></div>'
+    return blokken or '<div class="onder"><div class="kaart" style="padding:16px">Nog geen plannen ingeleverd.</div></div>'
 
 def png(fig):
     import matplotlib.pyplot as plt
@@ -190,17 +243,20 @@ def bouw(inz, uit):
         tab2 = f'<div class="onder" style="grid-template-columns:1.5fr 1fr"><div class="kaart"><img src="{kaartbeeld}"></div><div class="kaart"><h3 style="margin:8px 8px 4px">Eén ESDL voor het hele onderstation</h3><p style="margin:0 8px 10px;font-size:14px">De zes buurten zijn samengevoegd tot één energiesysteem, met per buurt het laatst ingeleverde plan. Te openen in de ESDL MapEditor:<br><code>{html.escape(os.path.abspath(doel_w))}</code><br><code>{html.escape(os.path.abspath(doel_z))}</code></p><table><tr><th>buurt</th><th>ingeleverd bestand</th><th>toegevoegd</th></tr>{rij2}</table></div></div>'
     except Exception as ex:
         hulp = " Installeer het ontbrekende pakket in de terminal waarin het bord draait: <code>pip3 install -r requirements.txt</code> en start het bord opnieuw." if isinstance(ex, ModuleNotFoundError) else ""
-        tab2 = f'<div class="onder"><div class="kaart" style="padding:16px">De kaart kon niet worden gemaakt: {html.escape(type(ex).__name__ + ": " + str(ex))}.{hulp}</div></div>'
+        info = None; tab2 = f'<div class="onder"><div class="kaart" style="padding:16px">De kaart kon niet worden gemaakt: {html.escape(type(ex).__name__ + ": " + str(ex))}.{hulp}</div></div>'
+    try: tab3 = plannen(basis, laatste, info)
+    except Exception as ex: tab3 = f'<div class="onder"><div class="kaart" style="padding:16px">De plannen konden niet worden getoond: {html.escape(type(ex).__name__ + ": " + str(ex))}</div></div>'
     GN, GA = sum(W["gas_nu"]), sum(W["gas_act"]); gasd = "" if GN - GA < 1 else f'<span class="was">{(GN - GA) / GN * 100:.0f}% minder</span>'
     pagina = f"""<!doctype html><html lang="nl"><head><meta charset="utf-8"><title>Onderstation Leiden Noord: live</title><style>
 body{{font-family:Calibri,Arial,sans-serif;margin:0;background:#f0f3fa;color:#00030a}} header{{background:#123eb7;color:#fff;padding:14px 28px;display:flex;justify-content:space-between;align-items:baseline}} h1{{margin:0;font-size:28px}}
 .kpis{{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;padding:14px 28px 0}} .kpi{{background:#fff;border-radius:10px;padding:12px 16px}} .kpi .g{{font-size:32px;font-weight:700;color:#123eb7}} .kpi .l{{font-size:14px;color:#5b6475}} .was{{font-size:15px;color:#f57118;margin-left:8px;font-weight:400}}
 .rij{{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:14px 28px 0}} .kaart{{background:#fff;border-radius:10px;padding:8px}} .kaart img{{width:100%}}
 .tegels{{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;padding:14px 28px 0}} .tegel{{background:#fff;border-radius:10px;padding:10px 12px;position:relative}} .nr{{position:absolute;right:12px;top:6px;font-size:26px;font-weight:700;color:#c9d0d8}} .b{{font-weight:700;font-size:17px}} .wie{{font-size:13px;color:#9aa3ad;margin:2px 0 6px}} .wie.ok{{color:#1e8e5a;font-weight:700}} .r{{font-size:13px}}
+.plannen{{padding:14px 28px 20px}} .plan{{background:#fff;border-radius:10px;padding:10px 16px;margin-bottom:12px;display:grid;grid-template-columns:1.15fr .95fr 1.5fr;gap:18px;align-items:start}} .plan h3{{margin:4px 0 6px;font-size:20px}} .plan h3 span{{font-size:13px;color:#1e8e5a;margin-left:8px}} .plan p{{margin:6px 0;font-size:14px}} .plan img{{width:100%}} .klein{{font-size:11px!important;color:#5b6475}}
 nav{{padding:10px 28px 0}} nav a{{display:inline-block;padding:7px 18px;margin-right:6px;border-radius:8px 8px 0 0;background:#dfe6f6;color:#123eb7;text-decoration:none;font-weight:700}} nav a.aan{{background:#123eb7;color:#fff}} code{{font-size:12px;word-break:break-all}}
 table{{width:100%;border-collapse:collapse;font-size:13px}} td,th{{padding:4px 8px;text-align:left;border-bottom:1px solid #e3e8f2}} th{{color:#5b6475}} .onder{{display:grid;grid-template-columns:1.25fr 1fr;gap:14px;padding:14px 28px 20px}}
 </style></head><body><header><h1>Onderstation Leiden Noord: zes buurten samen</h1><div style="text-align:right">{len(alle)} inzendingen · bijgewerkt {dt.datetime.now().strftime('%H:%M:%S')}<br><span style="font-size:13px;opacity:.85">inleveren: {html.escape(LINK)} · map: {html.escape(os.path.abspath(inz))}</span></div></header>
-<nav><a href="#bord" id="t1">Onderstation</a><a href="#kaart" id="t2">Kaart en ESDL</a></nav>
+<nav><a href="#bord" id="t1">Onderstation</a><a href="#kaart" id="t2">Kaart en ESDL</a><a href="#plannen" id="t3">Plannen per buurt</a></nav>
 <section id="bord"><div class="kpis"><div class="kpi"><div class="g">{W['act_max']:.1f} MW{d(W['act_max'], W['nu_max'])}</div><div class="l">hoogste afname in de winterweek</div></div>
 <div class="kpi"><div class="g">{-min(Z['act_min'], 0):.1f} MW{d(-min(Z['act_min'], 0), -min(Z['nu_min'], 0))}</div><div class="l">hoogste teruglevering in de zonnigste week</div></div>
 <div class="kpi"><div class="g">{sum(W['vol_act'])} van {sum(W['n'])}{d(sum(W['vol_act']), sum(W['vol_nu']))}</div><div class="l">wijktrafo's boven 100%, winterweek</div></div>
@@ -209,9 +265,9 @@ table{{width:100%;border-collapse:collapse;font-size:13px}} td,th{{padding:4px 8
 <div class="rij"><div class="kaart"><img src="{beelden['winter']}"></div><div class="kaart"><img src="{beelden['zonnig']}"></div></div>
 <div class="tegels">{tegel}</div>
 <div class="onder"><div class="kaart"><img src="{beelden['trafo']}"></div><div class="kaart"><table><tr><th>tijd</th><th>tafel</th><th>buurt</th><th>week</th><th>max MW</th><th>min MW</th><th>trafo's vol</th></tr>{rijen or '<tr><td colspan=7>Nog geen inzendingen. Het bord toont de situatie nu.</td></tr>'}</table></div></div>
-</section><section id="kaart">{tab2}</section>
+</section><section id="kaart">{tab2}</section><section id="plannen"><div class="plannen">{tab3}</div></section>
 <script>function tab(){{try{{if(location.hash)sessionStorage.setItem("tab",location.hash);else if(sessionStorage.getItem("tab"))history.replaceState(null,"",sessionStorage.getItem("tab"));}}catch(e){{}}}}
-function k(){{tab();var h=location.hash=="#kaart";document.getElementById("bord").style.display=h?"none":"block";document.getElementById("kaart").style.display=h?"block":"none";document.getElementById("t1").className=h?"":"aan";document.getElementById("t2").className=h?"aan":"";}}window.addEventListener("hashchange",k);k();setTimeout(function(){{location.reload();}},5000);</script>
+function k(){{tab();var h=["#kaart","#plannen"].indexOf(location.hash)>=0?location.hash.slice(1):"bord";["bord","kaart","plannen"].forEach(function(x,i){{document.getElementById(x).style.display=x==h?"block":"none";document.getElementById("t"+(i+1)).className=x==h?"aan":"";}});}}window.addEventListener("hashchange",k);k();setTimeout(function(){{location.reload();}},5000);</script>
 </body></html>"""
     tmp = os.path.join(uit, "bord.html.tmp"); open(tmp, "w", encoding="utf-8").write(pagina); os.replace(tmp, os.path.join(uit, "bord.html")); return len(alle)
 

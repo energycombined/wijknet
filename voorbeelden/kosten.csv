@@ -12,3 +12,5 @@ warmtenet_vast,827.91,euro per woning per jaar,,"ACM maximumtarief 2026: vaste k
 warmtenet_warmte,40.97,euro per GJ,,"ACM maximumtarief 2026: variabel tarief, incl. btw"
 gas,1.30,euro per m3,,"aanname, alleen voor de vergelijking met nu"
 rente,0.04,per jaar,,aanname
+zonnepanelen,1100,euro per kWp,25,"aanname: ongeveer 4.700 euro voor 10 panelen, geen bron nagezocht"
+laadpaal,2000,euro per stuk,15,aanname
