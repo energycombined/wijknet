@@ -2,6 +2,7 @@
 """Workshop-casussen vanaf nul opbouwen: zes buurten rond onderstation Leiden Noord.
 
     python3 herbouw.py bronnen                 # alle openbare bronnen ophalen (één keer)
+    python3 herbouw.py weer                    # straling en temperatuur van het profieljaar (KNMI Voorschoten, Open-Meteo)
     python3 herbouw.py kabels                  # ligging laag- en middenspanningskabels (Liander Open Data Elektra, ArcGIS); na bronnen
     python3 herbouw.py casus "Noorderkwartier" # net, simulatie, ESDL, CGMES, controle, plaatjes voor één buurt
     python3 herbouw.py esdl                    # alleen de ESDL-bestanden opnieuw schrijven
@@ -11,7 +12,7 @@ Nodig: pip install duckdb pandas numpy matplotlib shapely pyproj pypowsybl pyESD
 De landelijke gebiedsprofielen (twee parquetbestanden, 2,7 GB) moeten lokaal staan; map via GEBIEDSPROFIELEN_DIR.
 
 ECHT (open data):   trafo's met capaciteit en gemeten piek (Liander), woningen (BAG), buurtgrenzen (CBS),
-                    buurtprofielen (gebiedsprofielen netbeheerders), zon (PVGIS), plek onderstation (OpenStreetMap).
+                    buurtprofielen (gebiedsprofielen netbeheerders), zon (gemeten straling KNMI van het profieljaar zelf), plek onderstation (OpenStreetMap).
 GECONSTRUEERD:      welke trafo's samen een ring vormen en de netopening (de route en de koppeling woning-trafo volgen de echte kabeltracés van Liander), kabeltype en impedanties,
                     trafo's in het onderstation, verdeling van de trafobelasting over woningen.
 """
@@ -30,8 +31,9 @@ KABEL = dict(type="3x240 Al XLPE 10 kV (aanname)", r_ohm_km=0.125, x_ohm_km=0.10
 TRAFO = dict(uk=0.04, pk=0.01, ls_kv=0.4, ms_kv=10.5)
 PANEEL_KWP = 0.445                      # EDR-catalogus GOED: Jinko Tiger Neo 445 Wp
 KWH_PER_M3, KETEL, COP = 8.79, 0.90, 2.5
-WEKEN = {"winter": ("2026-01-05", "2026-01-11 23:45"), "zomer": ("2026-06-01", "2026-06-07 23:45")}      # winter: de week met het koudste uur van het profieljaar (hoogste gasvraag)
-WEEKNAAM = {"winter": "Winterweek 5-11 januari 2026", "zomer": "Zomerweek 1-7 juni 2026"}
+# zonnig: de week met de hoogste zonopbrengst van het profieljaar (gemeten straling KNMI Voorschoten)
+WEKEN = {"winter": ("2026-01-05", "2026-01-11 23:45"), "zonnig": ("2026-04-20", "2026-04-26 23:45")}      # winter: de week met het koudste uur van het profieljaar (hoogste gasvraag)
+WEEKNAAM = {"winter": "Winterweek 5-11 januari 2026", "zonnig": "Zonnigste week 20-26 april 2026"}
 SCEN = {"nu": dict(panelen=0, wp=0), "1 paneel per woning": dict(panelen=1, wp=0),
         "10 panelen per woning": dict(panelen=10, wp=0), "warmtepomp in elke woning": dict(panelen=0, wp=1)}
 URL = dict(
@@ -133,6 +135,33 @@ LIGGING = dict(url="https://services1.arcgis.com/v6W5HAVrpgSg3vts/arcgis/rest/se
                lagen={"ls_kabel": 112, "ms_kabel": 424, "ms_station": 642, "ls_station": 643, "hs_station": 641})
 
 
+WEER = dict(station=215, naam="KNMI Voorschoten", pr=0.838)      # pr: zo gekozen dat dezelfde rekenwijze op 2023 de jaaropbrengst van PVGIS geeft (1.057 kWh/kWp)
+
+
+def weer():
+    """Weer van het profieljaar zelf: gemeten globale straling en temperatuur per uur (KNMI Voorschoten, 5 km van Leiden)
+    en de verhouding schuin vlak / horizontaal uit Open-Meteo (ERA5) om de meting om te rekenen naar een paneel op 35 graden zuid."""
+    body = urllib.parse.urlencode(dict(start="2025100101", end="2026093024", vars="Q:T", stns=str(WEER["station"]), fmt="json")).encode()
+    k = json.load(urllib.request.urlopen(urllib.request.Request("https://www.daggegevens.knmi.nl/klimatologie/uurgegevens", data=body, headers={"User-Agent": "Mozilla/5.0"}), timeout=120))
+    json.dump(k, open(f"{BRON}/weer_knmi_voorschoten.json", "w"))
+    u = f"https://archive-api.open-meteo.com/v1/archive?latitude={OS['lat']:.3f}&longitude={OS['lon']:.3f}&start_date=2025-10-01&end_date=2026-09-30&hourly=shortwave_radiation,global_tilted_irradiance&tilt=35&azimuth=0&timezone=UTC"
+    o = json.load(urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0"}), timeout=120)); json.dump(o, open(f"{BRON}/weer_openmeteo.json", "w"))
+    print(f"KNMI {WEER['naam']}: {len(k)} uren; Open-Meteo: {len(o['hourly']['time'])} uren")
+
+
+def zon_uit_weer():
+    """kW per kWp per kwartier in kloktijd, uit het weer van het profieljaar. None als de weerbestanden er niet zijn."""
+    if not (os.path.exists(f"{BRON}/weer_knmi_voorschoten.json") and os.path.exists(f"{BRON}/weer_openmeteo.json")):
+        return None
+    k = json.load(open(f"{BRON}/weer_knmi_voorschoten.json")); t = pd.to_datetime([x["date"][:10] for x in k]) + pd.to_timedelta([x["hour"] - 1 for x in k], unit="h")       # uur H = het uur dat om H UTC eindigt
+    K = pd.DataFrame(dict(ghi=[(x["Q"] or 0) * 10000 / 3600 for x in k], t=[np.nan if x["T"] is None else x["T"] / 10 for x in k]), index=t); K["t"] = K.t.interpolate().bfill()
+    o = json.load(open(f"{BRON}/weer_openmeteo.json"))["hourly"]; O = pd.DataFrame(dict(g=o["shortwave_radiation"], s=o["global_tilted_irradiance"]), index=pd.to_datetime(o["time"]) - pd.Timedelta(hours=1)).astype(float)
+    J = K.join(O, how="inner"); f = np.where(J.g > 20, (J.s / J.g).clip(0, 3), 1.0); gti = J.ghi * f; cel = J.t + gti / 800 * 25
+    pv = (gti / 1000 * (1 - 0.004 * (cel - 25)) * WEER["pr"]).clip(lower=0)
+    pv.index = pv.index.tz_localize("UTC").tz_convert("Europe/Amsterdam").tz_localize(None); pv = pv[~pv.index.duplicated()].resample("15min").interpolate()
+    return pv, K.t
+
+
 def kabels():
     """Ligging van laag- en middenspanningskabels en stations: 'Liander Open Data Elektra' (ArcGIS, CC-BY 4.0), in RD-meters, voor het gebied van de zes buurten plus het onderstation."""
     from shapely.geometry import shape
@@ -180,7 +209,10 @@ def lees(b):
     pv = pd.DataFrame(json.load(open(f"{BRON}/pvgis_leiden_2023.json"))["outputs"]["hourly"])
     pv["utc"] = pd.to_datetime(pv.time.str[:11] + "00", format="%Y%m%d:%H%M"); pv = pv.set_index("utc").P / 1000.0     # kW per kWp
     pv.index = pv.index.tz_localize("UTC").tz_convert("Europe/Amsterdam").tz_localize(None); pv = pv[~pv.index.duplicated()].resample("15min").interpolate()
-    return dict(code=code, poly=poly, T=T, e=e, g=g, won=pd.DataFrame(won), ander=ander, pv=pv, dubbele_kwartieren=dub)
+    zw = zon_uit_weer(); pvjaar = 2023; pvbron = "PVGIS 5.3, weerjaar 2023"
+    if zw is not None:
+        pv, _ = zw; pvjaar = None; pvbron = f"gemeten straling {WEER['naam']} in het profieljaar zelf, omgerekend naar 35 graden zuid"
+    return dict(code=code, poly=poly, T=T, e=e, g=g, won=pd.DataFrame(won), ander=ander, pv=pv, pvjaar=pvjaar, pvbron=pvbron, dubbele_kwartieren=dub)
 
 
 # ============================================================ 3. NET
@@ -322,7 +354,7 @@ def powsybl_net(N):
 def belasting(N, I, week, sc):
     """kW per kwartier per trafo: P (netto actief) en Q (blind), plus de losse onderdelen."""
     ST = N["stations"]; e = I["e"]; a, z = WEKEN[week]; x = e.loc[a:z]; amax = e.afname_kw.max(); wsum = N.get("woningen_buurt") or sum(s["woningen"] for s in ST)   # gas en bestaande teruglevering van de hele buurt: verdelen over alle woningen in de buurt
-    pv = np.array([I["pv"].get(ts.replace(year=2023), 0.0) for ts in x.index])
+    pv = np.array([I["pv"].get(ts.replace(year=I["pvjaar"]) if I.get("pvjaar") else ts, 0.0) for ts in x.index])
     gas = I["g"].gas_m3.reindex(x.index.floor("h")).fillna(0).values                    # m3 per uur -> gemiddeld vermogen in dat uur
     wp_buurt = gas * KWH_PER_M3 * KETEL / COP                                           # kW elektrisch, hele buurt
     basis = np.outer(x.afname_kw.values / amax, [s["piek_kw"] for s in ST])             # geschaald op de gemeten trafopiek
@@ -353,7 +385,7 @@ def simuleer(N, I, D):
             rows.append(dict(buurt=N["buurt"], week=w, scenario=sc, ring_max_mw=osp.max(), ring_min_mw=osp.min(), max_trafo_pct=tl.max(), trafos_boven_100=int((tl.max(axis=0) > 100).sum()),
                              max_kabel_pct=kab.max(), spanning_min_pu=vls.min(), spanning_max_pu=vls.max(), kwartieren_teruglevering=int((osp < 0).sum())))
     R = pd.DataFrame(rows).round(3); R.to_csv(f"{D}/resultaat_weken.csv", index=False)
-    Bj = belasting(N, I, "zomer", "nu"); q = np.arange(0, 60.5, 0.5)                 # panelen per woning tot de trafo vol is (teruglevering, juniweek, op vermogen)
+    Bj = belasting(N, I, "zonnig", "nu"); q = np.arange(0, 60.5, 0.5)                 # panelen per woning tot de trafo vol is (teruglevering, zonnigste week, op vermogen)
     for j, s in enumerate(ST):
         exp = np.array([-(Bj["P"][:, j] - s["woningen"] * p * PANEEL_KWP * Bj["pv"]).min() for p in q])
         s["panelen_tot_vol"] = float(q[np.argmax(exp > s["kva"])]) if (exp > s["kva"]).any() else None
@@ -364,7 +396,7 @@ def simuleer(N, I, D):
 # ============================================================ 5. ESDL (pyESDL)
 def maak_esdl(N, I, W, D):
     uit = {}
-    for week in WEKEN:                                             # elke variant voor de winter- en de zomerweek
+    for week in WEKEN:                                             # elke variant voor de winterweek en de zonnigste week
         uit.update(maak_esdl_week(N, I, W, D, week))
     return uit
 
@@ -374,12 +406,12 @@ def maak_esdl_week(N, I, W, D, week):
     from esdl.esdl_handler import EnergySystemHandler
     ST = N["stations"]; e = I["e"]; amax = e.afname_kw.max(); wk = e.loc[WEKEN[week][0]:WEKEN[week][1]]
     vorm = wk.afname_kw.values / amax; inv_kw = wk.invoeding_kw.values; wsum = N.get("woningen_buurt") or sum(s["woningen"] for s in ST)   # gas en bestaande teruglevering van de hele buurt: verdelen over alle woningen in de buurt
-    pvv = np.array([I["pv"].get(ts.replace(year=2023), 0.0) for ts in wk.index])              # W per Wp (= kW per kWp)
+    pvv = np.array([I["pv"].get(ts.replace(year=I["pvjaar"]) if I.get("pvjaar") else ts, 0.0) for ts in wk.index])              # W per Wp (= kW per kWp)
     wp_w = I["g"].gas_m3.reindex(wk.index.floor("h")).fillna(0).values * KWH_PER_M3 * KETEL / COP * 1000     # W elektrisch, hele buurt (zelfde som als in belasting())
     KABEL_W = math.sqrt(3) * 10e3 * KABEL["i_max_a"]; PANEEL_W = PANEEL_KWP * 1000; uit = {}
     def bouw(soort):
         esh = EnergySystemHandler(); es = esh.create_empty_energy_system(f"{N['buurt']} {GEMEENTE} ({soort}, {WEEKNAAM[week].lower()})",
-            "Echt: trafo's (Liander), woningen (BAG), profielen (gebiedsprofielen netbeheerders), zon (PVGIS). Geconstrueerd: ring, kabels, impedanties, OS-trafo's.", "Instance", GEMEENTE)
+            "Echt: trafo's (Liander), woningen (BAG), profielen (gebiedsprofielen netbeheerders), zon (straling KNMI, zelfde jaar). Geconstrueerd: ring, kabels, impedanties, OS-trafo's.", "Instance", GEMEENTE)
         car = esdl.ElectricityCommodity(id="elektriciteit", name="Elektriciteit"); esi = esdl.EnergySystemInformation(id="esi"); es.energySystemInformation = esi
         esi.carriers = esdl.Carriers(id="carriers"); esi.carriers.carrier.append(car); esi.profiles = esdl.Profiles(id="profielen")
         top = es.instance[0].area; a = esdl.Area(id=N["buurtcode"], name=N["buurt"], scope=esdl.AreaScopeEnum.NEIGHBOURHOOD); top.area.append(a)
@@ -393,7 +425,7 @@ def maak_esdl_week(N, I, W, D, week):
             p = esdl.TimeSeriesProfile(id=pid, name=nm, startDateTime=wk.index[0].to_pydatetime(), timestep=900, values=[round(float(q), 4) for q in v])
             p.profileQuantityAndUnit = esdl.QuantityAndUnitType(id=pid + "-qau", physicalQuantity=esdl.PhysicalQuantityEnum.POWER, unit=esdl.UnitEnum.WATT); return p
         if not ess:
-            pa = ts("vorm-afname", f"Vorm stroomafname {N['buurt']}, kwartier, 1 = jaarpiek", vorm); pz = ts("vorm-zon", "Zon in W per Wp, PVGIS Leiden weerjaar 2023, kwartier", pvv)
+            pa = ts("vorm-afname", f"Vorm stroomafname {N['buurt']}, kwartier, 1 = jaarpiek", vorm); pz = ts("vorm-zon", f"Zon in W per Wp, kwartier: {I.get('pvbron', 'PVGIS 2023')}", pvv)
             esi.profiles.profile.extend([pa, pz])
             if True:                                                # altijd erbij: ook in het net-bestand kan iemand er een warmtepomp mee toevoegen
                 pw_ = ts("vorm-warmtepomp", f"Stroomvraag warmtepomp per woning in W: uurgas {N['buurt']} x {KWH_PER_M3} kWh/m3 x {KETEL} / COP {COP}, gelijk verdeeld over {wsum} woningen", wp_w / max(wsum, 1)); esi.profiles.profile.append(pw_)
@@ -684,7 +716,7 @@ def overzicht():
             a_.plot(Rk[0][(w, sc)]["tijd"], sum(r[(w, sc)]["os_mw"] for r in Rk), color=c, lw=1.5, label=sc)
         a_.axhline(0, color="k", lw=.6); a_.axhline(OS["mva"] * OS["trafos"], ls="--", color="k"); a_.axhline(-OS["mva"] * OS["trafos"], ls="--", color="k")
         a_.set_title(f"Onderstation, zes ringen samen: {WEEKNAAM[w].lower()}"); a_.set_ylabel("MW (stippellijn = 2 x 20 MVA, aanname)"); a_.legend(fontsize=9); a_.tick_params(axis="x", rotation=30)
-    x = np.arange(len(BUURTEN)); sel = [("zomer", "10 panelen per woning", "#c0392b"), ("winter", "warmtepomp in elke woning", "#8e44ad"), ("zomer", "1 paneel per woning", "#27ae60")]
+    x = np.arange(len(BUURTEN)); sel = [("zonnig", "10 panelen per woning", "#c0392b"), ("winter", "warmtepomp in elke woning", "#8e44ad"), ("zonnig", "1 paneel per woning", "#27ae60")]
     for k, (w, sc, c) in enumerate(sel):
         v = [int(R[(R.buurt == b) & (R.week == w) & (R.scenario == sc)].trafos_boven_100.iloc[0]) for b in BUURTEN]; ax[2].bar(x + (k - 1) * .27, v, .27, color=c, label=f"{sc} ({w})")
     ax[2].plot(x, [len(N["stations"]) for N in Ns], "k_", ms=22, label="aantal trafo's"); ax[2].set_xticks(x); ax[2].set_xticklabels(BUURTEN, rotation=20); ax[2].set_ylabel("trafo's boven 100%"); ax[2].set_title("Per buurt"); ax[2].legend(fontsize=9)
@@ -700,6 +732,8 @@ if __name__ == "__main__":
         bronnen()
     elif stap == "casus":
         sys.exit(0 if casus(sys.argv[2]) else 1)
+    elif stap == "weer":
+        os.makedirs(BRON, exist_ok=True); weer()
     elif stap == "kabels":
         kabels()
     elif stap == "esdl":                                            # alleen de ESDL-bestanden opnieuw schrijven (net.json en woningen_bag.csv bestaan al)

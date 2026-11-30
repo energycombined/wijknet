@@ -13,6 +13,7 @@ Stappen:
 ```bash
 cd opbouw
 python3 herbouw.py bronnen                  # trafo's, buurtgrenzen, BAG, zon, profielen per buurt
+python3 herbouw.py weer                     # straling en temperatuur van het profieljaar (KNMI, Open-Meteo)
 python3 herbouw.py kabels                   # ligging van de kabels (Liander)
 python3 herbouw.py casus "Noorderkwartier"  # per buurt: net, simulatie, ESDL, CGMES, controles
 python3 herbouw.py overzicht

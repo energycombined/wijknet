@@ -14,7 +14,8 @@ Lees dit voordat je een uitkomst presenteert.
 | Onderstation: plek en naam | OpenStreetMap | Register | Capaciteit 2 x 20 MVA is een aanname. |
 | Stroom per buurt per kwartier | Energiegebiedsprofielen (netbeheerders, EDSN) | **Deels gemeten, deels berekend** | Zie hieronder. |
 | Gas per buurt per uur | idem | **Deels gemeten, deels berekend** | Zie hieronder. |
-| Zonopbrengst per uur | PVGIS 5.3, weerjaar 2023 | Berekend | Ander weerjaar dan de profielen. |
+| Straling en temperatuur per uur | KNMI, station Voorschoten (5 km van Leiden) | **Gemeten** | Het profieljaar zelf, oktober 2025 tot en met september 2026. |
+| Zonopbrengst per kwartier | wij, uit de KNMI-straling | Berekend | Omgerekend naar een paneel op 35 graden zuid met de verhouding uit Open-Meteo (ERA5). Geijkt op PVGIS: dezelfde rekenwijze geeft voor 2023 dezelfde jaaropbrengst (1.057 kWh/kWp). Het profieljaar geeft 1.111 kWh/kWp. |
 | Welke trafo's samen een ring vormen, netopening | wij | **Aanname** | De route tussen twee trafo's volgt wel echte kabels. |
 | Kabeltype en impedantie, trafo-impedantie | wij | **Aanname** | 3x240 Al, uk 4%. |
 | Welke woning aan welke trafo | wij, uit de kabelligging | **Afgeleid** | Kortste weg over de laagspanningskabels, alsof alles doorverbonden is. |
@@ -42,6 +43,17 @@ Echte pieken zijn scherper dan dit profiel. Daarom schalen we de vorm naar de ge
 Een bekende fout: grootverbruik gas ligt in veel buurten vóór 1 juni 2026 een factor tien of meer te hoog. Leiden is gekozen omdat dat hier het minst speelt.
 
 Achtergrond: [Zenmo, docs/bron.md](https://github.com/Zenmo/gebiedsprofielen/blob/main/docs/bron.md).
+
+## De twee weken
+
+Vraag, gas en zon komen uit hetzelfde jaar. Een koude dag in het gasprofiel is dus dezelfde dag als in het stroomprofiel, en een zonnige dag in de teruglevering dezelfde als in de berekende zonopbrengst.
+
+| Week | Waarom |
+|---|---|
+| Winterweek, 5 tot en met 11 januari 2026 | de week met de hoogste gasvraag; gemiddeld 0,5 °C, minimum -4,9 °C |
+| Zonnigste week, 20 tot en met 26 april 2026 | de hoogste zonopbrengst van het jaar (41,5 kWh per kWp), bij een lage vraag |
+
+De zonnigste week valt in april, niet in de zomer. De eerste week van juni 2026 gaf een derde minder.
 
 ## Woningen buiten de casus
 

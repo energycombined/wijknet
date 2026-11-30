@@ -13,7 +13,7 @@ Je werkt in een kloon van https://github.com/energycombined/wijknet.
 
 Lees eerst AGENTS.md en daarna casussen/<buurt>/README.md. Volg wat daar staat.
 
-1. Reken onze buurt door zoals hij nu is, voor de winterweek en de zomerweek,
+1. Reken onze buurt door zoals hij nu is, voor de winterweek en de zonnigste week,
    met gereedschap/reken.py. Vat in vijf regels samen: welke trafo's zitten het
    hoogst, in welke week, en hoe dicht bij hun grens.
 2. Stel ons daarna drie korte vragen over wat we willen onderzoeken
@@ -25,7 +25,7 @@ Lees eerst AGENTS.md en daarna casussen/<buurt>/README.md. Volg wat daar staat.
    (docs/data.md). Verzin geen getallen. Ontbreekt iets, zeg dat dan.
 5. Help ons na ongeveer 20 minuten het advies aan de wethouder te schrijven in
    werk/advies.md, volgens docs/opdracht.md: drie zinnen, een plaatje, en wat we
-   niet weten. Lever ook resultaten/<tafelnaam>_winter.json en _zomer.json in.
+   niet weten. Lever ook resultaten/<tafelnaam>_winter.json en _zonnig.json in.
 
 Houd je antwoorden kort. Wij zitten met vijf mensen om een laptop.
 ```

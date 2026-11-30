@@ -37,7 +37,7 @@
    "piek_kw": 60.0,
    "peildatum": "30-6-2025",
    "woningen": 85,
-   "panelen_tot_vol": 8.5
+   "panelen_tot_vol": 8.0
   },
   {
    "id": "S02",
@@ -48,7 +48,7 @@
    "piek_kw": 162.0,
    "peildatum": "30-6-2025",
    "woningen": 125,
-   "panelen_tot_vol": 6.5
+   "panelen_tot_vol": 6.0
   },
   {
    "id": "S03",
@@ -59,7 +59,7 @@
    "piek_kw": 158.0,
    "peildatum": "30-6-2025",
    "woningen": 183,
-   "panelen_tot_vol": 6.5
+   "panelen_tot_vol": 6.0
   },
   {
    "id": "S04",
@@ -70,7 +70,7 @@
    "piek_kw": 150.0,
    "peildatum": "30-6-2025",
    "woningen": 144,
-   "panelen_tot_vol": 5.5
+   "panelen_tot_vol": 5.0
   },
   {
    "id": "S05",
@@ -136,7 +136,7 @@
    "piek_kw": 95.0,
    "peildatum": "30-6-2025",
    "woningen": 73,
-   "panelen_tot_vol": 10.5
+   "panelen_tot_vol": 10.0
   },
   {
    "id": "S11",
@@ -147,7 +147,7 @@
    "piek_kw": 104.0,
    "peildatum": "30-6-2025",
    "woningen": 133,
-   "panelen_tot_vol": 5.5
+   "panelen_tot_vol": 5.0
   },
   {
    "id": "S12",
@@ -158,7 +158,7 @@
    "piek_kw": 70.0,
    "peildatum": "30-6-2025",
    "woningen": 35,
-   "panelen_tot_vol": 21.0
+   "panelen_tot_vol": 21.5
   },
   {
    "id": "S13",
@@ -169,7 +169,7 @@
    "piek_kw": 157.0,
    "peildatum": "30-6-2025",
    "woningen": 185,
-   "panelen_tot_vol": 6.5
+   "panelen_tot_vol": 6.0
   },
   {
    "id": "S14",
@@ -191,7 +191,7 @@
    "piek_kw": 108.0,
    "peildatum": "30-6-2025",
    "woningen": 96,
-   "panelen_tot_vol": 8.0
+   "panelen_tot_vol": 7.5
   },
   {
    "id": "S16",
@@ -213,7 +213,7 @@
    "piek_kw": 116.0,
    "peildatum": "30-6-2025",
    "woningen": 130,
-   "panelen_tot_vol": 6.0
+   "panelen_tot_vol": 5.5
   }
  ],
  "kabel_km": [

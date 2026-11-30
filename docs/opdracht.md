@@ -13,13 +13,13 @@ Eén advies, voor te lezen in één minuut:
 3. **Wat raden we aan.** Eén keuze voor de wethouder: verzwaren, spreiden, opslag, een warmtenet, of iets anders. Met het getal dat die keuze onderbouwt.
 4. **Wat weten we niet.** Eén ding dat het advies kan omgooien.
 
-Plus één plaatje en de twee resultaatbestanden (`resultaten/<tafelnaam>_winter.json` en `_zomer.json`).
+Plus één plaatje en de twee resultaatbestanden (`resultaten/<tafelnaam>_winter.json` en `_zonnig.json`).
 
 Gebruik `werk/advies.md`; het sjabloon staat in `docs/advies_sjabloon.md`.
 
 ## Spelregels
 
-- Reken altijd de winterweek en de zomerweek door.
+- Reken altijd de winterweek en de zonnigste week door.
 - Iedereen aan tafel stelt vragen; één persoon typt.
 - Een getal zonder "gemeten", "berekend" of "aanname" erbij telt niet (`docs/data.md`).
 - Klopt een uitkomst niet met je gevoel? Vraag de assistent waarom, voordat je hem gelooft.

@@ -4,7 +4,7 @@ Alle zes hangen aan OS Leiden Noord (50/10 kV, aanname 2 x 20 MVA).
 
 ![Kaart](overzicht_kaart.png)
 
-| Nr | Buurt | Trafo's | kVA | Woningen in casus | Woningen in buurt | Ring km | Hoogste trafo nu (winter) | Trafo's vol: warmtepomp overal (winter) | Trafo's vol: 10 panelen per woning (zomer) |
+| Nr | Buurt | Trafo's | kVA | Woningen in casus | Woningen in buurt | Ring km | Hoogste trafo nu (winter) | Trafo's vol: warmtepomp overal (winter) | Trafo's vol: 10 panelen per woning (zonnigste week) |
 |---|---|---|---|---|---|---|---|---|---|
 | 1 | [Noorderkwartier](noorderkwartier/README.md) | 16 | 6.450 | 2.678 | 2.889 | 9,9 | 82% | 5 | 12 |
 | 2 | [Groenoord](groenoord/README.md) | 5 | 2.390 | 463 | 1.492 | 4,6 | 49% | 0 | 2 |

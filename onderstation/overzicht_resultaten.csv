@@ -1,49 +1,49 @@
 buurt,week,scenario,ring_max_mw,ring_min_mw,max_trafo_pct,trafos_boven_100,max_kabel_pct,spanning_min_pu,spanning_max_pu,kwartieren_teruglevering
 Noorderkwartier,winter,nu,2.609,0.801,81.565,0,25.69,0.98,0.998,0
 Noorderkwartier,winter,1 paneel per woning,2.609,0.801,81.565,0,25.69,0.98,0.998,0
-Noorderkwartier,winter,10 panelen per woning,2.609,-3.902,156.658,2,39.769,0.98,1.018,96
+Noorderkwartier,winter,10 panelen per woning,2.609,-4.048,157.736,3,41.29,0.98,1.018,46
 Noorderkwartier,winter,warmtepomp in elke woning,5.504,1.528,160.032,5,54.813,0.964,0.997,0
-Noorderkwartier,zomer,nu,1.55,0.473,48.516,0,15.171,0.988,0.999,0
-Noorderkwartier,zomer,1 paneel per woning,1.313,-0.49,41.0,0,12.826,0.99,1.002,91
-Noorderkwartier,zomer,10 panelen per woning,1.294,-9.236,327.365,12,93.342,0.99,1.039,334
-Noorderkwartier,zomer,warmtepomp in elke woning,1.781,0.6,54.375,0,17.474,0.987,0.999,0
+Noorderkwartier,zonnig,nu,1.538,0.144,47.973,0,15.057,0.988,1.0,0
+Noorderkwartier,zonnig,1 paneel per woning,1.538,-0.779,47.973,0,15.057,0.988,1.004,159
+Noorderkwartier,zonnig,10 panelen per woning,1.538,-9.091,320.69,12,91.787,0.988,1.038,326
+Noorderkwartier,zonnig,warmtepomp in elke woning,2.063,0.335,60.945,0,20.297,0.986,0.999,0
 Groenoord,winter,nu,0.884,0.298,49.384,0,8.407,0.99,0.998,0
 Groenoord,winter,1 paneel per woning,0.884,0.298,49.384,0,8.407,0.99,0.998,0
-Groenoord,winter,10 panelen per woning,0.884,-0.426,68.303,0,8.407,0.99,1.005,49
+Groenoord,winter,10 panelen per woning,0.884,-0.437,71.554,0,8.407,0.99,1.005,28
 Groenoord,winter,warmtepomp in elke woning,1.215,0.403,82.364,0,10.819,0.986,0.998,0
-Groenoord,zomer,nu,0.473,0.152,25.991,0,4.489,0.995,0.999,0
-Groenoord,zomer,1 paneel per woning,0.442,-0.019,24.354,0,4.187,0.995,1.001,8
-Groenoord,zomer,10 panelen per woning,0.441,-1.544,169.865,2,10.692,0.995,1.015,295
-Groenoord,zomer,warmtepomp in elke woning,0.5,0.169,28.619,0,4.683,0.995,0.999,0
+Groenoord,zonnig,nu,0.508,0.109,28.321,0,4.804,0.995,0.999,0
+Groenoord,zonnig,1 paneel per woning,0.508,-0.048,28.321,0,4.804,0.995,1.001,65
+Groenoord,zonnig,10 panelen per woning,0.508,-1.517,165.924,2,10.551,0.995,1.014,295
+Groenoord,zonnig,warmtepomp in elke woning,0.572,0.141,34.671,0,5.271,0.994,0.999,0
 Slaaghwijk,winter,nu,2.312,0.692,88.702,0,16.455,0.977,0.998,0
 Slaaghwijk,winter,1 paneel per woning,2.312,0.692,88.702,0,16.455,0.977,0.998,0
-Slaaghwijk,winter,10 panelen per woning,2.312,-1.735,90.041,0,16.455,0.977,1.011,69
+Slaaghwijk,winter,10 panelen per woning,2.312,-1.548,88.702,0,16.455,0.977,1.01,30
 Slaaghwijk,winter,warmtepomp in elke woning,3.355,1.107,100.898,2,24.192,0.976,0.997,0
-Slaaghwijk,zomer,nu,1.677,0.498,64.869,0,11.905,0.984,0.999,0
-Slaaghwijk,zomer,1 paneel per woning,1.555,0.108,64.869,0,11.004,0.984,1.0,0
-Slaaghwijk,zomer,10 panelen per woning,1.555,-4.773,199.544,11,40.004,0.985,1.028,300
-Slaaghwijk,zomer,warmtepomp in elke woning,1.768,0.516,64.869,0,12.417,0.984,0.999,0
+Slaaghwijk,zonnig,nu,1.476,0.255,58.423,0,10.433,0.986,0.999,0
+Slaaghwijk,zonnig,1 paneel per woning,1.472,-0.236,58.423,0,10.412,0.986,1.002,33
+Slaaghwijk,zonnig,10 panelen per woning,1.467,-4.81,202.203,11,40.437,0.986,1.028,300
+Slaaghwijk,zonnig,warmtepomp in elke woning,1.712,0.353,58.423,0,11.887,0.985,0.999,0
 Marewijk,winter,nu,2.026,0.576,68.144,0,18.842,0.983,0.998,0
 Marewijk,winter,1 paneel per woning,2.026,0.576,68.144,0,18.842,0.983,0.998,0
-Marewijk,winter,10 panelen per woning,2.026,-0.735,120.423,2,18.842,0.983,1.009,31
+Marewijk,winter,10 panelen per woning,2.026,-0.64,114.951,2,18.842,0.983,1.009,21
 Marewijk,winter,warmtepomp in elke woning,3.466,1.012,146.929,4,26.652,0.977,0.997,0
-Marewijk,zomer,nu,1.409,0.455,47.429,0,13.079,0.988,0.998,0
-Marewijk,zomer,1 paneel per woning,1.276,0.45,47.428,0,12.362,0.988,0.999,0
-Marewijk,zomer,10 panelen per woning,1.075,-2.673,231.406,5,26.693,0.99,1.02,247
-Marewijk,zomer,warmtepomp in elke woning,1.531,0.493,47.429,0,13.734,0.988,0.998,0
+Marewijk,zonnig,nu,1.449,0.46,49.03,0,13.478,0.988,0.998,0
+Marewijk,zonnig,1 paneel per woning,1.333,0.46,49.03,0,12.857,0.988,0.999,0
+Marewijk,zonnig,10 panelen per woning,1.21,-2.614,222.046,5,25.76,0.989,1.019,269
+Marewijk,zonnig,warmtepomp in elke woning,1.73,0.555,52.948,0,14.994,0.988,0.998,0
 De Camp,winter,nu,1.851,0.528,60.872,0,18.599,0.984,0.998,0
 De Camp,winter,1 paneel per woning,1.851,0.528,60.872,0,18.599,0.984,0.998,0
-De Camp,winter,10 panelen per woning,1.851,0.388,60.872,0,18.599,0.984,0.999,0
+De Camp,winter,10 panelen per woning,1.851,0.508,60.872,0,18.599,0.984,0.998,0
 De Camp,winter,warmtepomp in elke woning,2.952,0.911,132.504,3,34.147,0.973,0.998,0
-De Camp,zomer,nu,1.421,0.463,46.807,0,14.228,0.988,0.998,0
-De Camp,zomer,1 paneel per woning,1.368,0.462,46.807,0,13.525,0.988,0.998,0
-De Camp,zomer,10 panelen per woning,1.22,-0.646,78.485,0,13.555,0.989,1.007,152
-De Camp,zomer,warmtepomp in elke woning,1.504,0.5,51.171,0,15.358,0.987,0.998,0
+De Camp,zonnig,nu,1.372,0.433,45.622,0,13.691,0.988,0.998,0
+De Camp,zonnig,1 paneel per woning,1.322,0.433,45.622,0,13.091,0.988,0.998,0
+De Camp,zonnig,10 panelen per woning,1.254,-0.684,78.932,0,13.852,0.989,1.007,169
+De Camp,zonnig,warmtepomp in elke woning,1.53,0.521,54.731,0,15.943,0.987,0.998,0
 Stationskwartier,winter,nu,3.961,1.714,117.167,1,28.572,0.968,0.996,0
-Stationskwartier,winter,1 paneel per woning,3.908,1.714,116.432,1,28.193,0.969,0.996,0
-Stationskwartier,winter,10 panelen per woning,3.824,-0.496,157.512,2,27.576,0.969,1.013,3
+Stationskwartier,winter,1 paneel per woning,3.912,1.714,116.677,1,28.219,0.969,0.996,0
+Stationskwartier,winter,10 panelen per woning,3.811,0.082,145.861,2,27.491,0.969,1.01,0
 Stationskwartier,winter,warmtepomp in elke woning,5.0,2.124,125.088,2,36.074,0.965,0.996,0
-Stationskwartier,zomer,nu,2.828,1.177,83.907,0,20.341,0.978,0.998,0
-Stationskwartier,zomer,1 paneel per woning,2.688,0.912,82.765,0,19.336,0.978,0.999,0
-Stationskwartier,zomer,10 panelen per woning,1.899,-4.172,304.262,3,30.892,0.982,1.031,218
-Stationskwartier,zomer,warmtepomp in elke woning,2.888,1.214,84.391,0,20.768,0.978,0.998,0
+Stationskwartier,zonnig,nu,2.979,1.358,89.405,0,21.436,0.976,0.997,0
+Stationskwartier,zonnig,1 paneel per woning,2.814,0.88,87.115,0,20.25,0.977,0.999,0
+Stationskwartier,zonnig,10 panelen per woning,2.132,-4.189,300.387,3,31.029,0.981,1.031,234
+Stationskwartier,zonnig,warmtepomp in elke woning,3.253,1.429,91.124,0,23.41,0.976,0.997,0

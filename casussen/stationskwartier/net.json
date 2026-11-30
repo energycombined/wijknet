@@ -103,7 +103,7 @@
    "piek_kw": 147.0,
    "peildatum": "30-6-2025",
    "woningen": 48,
-   "panelen_tot_vol": 39.5
+   "panelen_tot_vol": 40.0
   },
   {
    "id": "S08",
@@ -114,7 +114,7 @@
    "piek_kw": 233.0,
    "peildatum": "30-6-2025",
    "woningen": 243,
-   "panelen_tot_vol": 8.5
+   "panelen_tot_vol": 8.0
   },
   {
    "id": "S09",
@@ -180,7 +180,7 @@
    "piek_kw": 95.0,
    "peildatum": "30-6-2025",
    "woningen": 170,
-   "panelen_tot_vol": 10.5
+   "panelen_tot_vol": 11.0
   },
   {
    "id": "S15",
@@ -246,7 +246,7 @@
    "piek_kw": 200.0,
    "peildatum": "30-6-2025",
    "woningen": 65,
-   "panelen_tot_vol": 30.0
+   "panelen_tot_vol": 30.5
   },
   {
    "id": "S21",
@@ -279,7 +279,7 @@
    "piek_kw": 168.0,
    "peildatum": "30-6-2025",
    "woningen": 22,
-   "panelen_tot_vol": 59.0
+   "panelen_tot_vol": 59.5
   },
   {
    "id": "S24",

@@ -17,18 +17,18 @@ Buurt BU05460301 in Leiden. Casus 1 van 6 aan OS Leiden Noord.
 
 ## Uitkomst zoals de buurt nu is, en drie scenario's
 
-Loadflow per kwartier. Winterweek 5 tot en met 11 januari 2026, zomerweek 1 tot en met 7 juni 2026.
+Loadflow per kwartier. Winterweek 5 tot en met 11 januari 2026 en de zonnigste week van het profieljaar, 20 tot en met 26 april 2026.
 
 | Week | Scenario | Ring hoogste MW | Ring laagste MW | Hoogste trafo | Trafo's boven 100% | Spanning pu |
 |---|---|---|---|---|---|---|
 | winter | nu | 2.61 | 0.80 | 82% | 0 van 16 | 0.980 tot 0.998 |
 | winter | 1 paneel per woning | 2.61 | 0.80 | 82% | 0 van 16 | 0.980 tot 0.998 |
-| winter | 10 panelen per woning | 2.61 | -3.90 | 157% | 2 van 16 | 0.980 tot 1.018 |
+| winter | 10 panelen per woning | 2.61 | -4.05 | 158% | 3 van 16 | 0.980 tot 1.018 |
 | winter | warmtepomp in elke woning | 5.50 | 1.53 | 160% | 5 van 16 | 0.964 tot 0.997 |
-| zomer | nu | 1.55 | 0.47 | 49% | 0 van 16 | 0.988 tot 0.999 |
-| zomer | 1 paneel per woning | 1.31 | -0.49 | 41% | 0 van 16 | 0.990 tot 1.002 |
-| zomer | 10 panelen per woning | 1.29 | -9.24 | 327% | 12 van 16 | 0.990 tot 1.039 |
-| zomer | warmtepomp in elke woning | 1.78 | 0.60 | 54% | 0 van 16 | 0.987 tot 0.999 |
+| zonnig | nu | 1.54 | 0.14 | 48% | 0 van 16 | 0.988 tot 1.000 |
+| zonnig | 1 paneel per woning | 1.54 | -0.78 | 48% | 0 van 16 | 0.988 tot 1.004 |
+| zonnig | 10 panelen per woning | 1.54 | -9.09 | 321% | 12 van 16 | 0.988 tot 1.038 |
+| zonnig | warmtepomp in elke woning | 2.06 | 0.34 | 61% | 0 van 16 | 0.986 tot 0.999 |
 
 Een negatieve waarde voor de ring is teruglevering naar het onderstation.
 
@@ -59,8 +59,8 @@ Een negatieve waarde voor de ring is teruglevering naar het onderstation.
 
 | Bestand | Wat |
 |---|---|
-| `esdl/noorderkwartier_net_winter.esdl`, `_net_zomer.esdl` | het net met per trafo één vraag. **Begin hier.** |
-| `esdl/noorderkwartier_huishoudens_verbruik_winter.esdl`, `_zomer.esdl` | elke woning apart, alleen verbruik: geen zon, geen warmtepomp |
+| `esdl/noorderkwartier_net_winter.esdl`, `_net_zonnig.esdl` | het net met per trafo één vraag. **Begin hier.** |
+| `esdl/noorderkwartier_huishoudens_verbruik_winter.esdl`, `_zonnig.esdl` | elke woning apart, alleen verbruik: geen zon, geen warmtepomp |
 | scenario's met zon, warmtepomp of voor ESSIM | niet in de repo: maak ze met `gereedschap/voeg_toe.py` |
 | `esdl/*.electrical.json` | impedanties en nominale spanning die niet in ESDL passen |
 | `cgmes/` | het net als CGMES 3.0 op het piekkwartier van de winterweek |
@@ -72,8 +72,8 @@ Een negatieve waarde voor de ring is teruglevering naar het onderstation.
 
 ```bash
 python3 gereedschap/reken.py casussen/noorderkwartier/esdl/noorderkwartier_net_winter.esdl --naam mijn_tafel
-python3 gereedschap/reken.py casussen/noorderkwartier/esdl/noorderkwartier_net_zomer.esdl --naam mijn_tafel
-python3 gereedschap/voeg_toe.py casussen/noorderkwartier/esdl/noorderkwartier_net_zomer.esdl werk/noorderkwartier_zon.esdl --trafo alle --zon-kwp 1000
+python3 gereedschap/reken.py casussen/noorderkwartier/esdl/noorderkwartier_net_zonnig.esdl --naam mijn_tafel
+python3 gereedschap/voeg_toe.py casussen/noorderkwartier/esdl/noorderkwartier_net_zonnig.esdl werk/noorderkwartier_zon.esdl --trafo alle --zon-kwp 1000
 python3 gereedschap/reken.py werk/noorderkwartier_zon.esdl --naam mijn_tafel_zon
 ```
 

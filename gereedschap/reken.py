@@ -13,7 +13,7 @@ def reken(pad, naam=None, uitmap="resultaten", plaatje=True):
     os.makedirs(uitmap, exist_ok=True); stam = os.path.basename(pad).replace(".esdl", ""); naam = naam or stam
     R, _ = E.vertaal(pad, uitmap=os.path.join(uitmap, "cgmes"), week=True); W = R.get("week")
     if not W: raise SystemExit("Geen profielen in het bestand: er valt geen week door te rekenen.")
-    week = "winter" if int(W["start"][5:7]) in (10, 11, 12, 1, 2, 3) else "zomer"; doel = os.path.join(uitmap, f"{re.sub(r'[^A-Za-z0-9_-]', '_', naam)}_{week}")
+    week = "winter" if int(W["start"][5:7]) in (10, 11, 12, 1, 2) else "zonnig"; doel = os.path.join(uitmap, f"{re.sub(r'[^A-Za-z0-9_-]', '_', naam)}_{week}")
     uit = dict(naam=naam, bestand=os.path.basename(pad), week=week, **{k: W[k] for k in W if k not in ("voeding_mw", "trafo_p_kw")}, aannames=R["aannames"], waarschuwingen=R["waarschuwingen"], fouten=R["fouten"],
                aantallen=R["aantallen"], voeding_mw=W["voeding_mw"])
     json.dump(uit, open(doel + ".json", "w"), indent=1, ensure_ascii=False)

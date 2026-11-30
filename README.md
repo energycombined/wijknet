@@ -2,7 +2,7 @@
 
 **Zon op elk dak, van het gas af: wat kan het net in jouw buurt aan?**
 
-Zes buurten in Leiden als doorrekenbaar elektriciteitsnet, gebouwd uit open data. Per buurt een 10 kV-ring met wijktrafo's, de woningen erachter, en een winter- en een zomerweek met kwartierwaarden. Klaar in ESDL en CGMES, met gereedschap om zon, warmtepompen, laadpalen of een batterij toe te voegen en binnen tien seconden te zien wat dat doet.
+Zes buurten in Leiden als doorrekenbaar elektriciteitsnet, gebouwd uit open data. Per buurt een 10 kV-ring met wijktrafo's, de woningen erachter, en twee weken met kwartierwaarden: de koudste winterweek en de zonnigste week van het jaar. Klaar in ESDL en CGMES, met gereedschap om zon, warmtepompen, laadpalen of een batterij toe te voegen en binnen tien seconden te zien wat dat doet.
 
 ![De zes buurten rond onderstation Leiden Noord](casussen/overzicht_kaart.png)
 
@@ -44,6 +44,6 @@ Het laagspanningsnet in de straat is niet doorgerekend. Uitkomsten zijn een orde
 
 ## Bronnen
 
-Liander (trafo's, kabelligging) · gezamenlijke netbeheerders via EDSN (gebiedsprofielen), met dank aan de documentatie van [Zenmo](https://github.com/Zenmo/gebiedsprofielen) · Kadaster (BAG) · CBS (buurtgrenzen) · OpenStreetMap-bijdragers (onderstation, kaartondergrond) · Europese Commissie, JRC (PVGIS). Details en licenties: [opbouw/BRONNEN.md](opbouw/BRONNEN.md).
+Liander (trafo's, kabelligging) · gezamenlijke netbeheerders via EDSN (gebiedsprofielen), met dank aan de documentatie van [Zenmo](https://github.com/Zenmo/gebiedsprofielen) · Kadaster (BAG) · CBS (buurtgrenzen) · OpenStreetMap-bijdragers (onderstation, kaartondergrond) · KNMI (straling en temperatuur) · Open-Meteo. Details en licenties: [opbouw/BRONNEN.md](opbouw/BRONNEN.md).
 
 Gemaakt door Thomas van Dijk en Joep van Genuchten (TNO) voor een workshop over AI en open energiedata, 1 december 2026.

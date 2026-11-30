@@ -70,7 +70,7 @@
    "piek_kw": 151.0,
    "peildatum": "29-6-2025",
    "woningen": 143,
-   "panelen_tot_vol": 9.0
+   "panelen_tot_vol": 9.5
   },
   {
    "id": "S05",
@@ -158,7 +158,7 @@
    "piek_kw": 204.0,
    "peildatum": "30-6-2025",
    "woningen": 41,
-   "panelen_tot_vol": 33.5
+   "panelen_tot_vol": 34.5
   },
   {
    "id": "S13",
@@ -180,7 +180,7 @@
    "piek_kw": 117.0,
    "peildatum": "29-6-2025",
    "woningen": 41,
-   "panelen_tot_vol": 30.5
+   "panelen_tot_vol": 31.5
   }
  ],
  "kabel_km": [

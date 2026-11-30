@@ -4,7 +4,7 @@ Lees dit helemaal voordat je iets doet. Het is kort.
 
 ## Wat dit is
 
-Zes buurten in Leiden, elk als een 10 kV-ring met wijktrafo's aan onderstation Leiden Noord. Per buurt staat het net klaar in ESDL en CGMES, voor een winterweek (5 tot en met 11 januari 2026) en een zomerweek (1 tot en met 7 juni 2026), met kwartierwaarden. Het doel: assets toevoegen en zien wat dat doet met de trafo's.
+Zes buurten in Leiden, elk als een 10 kV-ring met wijktrafo's aan onderstation Leiden Noord. Per buurt staat het net klaar in ESDL en CGMES, voor een winterweek (5 tot en met 11 januari 2026) en de zonnigste week van dat jaar (20 tot en met 26 april 2026), met kwartierwaarden. Het doel: assets toevoegen en zien wat dat doet met de trafo's.
 
 ## Waar wat staat
 
@@ -39,14 +39,14 @@ Elke run van `reken.py` duurt ongeveer tien seconden en schrijft `resultaten/<na
 
 Per buurt en per week staan er twee bestanden in `casussen/<buurt>/esdl/`:
 
-- `<buurt>_net_winter.esdl`, `_net_zomer.esdl`: per trafo één vraag. Klein en snel. **Begin hier.**
-- `<buurt>_huishoudens_verbruik_winter.esdl`, `_zomer.esdl`: elke woning apart, alleen verbruik. Gebruik dit als woningen van elkaar moeten verschillen. Alle woningen achter een trafo hebben hetzelfde profiel, dus per trafo is de uitkomst gelijk aan het net-bestand.
+- `<buurt>_net_winter.esdl`, `_net_zonnig.esdl`: per trafo één vraag. Klein en snel. **Begin hier.**
+- `<buurt>_huishoudens_verbruik_winter.esdl`, `_zonnig.esdl`: elke woning apart, alleen verbruik. Gebruik dit als woningen van elkaar moeten verschillen. Alle woningen achter een trafo hebben hetzelfde profiel, dus per trafo is de uitkomst gelijk aan het net-bestand.
 
 Geen van beide bevat zon of warmtepompen: die voeg je toe.
 
 ## Regels
 
-1. Reken altijd beide weken door. Warmtepompen knellen in de winter, zon in de zomer.
+1. Reken altijd beide weken door. Warmtepompen knellen in de winterweek, zon in de zonnigste week.
 2. Eenheden: profielen in watt, `capacity` van een trafo in VA, van een batterij in joule, spanning in volt, kabellengte in meter. Een profiel in kW met het label watt is de fout die we het vaakst zagen.
 3. Schrijf nooit over een bestand in `casussen/` heen. Bewaar je eigen varianten in `werk/`.
 4. Een asset telt alleen mee als het via een poort aan het net hangt (`connectedTo`) en een profiel heeft. Zonder profiel rekent `reken.py` met het opgestelde vermogen, de hele week lang, en meldt dat als aanname.
@@ -58,7 +58,7 @@ Geen van beide bevat zon of warmtepompen: die voeg je toe.
 
 `S01` trafo · `S01-MS` 10 kV-rail · `S01-LS` 400 V-rail · `S01-VRAAG` bestaande vraag · `K01` ringkabel · `OS-T1`, `OS-T2` onderstationstrafo's · `OS-MS-RAIL` · `NET-HS` voeding · `W-<bag-id>` woning · `NIEUW-001-S05` iets wat met `voeg_toe.py` is toegevoegd.
 
-Profielen in elk bestand: `vorm-afname` (1 = jaarpiek van de buurt), `vorm-zon` (W per Wp), `vorm-warmtepomp` (W elektrisch per woning).
+Profielen in elk bestand: `vorm-afname` (1 = jaarpiek van de buurt), `vorm-zon` (W per Wp), `vorm-warmtepomp` (W elektrisch per woning). Zon, vraag en gas komen uit hetzelfde jaar (oktober 2025 tot en met september 2026), dus het weer klopt onderling.
 
 ## Wat het model is en niet is
 
