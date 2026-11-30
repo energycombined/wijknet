@@ -108,10 +108,18 @@ def voeg_samen(inz, week, uit):
         brail = next(a for a in btop.asset if a.id == "OS-MS-RAIL"); bri = next(q for q in brail.port if isinstance(q, esdl.InPort)); bro = next(q for q in brail.port if isinstance(q, esdl.OutPort))
         for a in ar.asset:
             for q in a.port:
-                if q.carrier is not None and q.carrier.eContainer() is not bes.energySystemInformation.carriers and getattr(q.carrier, "name", None) == getattr(car, "name", None): q.carrier = car
+                if q.carrier is not None and q.carrier.eContainer() is not bes.energySystemInformation.carriers:      # dezelfde drager (stroom, gas) maar één keer in het samengevoegde bestand
+                    zelfde = next((c for c in bes.energySystemInformation.carriers.carrier if c.id == q.carrier.id), None)
+                    if zelfde is None: zelfde = q.carrier; bes.energySystemInformation.carriers.carrier.append(zelfde)
+                    q.carrier = zelfde
                 if isinstance(q, esdl.InPort) and ro in q.connectedTo: q.connectedTo.remove(ro); bro.connectedTo.append(q)
                 if isinstance(q, esdl.OutPort) and ri in q.connectedTo: q.connectedTo.remove(ri); q.connectedTo.append(bri)
         for q in profs: bes.energySystemInformation.profiles.profile.append(q)
+        for pp in [pr for a in ar.asset for q in a.port for pr in q.profile]:                                     # eenheden: wijs naar die van het eerste bestand
+            r_ = pp.profileQuantityAndUnit
+            if isinstance(r_, esdl.QuantityAndUnitReference) and r_.reference is not None and bes.energySystemInformation.quantityAndUnits is not None:
+                z = next((c for c in bes.energySystemInformation.quantityAndUnits.quantityAndUnit if c.id == r_.reference.id), None)
+                if z is not None: r_.reference = z
         btop.area.append(ar)
     doel = os.path.join(uit, f"ingeleverd_{week}.esdl"); basis[0].save(doel)
     json.dump(dict(toelichting="Elektrische gegevens die niet in ESDL passen, per ESDL-id; alle waarden zijn aannames.", elementen=side), open(doel.replace(".esdl", ".electrical.json"), "w"), indent=1)

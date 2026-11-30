@@ -19,7 +19,7 @@ Zes buurten in Leiden, elk als een 10 kV-ring met wijktrafo's aan onderstation L
 | `gereedschap/bord.py` | het live bord: telt de ingeleverde resultaten van de zes buurten op tot het onderstation (`bord/README.md`) |
 | `gereedschap/lever_in.py` | rekent het eindplan door voor beide weken en zet de twee resultaatbestanden klaar in `inleveren/<tafelnaam>/` |
 | `inleveren/README.md` | hoe en waar een tafel inlevert |
-| `gereedschap/voor_mapeditor.py` | maakt een variant om in de ESDL MapEditor te bekijken: elk profiel bij zijn eigen poort, en het gasverbruik per wijktrafo erbij |
+| `gereedschap/voor_mapeditor.py` | zet in een ESDL-bestand elk profiel bij zijn eigen poort en voegt het gasverbruik per wijktrafo toe. De `_net_`-bestanden zijn al zo gemaakt |
 | `gereedschap/schema.py` | zoekt ESDL-klassen, attributen, eenheden en enum-waarden op in pyESDL |
 | `skills/` | instructiesets voor ESDL schrijven met pyESDL, profielen en ESSIM (`skills/README.md`) |
 | `voorbeelden/generator_sjabloon.py` | sjabloon voor een eigen aanpassing met pyESDL |
@@ -60,6 +60,10 @@ Geen van beide bevat zon of warmtepompen: die voeg je toe.
 5. Lees de regels `aanname`, `waarschuwing` en `fout` in de uitvoer van `reken.py` en geef ze door aan de gebruiker.
 6. Een trafo is "vol" boven 100% van zijn kVA. De spanning hoort tussen 0,90 en 1,10 pu te blijven.
 7. Zeg wat je niet weet. Het laagspanningsnet in de straat is niet doorgerekend; uitspraken over spanning bij woningen kun je hiermee niet doen.
+
+## Gas
+
+In elk `_net_`-bestand staat per wijktrafo ook het gasverbruik van de woningen erachter (`GasDemand`, id `<trafo>-GAS`, uurprofiel in watt, 8,79 kWh per m³). `voeg_toe.py --warmtepompen` verlaagt dat gas naar rato. Het resultaat van `reken.py` geeft `gas_m3` (gas dat nog in het bestand staat, in die week) en `gas_vermeden_m3`. Er is geen ligging van gasleidingen; het gasnet in het bestand is één knoop.
 
 ## Zelf een ESDL aanpassen
 

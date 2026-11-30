@@ -16,10 +16,13 @@ from esdl.esdl_handler import EnergySystemHandler
 
 COP, KETEL = 2.5, 0.9            # zoals in opbouw/herbouw.py: warmtepompstroom = gas x 8,79 x 0,9 / 2,5
 
-def voor_mapeditor(inpad, uitpad, gas=True):
-    esh = EnergySystemHandler(); es = esh.load_file(inpad); es.name = (es.name or "") + " (voor MapEditor)"; es.id = str(uuid.uuid4()); esi = es.energySystemInformation
+def voor_mapeditor(inpad, uitpad, gas=True, naam_suffix=" (voor MapEditor)"):
+    esh = EnergySystemHandler(); es = esh.load_file(inpad); es.id = str(uuid.uuid4()); esi = es.energySystemInformation
+    if any(a.id == "GASNET" for a in es.eAllContents() if isinstance(a, esdl.EnergyAsset)): gas = False        # al gedaan
+    if naam_suffix: es.name = (es.name or "") + naam_suffix
     if esi.quantityAndUnits is None: esi.quantityAndUnits = esdl.QuantityAndUnits(id=str(uuid.uuid4()))
-    qau = esdl.QuantityAndUnitType(id="vermogen-watt", description="Vermogen in W", physicalQuantity=esdl.PhysicalQuantityEnum.POWER, unit=esdl.UnitEnum.WATT); esi.quantityAndUnits.quantityAndUnit.append(qau)
+    qau = next((q for q in esi.quantityAndUnits.quantityAndUnit if q.id == "vermogen-watt"), None)
+    if qau is None: qau = esdl.QuantityAndUnitType(id="vermogen-watt", description="Vermogen in W", physicalQuantity=esdl.PhysicalQuantityEnum.POWER, unit=esdl.UnitEnum.WATT); esi.quantityAndUnits.quantityAndUnit.append(qau)
     def eigen(naam, start, stap, waarden, pid):
         p = esdl.TimeSeriesProfile(id=pid, name=naam, startDateTime=start, timestep=stap, values=[float(round(v, 1)) for v in waarden]); p.profileQuantityAndUnit = esdl.QuantityAndUnitReference(reference=qau); return p
     n = 0; vormen = {p.id: p for p in esi.profiles.profile} if esi.profiles else {}

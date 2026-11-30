@@ -13,8 +13,12 @@ Hetzelfde net staat klaar in twee talen.
 
 | Bestand | Inhoud | Gebruik |
 |---|---|---|
-| `_net_` | per trafo één vraag, geen zon of warmtepomp | begin hier |
+| `_net_` | per trafo één stroomvraag en één gasvraag, elk met een eigen profiel bij de poort; geen zon of warmtepomp | begin hier; ook te openen in de ESDL MapEditor |
 | `_huishoudens_verbruik_` | elke woning apart, alleen verbruik | per woning aanpassen, op de kaart bekijken |
+
+**Gas.** In de `_net_`-bestanden hangt per wijktrafo een `GasDemand` met het uurprofiel van de woningen erachter aan één `GasNetwork`. De ligging van gasleidingen zit niet in de data: de lijnen naar het gasnet zijn geen echte leidingen. Voeg je warmtepompen toe met `voeg_toe.py`, dan wordt het gasprofiel bij die trafo naar rato kleiner. `reken.py` rekent alleen het elektriciteitsnet door en meldt het gas dat nog in het bestand staat (`gas_m3`) en het gas dat de warmtepompen vermijden (`gas_vermeden_m3`).
+
+**Profielen.** Elke poort heeft zijn eigen profiel in watt (`TimeSeriesProfile`), zodat je het in de MapEditor kunt openen. De drie gedeelde vormprofielen (`vorm-afname`, `vorm-zon`, `vorm-warmtepomp`) staan er ook nog in; `voeg_toe.py` gebruikt ze. De `_huishoudens_`-bestanden verwijzen nog naar die vormprofielen (anders worden ze tientallen MB); maak er met `gereedschap/voor_mapeditor.py` zelf een MapEditor-variant van als je dat wilt.
 
 Scenario's maak je zelf met `gereedschap/voeg_toe.py`. Kant-en-klare scenariobestanden (elke woning een paneel, elke woning een warmtepomp, en varianten voor ESSIM) staan niet in de repo; ze komen uit `opbouw/herbouw.py`.
 

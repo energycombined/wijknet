@@ -99,6 +99,7 @@
  },
  "warmtepomp_kwh_el": 129329.4,
  "gas_vermeden_m3": 40870.1,
+ "gas_m3": 0.0,
  "aannames": [
   "blindvermogen van belasting = 0.2 x werkelijk vermogen (staat niet in ESDL)",
   "48 verbruikers en 24 opwekkers samengevoegd per knoop (24 belastingen, 24 opwek)"
@@ -106,7 +107,7 @@
  "waarschuwingen": [],
  "fouten": [],
  "aantallen": {
-  "esdl_assets": 173,
+  "esdl_assets": 192,
   "knopen": 50,
   "stations": 25,
   "kabels": 25,
@@ -156,7 +157,7 @@
   4.7274,
   4.8064,
   4.9481,
-  4.8978,
+  4.8979,
   4.8853,
   4.7555,
   4.722,

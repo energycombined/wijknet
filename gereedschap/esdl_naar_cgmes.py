@@ -80,6 +80,8 @@ def vertaal(pad, uitmap=None, tijdstip="piek", per_asset=False, tanphi=0.2, zijb
         i, o = poorten(a)
         if isinstance(a, (esdl.Bus, esdl.Joint)):
             continue
+        if a.port and not i and not o:                              # hangt alleen aan een andere energiedrager (gas, warmte): geen deel van het elektriciteitsnet
+            R["overgeslagen"].append(f"{a.id}: {type(a).__name__} op een andere energiedrager dan elektriciteit"); continue
         if isinstance(a, (esdl.ElectricityCable, esdl.Transformer)):
             if len(i) != 1 or len(o) != 1 or not hangt(i[0]) or not hangt(o[0]):
                 R["fouten"].append(f"{a.id}: {type(a).__name__} hangt niet aan twee kanten vast"); continue
@@ -143,6 +145,7 @@ def vertaal(pad, uitmap=None, tijdstip="piek", per_asset=False, tanphi=0.2, zijb
                 m = pr.multiplier if pr.multiplier is not None else 1.0; pr = pr.reference
             if isinstance(pr, esdl.TimeSeriesProfile) and len(pr.values):
                 q = pr.profileQuantityAndUnit
+                if isinstance(q, esdl.QuantityAndUnitReference): q = q.reference
                 if q is None:
                     aanname(f"profiel {pr.id}: geen eenheid, watt aangenomen") if len(R["aannames"]) < 40 else None; f = 1.0
                 else:
@@ -279,6 +282,13 @@ def vertaal(pad, uitmap=None, tijdstip="piek", per_asset=False, tanphi=0.2, zijb
             VO[t_] = float(-net.get_generators().loc[bid, "p"] + sum(x.active_power_mismatch for x in r_[0].slack_bus_results)) if ok_ else np.nan
             bb = net.get_bus_breaker_view_buses(); pu = (bb.v_mag / bb.voltage_level_id.map(nom)).dropna(); VMIN[t_], VMAX[t_] = (pu.min(), pu.max()) if len(pu) else (np.nan, np.nan)
         TS = np.nan_to_num(TS); uur = stap / 3600
+        gas_m3 = 0.0                                                 # gas dat nog in het bestand staat (GasDemand met een profiel in watt)
+        for a in A:
+            if isinstance(a, esdl.GasDemand):
+                for q in a.port:
+                    try: r_ = reeks(q, a)
+                    except Fout: r_ = None
+                    if r_ is not None: gas_m3 += float(np.sum(r_[0])) / 1000 * (r_[2] / 3600) / 8.79
         wp_el = wp_warmte = 0.0                                      # warmtepompen: elektriciteit in de periode, en het gas dat een cv-ketel voor dezelfde warmte had verstookt
         for a, k, v in Lw:
             if isinstance(a, esdl.HeatPump):
@@ -286,7 +296,7 @@ def vertaal(pad, uitmap=None, tijdstip="piek", per_asset=False, tanphi=0.2, zijb
         R["week"] = dict(start=start.isoformat(), tijdstap_s=stap, stappen=n, niet_geconvergeerd=int(mis_n), voeding_max_mw=round(float(np.nanmax(VO)), 4), voeding_min_mw=round(float(np.nanmin(VO)), 4),
                          spanning_min_pu=round(float(np.nanmin(VMIN)), 4), spanning_max_pu=round(float(np.nanmax(VMAX)), 4), trafos_boven_100=int((TS.max(axis=0) > 100).sum()), trafos=len(tid), trafo_mva={i: float(tr.rated_s[i]) for i in tid},
                          trafo_max_pct={i: round(float(TS[:, j].max()), 1) for j, i in enumerate(tid)}, trafo_uren_boven_100={i: round(float((TS[:, j] > 100).sum() * uur), 2) for j, i in enumerate(tid)},
-                         warmtepomp_kwh_el=round(wp_el, 1), gas_vermeden_m3=round(wp_warmte / (0.9 * 8.79), 1), voeding_mw=[round(float(x), 4) for x in VO], trafo_p_kw={i: [round(float(x), 1) for x in np.nan_to_num(TP[:, j])] for j, i in enumerate(tid)})
+                         warmtepomp_kwh_el=round(wp_el, 1), gas_vermeden_m3=round(wp_warmte / (0.9 * 8.79), 1), gas_m3=round(gas_m3, 1), voeding_mw=[round(float(x), 4) for x in VO], trafo_p_kw={i: [round(float(x), 1) for x in np.nan_to_num(TP[:, j])] for j, i in enumerate(tid)})
     return R, net
 
 

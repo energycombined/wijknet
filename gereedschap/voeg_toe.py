@@ -36,9 +36,20 @@ def voeg_toe(inpad, uitpad, trafos, zon_kwp=0, warmtepompen=0, laadpalen=0, laad
     deel = {t: (won[t] / sum(won.values()) if naar_woningen else 1 / len(trafos)) for t in trafos}; log = []; nr = sum(1 for i in A if i.startswith("NIEUW-"))
     def rail(t):
         l = A[t + "-LS"]; return next(p for p in l.port if isinstance(p, esdl.InPort)), next(p for p in l.port if isinstance(p, esdl.OutPort))
-    def reeks(pid, waarden):
-        p = esdl.TimeSeriesProfile(id=pid, startDateTime=start, timestep=stap, values=[float(round(x, 1)) for x in waarden])
-        p.profileQuantityAndUnit = esdl.QuantityAndUnitType(id=pid + "-qau", physicalQuantity=esdl.PhysicalQuantityEnum.POWER, unit=esdl.UnitEnum.WATT); return p
+    esi = es.energySystemInformation; watt = next((q for q in (esi.quantityAndUnits.quantityAndUnit if esi.quantityAndUnits else []) if q.id == "vermogen-watt"), None)
+    def reeks(pid, waarden, naam_=None):
+        """Een eigen profiel bij de poort, in watt: zo is het in de MapEditor te openen."""
+        p = esdl.TimeSeriesProfile(id=pid, name=naam_, startDateTime=start, timestep=stap, values=[float(round(x, 1)) for x in waarden])
+        p.profileQuantityAndUnit = esdl.QuantityAndUnitReference(reference=watt) if watt is not None else esdl.QuantityAndUnitType(id=pid + "-qau", physicalQuantity=esdl.PhysicalQuantityEnum.POWER, unit=esdl.UnitEnum.WATT); return p
+    def minder_gas(t, k):
+        """k woningen bij trafo t gaan van het gas af: het gasprofiel bij die trafo wordt naar rato kleiner."""
+        g = A.get(t + "-GAS")
+        if g is None or not g.port or not g.port[0].profile: return
+        import re as _re
+        m = _re.search(r"(\d+) woningen", g.name or ""); tot = int(m.group(1)) if m else 0; m2 = _re.search(r"(\d+) nog op gas", g.name or ""); op = int(m2.group(1)) if m2 else tot
+        if op <= 0: return
+        nieuw_ = max(op - k, 0.0); f = nieuw_ / op; pr = g.port[0].profile[0]; w = [x * f for x in pr.values]; pr.values.clear(); pr.values.extend([float(round(x, 1)) for x in w]); g.power = (g.power or 0) * f
+        g.name = f"Gasverbruik bij {t} ({tot} woningen, {nieuw_:.0f} nog op gas)"
     def plaats(t, asset, uit=False):
         nonlocal nr
         nr += 1; asset.id = f"NIEUW-{nr:03d}-{t}"; g = A[t].geometry; asset.geometry = esdl.Point(lat=g.lat + 0.00012 * (nr % 5 - 2), lon=g.lon + 0.0002); A[t].eContainer().asset.append(asset); li, lo = rail(t)
@@ -50,10 +61,10 @@ def voeg_toe(inpad, uitpad, trafos, zon_kwp=0, warmtepompen=0, laadpalen=0, laad
     for t in trafos:
         if zon_kwp:
             kwp = zon_kwp * deel[t]; p = plaats(t, esdl.PVInstallation(name=naam or f"Zon {kwp:.0f} kWp bij {t}", power=kwp * 1000), uit=True)
-            p.profile.append(esdl.ProfileReference(id=p.id + "-p", reference=P["vorm-zon"], multiplier=kwp * 1000)); log.append(f"{t}: zon {kwp:.0f} kWp")
+            p.profile.append(reeks(p.id + "-p", np.array(P["vorm-zon"].values) * kwp * 1000, f"Zon {kwp:.0f} kWp bij {t}")); log.append(f"{t}: zon {kwp:.0f} kWp")
         if warmtepompen:
             k = warmtepompen * deel[t]; top = max(P["vorm-warmtepomp"].values); p = plaats(t, esdl.HeatPump(name=naam or f"{k:.0f} warmtepompen bij {t}", power=top * k * 2.5, COP=2.5))
-            p.profile.append(esdl.ProfileReference(id=p.id + "-p", reference=P["vorm-warmtepomp"], multiplier=float(k))); log.append(f"{t}: {k:.0f} warmtepompen (piek {top * k / 1000:.0f} kW elektrisch)")
+            p.profile.append(reeks(p.id + "-p", np.array(P["vorm-warmtepomp"].values) * float(k), f"{k:.0f} warmtepompen bij {t}")); minder_gas(t, k); log.append(f"{t}: {k:.0f} warmtepompen (piek {top * k / 1000:.0f} kW elektrisch)")
         if laadpalen:
             k = laadpalen * deel[t]; uur = [(start.hour + (start.minute * 60 + i * stap) // 3600) % 24 for i in range(n)]; w = [LAADVORM.get(h, 0.05) * laadpaal_kw * 1000 * k for h in uur]
             p = plaats(t, esdl.EVChargingStation(name=naam or f"{k:.0f} laadpalen van {laadpaal_kw:.0f} kW bij {t}", power=laadpaal_kw * 1000 * k)); p.profile.append(reeks(p.id + "-p", w)); log.append(f"{t}: {k:.0f} laadpalen (aanname laadvorm, piek {max(w) / 1000:.0f} kW)")

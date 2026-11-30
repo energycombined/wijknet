@@ -99,13 +99,14 @@
  },
  "warmtepomp_kwh_el": 0.0,
  "gas_vermeden_m3": 0.0,
+ "gas_m3": 8181.1,
  "aannames": [
   "blindvermogen van belasting = 0.2 x werkelijk vermogen (staat niet in ESDL)"
  ],
  "waarschuwingen": [],
  "fouten": [],
  "aantallen": {
-  "esdl_assets": 125,
+  "esdl_assets": 144,
   "knopen": 50,
   "stations": 25,
   "kabels": 25,
