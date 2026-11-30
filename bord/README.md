@@ -11,8 +11,9 @@ Zonder `--inzendingen` leest het bord de map `inzendingen` die náást de repo s
 Open daarna `bord/bord.html` in een browser. De pagina ververst zichzelf elke 5 seconden; het script kijkt elke 3 seconden of er iets nieuws in de map staat.
 
 - **Start**: zonder inzendingen toont het bord de situatie nu (alleen het gemeten verbruik, geen extra zon of warmtepompen).
-- **Inzending**: een resultaatbestand van `reken.py` (`<naam>_winter.json`, `<naam>_zonnig.json`) of een `.esdl`-bestand. Het bord herkent de buurt aan de naam van het energiesysteem in het bestand.
+- **Inzending**: een resultaatbestand van `reken.py` (`<naam>_winter.json`, `<naam>_zonnig.json`) of een `.esdl`-bestand (staat het `.json` met dezelfde naam ernaast, dan rekent het bord het `.esdl` niet nog eens door). Het bord herkent de buurt aan de naam van het energiesysteem in het bestand.
 - **Optellen**: per buurt en per week telt de laatst ingeleverde; de andere buurten tellen mee zoals ze nu zijn. Het totaal is de som van de zes voedingen, kwartier voor kwartier.
+- **Tabblad Kaart en ESDL**: het bord voegt de zes buurten samen tot één ESDL voor het hele onderstation (`bord/ingeleverd_winter.esdl` en `_zonnig.esdl`, met zijbestand), met per buurt het laatst ingeleverde `.esdl` en anders de buurt zoals hij nu is. De kaart toont de ringen, de wijktrafo's (kleur naar belasting in de winterweek) en wat de tafels hebben toegevoegd. De samengevoegde bestanden zijn door te rekenen met `reken.py` en te openen in de ESDL MapEditor.
 - **Gas**: `reken.py` telt de stroom van alle warmtepompen in het bestand op en rekent uit hoeveel gas een cv-ketel voor dezelfde warmte had verstookt (rendement 0,9; 8,79 kWh per m³). Dat is het vermeden gas. Het gas nu is wat het geval 'elke woning een warmtepomp' vermijdt. Al het gas van de buurt is over de woningen verdeeld, dus ook dat van bedrijven; koken en warm water zitten erin.
 - **Stippellijn**: ter vergelijking het geval dat elke woning een warmtepomp en 5 zonnepanelen heeft (`casussen/<buurt>/esdl/<buurt>_net_warmtepomp_5panelen_<week>.esdl`).
 

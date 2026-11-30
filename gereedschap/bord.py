@@ -51,6 +51,95 @@ def verzamel(inz):
     for r in alle: laatste[(r["_buurt"], r["week"])] = r
     return basis, alle, laatste
 
+_ESDL = {}                                                             # (pad, mtime) -> (buurt, week): een bestand maar één keer openen
+def esdl_info(pad):
+    k = (pad, os.path.getmtime(pad))
+    if k not in _ESDL:
+        try:
+            from esdl.esdl_handler import EnergySystemHandler
+            es = EnergySystemHandler().load_file(pad); b = buurt_van(dict(systeem=es.name or "", bestand=os.path.basename(pad)))
+            st = [q.startDateTime for q in es.energySystemInformation.profiles.profile if getattr(q, "startDateTime", None)]
+            _ESDL[k] = (b, ("winter" if st[0].month in (10, 11, 12, 1, 2) else "zonnig") if st else None)
+        except Exception as ex:
+            _ESDL[k] = (None, None)
+    return _ESDL[k]
+
+def laatste_esdl(inz):
+    """Per (buurt, week) het laatst ingeleverde ESDL-bestand."""
+    L = {}
+    for f in sorted(glob.glob(os.path.join(inz, "**", "*.esdl"), recursive=True), key=os.path.getmtime):
+        b, w = esdl_info(f)
+        if b and w: L[(b, w)] = f
+    return L
+
+def voeg_samen(inz, week, uit):
+    """Eén ESDL voor het hele onderstation: per buurt het ingeleverde bestand, anders de buurt zoals hij nu is."""
+    import esdl; from esdl.esdl_handler import EnergySystemHandler
+    L = laatste_esdl(inz); basis = None; side = {}; info = []
+    for nr, b in enumerate(BUURTEN, 1):
+        std = f"{HIER}/casussen/{slug(b)}/esdl/{slug(b)}_net_{week}.esdl"; nu_ids = {a.id for a in EnergySystemHandler().load_file(std).eAllContents() if isinstance(a, esdl.EnergyAsset)}
+        for pad in ([L[(b, week)]] if (b, week) in L else []) + [std]:
+            try:
+                esh = EnergySystemHandler(); es = esh.load_file(pad); top = es.instance[0].area; ar = top.area[0]; pre = f"B{nr}-"
+                rail = next(a for a in top.asset if a.id == "OS-MS-RAIL"); ri = next(q for q in rail.port if isinstance(q, esdl.InPort)); ro = next(q for q in rail.port if isinstance(q, esdl.OutPort))
+                break
+            except Exception as ex:
+                print(f"ESDL van {b} niet samen te voegen ({os.path.basename(pad)}): {type(ex).__name__} {ex}")
+        zij = pad.replace(".esdl", ".electrical.json"); zij = zij if os.path.exists(zij) else std.replace(".esdl", ".electrical.json")
+        for k, v in json.load(open(zij)).get("elementen", {}).items(): side[pre + k] = v
+        nieuw = []
+        for a in list(ar.asset):
+            g = a.geometry
+            if a.id not in nu_ids and isinstance(g, esdl.Point): nieuw.append(dict(soort=type(a).__name__, naam=a.name, lat=g.lat, lon=g.lon, kw=(getattr(a, "power", 0) or getattr(a, "maxChargeRate", 0) or 0) / 1000))
+            a.id = pre + a.id
+            for q in a.port:
+                q.id = pre + (q.id or ""); 
+                for pr in q.profile: pr.id = pre + (pr.id or "")
+        profs = list(es.energySystemInformation.profiles.profile)
+        for q in profs:
+            q.id = pre + q.id; q.name = f"{q.name} ({b})"
+            if q.profileQuantityAndUnit is not None and getattr(q.profileQuantityAndUnit, "id", None): q.profileQuantityAndUnit.id = pre + q.profileQuantityAndUnit.id
+        kabels = [[(pt.lat, pt.lon) for pt in a.geometry.point] for a in ar.asset if isinstance(a, esdl.ElectricityCable) and isinstance(a.geometry, esdl.Line)]
+        trafos = [dict(id=a.id[len(pre):], lat=a.geometry.lat, lon=a.geometry.lon) for a in ar.asset if isinstance(a, esdl.Transformer) and isinstance(a.geometry, esdl.Point)]
+        info.append(dict(buurt=b, ingeleverd=pad != std, bestand=os.path.basename(pad), kabels=kabels, trafos=trafos, nieuw=nieuw))
+        if basis is None:
+            basis = (esh, es); es.name = f"OS Leiden Noord: zes buurten met de ingeleverde plannen ({WEKEN[week].lower()})"; continue
+        bes = basis[1]; btop = bes.instance[0].area; car = bes.energySystemInformation.carriers.carrier[0]
+        brail = next(a for a in btop.asset if a.id == "OS-MS-RAIL"); bri = next(q for q in brail.port if isinstance(q, esdl.InPort)); bro = next(q for q in brail.port if isinstance(q, esdl.OutPort))
+        for a in ar.asset:
+            for q in a.port:
+                if q.carrier is not None and q.carrier.eContainer() is not bes.energySystemInformation.carriers and getattr(q.carrier, "name", None) == getattr(car, "name", None): q.carrier = car
+                if isinstance(q, esdl.InPort) and ro in q.connectedTo: q.connectedTo.remove(ro); bro.connectedTo.append(q)
+                if isinstance(q, esdl.OutPort) and ri in q.connectedTo: q.connectedTo.remove(ri); q.connectedTo.append(bri)
+        for q in profs: bes.energySystemInformation.profiles.profile.append(q)
+        btop.area.append(ar)
+    doel = os.path.join(uit, f"ingeleverd_{week}.esdl"); basis[0].save(doel)
+    json.dump(dict(toelichting="Elektrische gegevens die niet in ESDL passen, per ESDL-id; alle waarden zijn aannames.", elementen=side), open(doel.replace(".esdl", ".electrical.json"), "w"), indent=1)
+    return doel, info
+
+SOORT = {"PVInstallation": ("zon", "#f2a900", "o"), "HeatPump": ("warmtepomp", "#c0392b", "^"), "EVChargingStation": ("laadpalen", "#1e8e5a", "s"), "Battery": ("batterij", "#8e44ad", "D")}
+
+def kaart(info, kpi_w):
+    import matplotlib.pyplot as plt
+    fig, ax = plt.subplots(figsize=(11.2, 7.6)); k = np.cos(np.radians(52.165)); lijst = []
+    for i, d in enumerate(info):
+        for lijn in d["kabels"]: ax.plot([q[1] * k for q in lijn], [q[0] for q in lijn], color=KLEUR[i], lw=1.6, alpha=.8, zorder=2)
+        pct = kpi_w["pct"][i]
+        for t in d["trafos"]:
+            v = pct.get(t["id"], 0); ax.scatter(t["lon"] * k, t["lat"], s=46, marker="s", color="#c0392b" if v > 100 else ("#f57118" if v > 80 else "#ffffff"), edgecolor=KLEUR[i], lw=1.4, zorder=4)
+        for a in d["nieuw"]:
+            naam, kl, m = SOORT.get(a["soort"], (a["soort"], "#5b6475", "P")); ax.scatter((a["lon"] + 0.00035 * (list(SOORT).index(a["soort"]) - 1.5 if a["soort"] in SOORT else 2)) * k, a["lat"], s=16 + 2.5 * np.sqrt(max(a["kw"], 0)), marker=m, color=kl, alpha=.75, edgecolor="white", lw=.5, zorder=5)
+        if d["trafos"]:
+            ax.text(np.mean([t["lon"] for t in d["trafos"]]) * k, max(t["lat"] for t in d["trafos"]) + 0.0006, f"{i+1} {d['buurt']}" + ("" if d["ingeleverd"] else " (nu)"), color=KLEUR[i], fontsize=10, fontweight="bold", ha="center", zorder=6)
+        som = {}
+        for a in d["nieuw"]: som[SOORT.get(a["soort"], (a["soort"],))[0]] = som.get(SOORT.get(a["soort"], (a["soort"],))[0], 0) + a["kw"]
+        lijst.append((d, som))
+    from matplotlib.lines import Line2D
+    H = [Line2D([], [], marker="s", ls="", color="w", markeredgecolor="#5b6475", markerfacecolor=c, markersize=8, label=l) for c, l in (("#ffffff", "wijktrafo tot 80%"), ("#f57118", "80 tot 100%"), ("#c0392b", "boven 100% (winterweek)"))]
+    H += [Line2D([], [], marker=m, ls="", color=c, markersize=8, label=f"toegevoegd: {n}") for n, c, m in SOORT.values()]
+    ax.legend(handles=H, loc="lower left", fontsize=8, frameon=True, framealpha=.9); ax.set_aspect("equal"); ax.axis("off"); fig.tight_layout()
+    return png(fig), lijst
+
 def png(fig):
     import matplotlib.pyplot as plt
     b = io.BytesIO(); fig.savefig(b, format="png", dpi=110, facecolor="white"); plt.close(fig); return "data:image/png;base64," + base64.b64encode(b.getvalue()).decode()
@@ -77,7 +166,7 @@ def bouw(inz, uit):
         gnu = [float(x.get("gas_vermeden_m3", 0)) if x else 0.0 for x in al]          # gas nu = wat het geval 'iedereen een warmtepomp' aan gas vermijdt
         gact = [max(g - (float(laatste[(b, w)].get("gas_vermeden_m3", 0)) if (b, w) in laatste else 0.0), 0.0) for g, b in zip(gnu, BUURTEN)]
         kpi[w] = dict(gas_nu=gnu, gas_act=gact, nu_max=float(Snu.max()), nu_min=float(Snu.min()), act_max=float(Sact.max()), act_min=float(Sact.min()), vol_nu=[vol(x) for x in nu], vol_act=[vol(x) for x in act], n=[len(wijk(x)) for x in nu],
-                      top=[max(x["trafo_max_pct"][k] for k in wijk(x)) for x in act], wie=[(laatste[(b, w)]["naam"] if (b, w) in laatste else None) for b in BUURTEN])
+                      pct=[x["trafo_max_pct"] for x in act], top=[max(x["trafo_max_pct"][k] for k in wijk(x)) for x in act], wie=[(laatste[(b, w)]["naam"] if (b, w) in laatste else None) for b in BUURTEN])
     fig, axs = plt.subplots(1, 3, figsize=(11.5, 2.9), gridspec_kw=dict(width_ratios=[1, 1, 1.1])); x = np.arange(len(BUURTEN))
     for ax, (w, titel) in zip(axs, WEKEN.items()):
         ax.bar(x - .2, kpi[w]["vol_nu"], .4, color="#c9d0d8", label="nu"); ax.bar(x + .2, kpi[w]["vol_act"], .4, color=KLEUR, label="met inzending")
@@ -95,15 +184,23 @@ def bouw(inz, uit):
                  f'<div class="r">winter: <b>{w1["vol_act"][i]}</b> van {w1["n"][i]} vol, hoogste {w1["top"][i]:.0f}%{" ✓" if w1["wie"][i] else ""}</div><div class="r">zonnig: <b>{w2["vol_act"][i]}</b> van {w2["n"][i]} vol, hoogste {w2["top"][i]:.0f}%{" ✓" if w2["wie"][i] else ""}</div></div>'
     rijen = "".join(f"<tr><td>{dt.datetime.fromtimestamp(r['_tijd']).strftime('%H:%M:%S')}</td><td>{html.escape(r['naam'])}</td><td>{r['_buurt']}</td><td>{r['week']}</td><td>{r['voeding_max_mw']:.2f}</td><td>{r['voeding_min_mw']:.2f}</td><td>{vol(r)} van {len(wijk(r))}</td></tr>" for r in alle[::-1][:12])
     W, Z = kpi["winter"], kpi["zonnig"]; d = lambda a, b: "" if abs(a - b) < 0.05 else (f'<span class="was">was {b}</span>' if isinstance(b, int) else f'<span class="was">was {b:.1f}</span>')
+    try:
+        doel_w, info = voeg_samen(inz, "winter", uit); doel_z, _ = voeg_samen(inz, "zonnig", uit); kaartbeeld, lijst = kaart(info, W)
+        rij2 = "".join(f"<tr><td><b style='color:{KLEUR[i]}'>{i+1} {d['buurt']}</b></td><td>{html.escape(d['bestand']) if d['ingeleverd'] else '<span style=color:#9aa3ad>nog niets ingeleverd: de buurt zoals hij nu is</span>'}</td><td>{', '.join(f'{n} {v:,.0f} kW'.replace(',', '.') for n, v in som.items()) or '-'}</td></tr>" for i, (d, som) in enumerate(lijst))
+        tab2 = f'<div class="onder" style="grid-template-columns:1.5fr 1fr"><div class="kaart"><img src="{kaartbeeld}"></div><div class="kaart"><h3 style="margin:8px 8px 4px">Eén ESDL voor het hele onderstation</h3><p style="margin:0 8px 10px;font-size:14px">De zes buurten zijn samengevoegd tot één energiesysteem, met per buurt het laatst ingeleverde plan. Te openen in de ESDL MapEditor:<br><code>{html.escape(os.path.abspath(doel_w))}</code><br><code>{html.escape(os.path.abspath(doel_z))}</code></p><table><tr><th>buurt</th><th>ingeleverd bestand</th><th>toegevoegd</th></tr>{rij2}</table></div></div>'
+    except Exception as ex:
+        tab2 = f'<div class="onder"><div class="kaart">De kaart kon niet worden gemaakt: {html.escape(type(ex).__name__ + ": " + str(ex))}</div></div>'
     GN, GA = sum(W["gas_nu"]), sum(W["gas_act"]); gasd = "" if GN - GA < 1 else f'<span class="was">{(GN - GA) / GN * 100:.0f}% minder</span>'
     pagina = f"""<!doctype html><html lang="nl"><head><meta charset="utf-8"><meta http-equiv="refresh" content="5"><title>Onderstation Leiden Noord: live</title><style>
 body{{font-family:Calibri,Arial,sans-serif;margin:0;background:#f0f3fa;color:#00030a}} header{{background:#123eb7;color:#fff;padding:14px 28px;display:flex;justify-content:space-between;align-items:baseline}} h1{{margin:0;font-size:28px}}
 .kpis{{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;padding:14px 28px 0}} .kpi{{background:#fff;border-radius:10px;padding:12px 16px}} .kpi .g{{font-size:32px;font-weight:700;color:#123eb7}} .kpi .l{{font-size:14px;color:#5b6475}} .was{{font-size:15px;color:#f57118;margin-left:8px;font-weight:400}}
 .rij{{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:14px 28px 0}} .kaart{{background:#fff;border-radius:10px;padding:8px}} .kaart img{{width:100%}}
 .tegels{{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;padding:14px 28px 0}} .tegel{{background:#fff;border-radius:10px;padding:10px 12px;position:relative}} .nr{{position:absolute;right:12px;top:6px;font-size:26px;font-weight:700;color:#c9d0d8}} .b{{font-weight:700;font-size:17px}} .wie{{font-size:13px;color:#9aa3ad;margin:2px 0 6px}} .wie.ok{{color:#1e8e5a;font-weight:700}} .r{{font-size:13px}}
+nav{{padding:10px 28px 0}} nav a{{display:inline-block;padding:7px 18px;margin-right:6px;border-radius:8px 8px 0 0;background:#dfe6f6;color:#123eb7;text-decoration:none;font-weight:700}} nav a.aan{{background:#123eb7;color:#fff}} code{{font-size:12px;word-break:break-all}}
 table{{width:100%;border-collapse:collapse;font-size:13px}} td,th{{padding:4px 8px;text-align:left;border-bottom:1px solid #e3e8f2}} th{{color:#5b6475}} .onder{{display:grid;grid-template-columns:1.25fr 1fr;gap:14px;padding:14px 28px 20px}}
 </style></head><body><header><h1>Onderstation Leiden Noord: zes buurten samen</h1><div style="text-align:right">{len(alle)} inzendingen · bijgewerkt {dt.datetime.now().strftime('%H:%M:%S')}<br><span style="font-size:13px;opacity:.85">inleveren: {html.escape(LINK)} · map: {html.escape(os.path.abspath(inz))}</span></div></header>
-<div class="kpis"><div class="kpi"><div class="g">{W['act_max']:.1f} MW{d(W['act_max'], W['nu_max'])}</div><div class="l">hoogste afname in de winterweek</div></div>
+<nav><a href="#bord" id="t1">Onderstation</a><a href="#kaart" id="t2">Kaart en ESDL</a></nav>
+<section id="bord"><div class="kpis"><div class="kpi"><div class="g">{W['act_max']:.1f} MW{d(W['act_max'], W['nu_max'])}</div><div class="l">hoogste afname in de winterweek</div></div>
 <div class="kpi"><div class="g">{-min(Z['act_min'], 0):.1f} MW{d(-min(Z['act_min'], 0), -min(Z['nu_min'], 0))}</div><div class="l">hoogste teruglevering in de zonnigste week</div></div>
 <div class="kpi"><div class="g">{sum(W['vol_act'])} van {sum(W['n'])}{d(sum(W['vol_act']), sum(W['vol_nu']))}</div><div class="l">wijktrafo's boven 100%, winterweek</div></div>
 <div class="kpi"><div class="g">{sum(Z['vol_act'])} van {sum(Z['n'])}{d(sum(Z['vol_act']), sum(Z['vol_nu']))}</div><div class="l">wijktrafo's boven 100%, zonnigste week</div></div>
@@ -111,6 +208,8 @@ table{{width:100%;border-collapse:collapse;font-size:13px}} td,th{{padding:4px 8
 <div class="rij"><div class="kaart"><img src="{beelden['winter']}"></div><div class="kaart"><img src="{beelden['zonnig']}"></div></div>
 <div class="tegels">{tegel}</div>
 <div class="onder"><div class="kaart"><img src="{beelden['trafo']}"></div><div class="kaart"><table><tr><th>tijd</th><th>tafel</th><th>buurt</th><th>week</th><th>max MW</th><th>min MW</th><th>trafo's vol</th></tr>{rijen or '<tr><td colspan=7>Nog geen inzendingen. Het bord toont de situatie nu.</td></tr>'}</table></div></div>
+</section><section id="kaart">{tab2}</section>
+<script>function k(){{var h=location.hash=="#kaart";document.getElementById("bord").style.display=h?"none":"block";document.getElementById("kaart").style.display=h?"block":"none";document.getElementById("t1").className=h?"":"aan";document.getElementById("t2").className=h?"aan":"";}}window.addEventListener("hashchange",k);k();</script>
 </body></html>"""
     tmp = os.path.join(uit, "bord.html.tmp"); open(tmp, "w", encoding="utf-8").write(pagina); os.replace(tmp, os.path.join(uit, "bord.html")); return len(alle)
 
@@ -119,6 +218,7 @@ def reken_esdl(inz):
     uit = os.path.join(inz, "_berekend"); n = 0
     for f in glob.glob(os.path.join(inz, "**", "*.esdl"), recursive=True):
         stam = re.sub(r"[^A-Za-z0-9_-]+", "_", os.path.splitext(os.path.basename(f))[0]); klaar = glob.glob(os.path.join(uit, stam + "_*.json")) + glob.glob(os.path.join(uit, stam + ".fout.txt"))
+        if os.path.exists(os.path.splitext(f)[0] + ".json") or "_berekend" in f: continue          # het resultaat is al mee ingeleverd
         if klaar and max(os.path.getmtime(k) for k in klaar) >= os.path.getmtime(f): continue
         os.makedirs(uit, exist_ok=True)
         try:
@@ -137,7 +237,7 @@ if __name__ == "__main__":
     print(f"Bord: {os.path.join(uit, 'bord.html')}  ·  inzendingen uit: {os.path.abspath(inz)}  ·  stoppen met Ctrl-C")
     while True:
         reken_esdl(inz)
-        sig = sorted((f, os.path.getmtime(f), os.path.getsize(f)) for f in glob.glob(os.path.join(inz, "**", "*.json"), recursive=True))
+        sig = sorted((f, os.path.getmtime(f), os.path.getsize(f)) for e in ("*.json", "*.esdl") for f in glob.glob(os.path.join(inz, "**", e), recursive=True))
         if sig != vorige:
             try:
                 n = bouw(inz, uit); print(dt.datetime.now().strftime("%H:%M:%S"), f"bord bijgewerkt, {n} inzendingen")

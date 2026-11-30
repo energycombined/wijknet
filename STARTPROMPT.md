@@ -39,9 +39,9 @@ Plak dit als jullie plan af is. Er zijn twee soorten bestanden, houd ze uit elka
 | | Bestand | Wat het is |
 |---|---|---|
 | **Invoer** | twee `.esdl`-bestanden | jullie plan: het net met wat jullie hebben toegevoegd, één keer voor de winterweek en één keer voor de zonnigste week |
-| **Uitvoer** | twee `.json`-bestanden | de uitkomst van het doorrekenen. **Dit lever je in** |
+| **Uitvoer** | twee `.json`-bestanden | de uitkomst van het doorrekenen: hiermee kom je op het bord |
 
-`lever_in.py` rekent de twee `.esdl`-bestanden door en maakt de twee `.json`-bestanden.
+`lever_in.py` rekent de twee `.esdl`-bestanden door, maakt de twee `.json`-bestanden en zet alles samen in één map. **Je levert de hele map in**: de uitkomst voor het bord, en het plan zelf zodat het bord de zes buurten tot één ESDL kan samenvoegen en op de kaart kan zetten.
 
 ```text
 We zijn klaar. Lever ons eindplan in.
@@ -50,12 +50,13 @@ We zijn klaar. Lever ons eindplan in.
    dezelfde wijzigingen.
 2. Reken ze door: python3 gereedschap/lever_in.py --naam <onze tafelnaam> <plan winter>.esdl <plan zonnig>.esdl
 3. Uitvoer: dat maakt twee resultaatbestanden, <tafelnaam>_winter.json en
-   <tafelnaam>_zonnig.json, in inleveren/<tafelnaam>/. Zeg me letterlijk waar ze
-   staan en geef de uitkomst in twee regels: winterweek en zonnigste week.
+   <tafelnaam>_zonnig.json, en zet ze met ons plan (.esdl) in inleveren/<tafelnaam>/.
+   Zeg me letterlijk waar die map staat en geef de uitkomst in twee regels:
+   winterweek en zonnigste week. Wij uploaden alle bestanden uit die map.
 4. Werk werk/advies.md bij met deze eindcijfers.
 ```
 
-In de `.json`-bestanden staat per week de stroom op de voeding per kwartier, de belasting per wijktrafo en het vermeden gas. `lever_in.py` zet ze in `inleveren/<tafelnaam>/` en opent die map en de uploadpagina. Sleep de twee `.json`-bestanden naar https://www.dropbox.com/request/lz881xb6euoa3cwgdela. Binnen een minuut staan ze op het bord.
+In de `.json`-bestanden staat per week de stroom op de voeding per kwartier, de belasting per wijktrafo en het vermeden gas. `lever_in.py` zet ze in `inleveren/<tafelnaam>/` en opent die map en de uploadpagina. Sleep alle bestanden uit die map naar https://www.dropbox.com/request/lz881xb6euoa3cwgdela. Binnen een minuut staan ze op het bord.
 
 ## Geen assistent die code kan draaien?
 

@@ -28,17 +28,19 @@ def main():
     for p in paden:
         u, doel = reken.reken(p, naam, uitmap=os.path.join(HIER, "resultaten"), plaatje=True)
         if u["week"] in R: sys.exit(f"Beide bestanden zijn van de {u['week']}-week. Geef één bestand voor de winterweek en één voor de zonnigste week.\nTip: pas dezelfde wijziging toe op het andere weekbestand van jullie buurt (..._winter.esdl en ..._zonnig.esdl).")
-        R[u["week"]] = (u, doel + ".json")
+        R[u["week"]] = (u, doel + ".json", p)
     if R["winter"][0].get("systeem", "").split(":")[0][:8] != R["zonnig"][0].get("systeem", "").split(":")[0][:8]:
         print("Let op: de twee bestanden lijken van verschillende buurten te zijn:", R["winter"][0].get("systeem"), "/", R["zonnig"][0].get("systeem"))
     doelmap = os.path.join(HIER, "inleveren", naam); os.makedirs(doelmap, exist_ok=True); klaar = []
     for w in ("winter", "zonnig"):
         d = os.path.join(doelmap, os.path.basename(R[w][1])); shutil.copyfile(R[w][1], d); klaar.append(d)
+        shutil.copyfile(R[w][2], d[:-5] + ".esdl")                                  # het plan zelf gaat mee: het bord voegt de zes buurten samen tot één ESDL
+        if os.path.exists(R[w][2][:-5] + ".electrical.json"): shutil.copyfile(R[w][2][:-5] + ".electrical.json", d[:-5] + ".electrical.json")
     print("\nKLAAR OM IN TE LEVEREN")
     for w, d in zip(("winter", "zonnig"), klaar):
         u = R[w][0]; wijk = [k for k, m in u["trafo_mva"].items() if m < 5]; vol = sum(u["trafo_max_pct"][k] > 100 for k in wijk)
         print(f"  {d}\n      {w}: voeding {u['voeding_min_mw']:.2f} tot {u['voeding_max_mw']:.2f} MW, {vol} van {len(wijk)} wijktrafo's boven 100%, vermeden gas {f"{u.get('gas_vermeden_m3', 0):,.0f}".replace(",", ".")} m3")
-    print(f"\nUpload deze twee bestanden op: {LINK}\nBinnen een minuut staan ze op het bord.")
+    print(f"\nIn {doelmap} staan nu de twee resultaatbestanden (.json) en jullie plan (.esdl met zijbestand).\nUpload ALLE bestanden uit die map op: {LINK}\nBinnen een minuut staan ze op het bord.")
     if "--niet-openen" not in o:
         try:
             webbrowser.open(LINK)

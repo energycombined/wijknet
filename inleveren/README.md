@@ -12,7 +12,7 @@ Twee resultaatbestanden (`.json`): de uitkomst van het doorrekenen van jullie ei
 python3 gereedschap/lever_in.py --naam tafel3 werk/plan_winter.esdl werk/plan_zonnig.esdl
 ```
 
-De twee `.esdl`-bestanden zijn de invoer (jullie plan). Het script rekent ze door en maakt de uitvoer: `inleveren/tafel3/tafel3_winter.json` en `inleveren/tafel3/tafel3_zonnig.json`. Het opent die map en de uploadpagina. Sleep de twee `.json`-bestanden naar de uploadpagina. Of plak de afsluitprompt uit `STARTPROMPT.md`; dan doet je assistent dit.
+De twee `.esdl`-bestanden zijn de invoer (jullie plan). Het script rekent ze door en maakt de uitvoer: `inleveren/tafel3/tafel3_winter.json` en `inleveren/tafel3/tafel3_zonnig.json`. Het zet ook jullie plan (`.esdl` met zijbestand) in die map, en opent de map en de uploadpagina. Sleep **alle bestanden uit de map** naar de uploadpagina: de `.json` zet jullie buurt op het bord, de `.esdl` komt in de samengevoegde ESDL van het hele onderstation en op de kaart. Of plak de afsluitprompt uit `STARTPROMPT.md`; dan doet je assistent dit.
 
 Een `.esdl`-bestand inleveren mag ook; dat rekent het bord zelf door.
 
