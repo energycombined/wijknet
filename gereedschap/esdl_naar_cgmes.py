@@ -36,6 +36,7 @@ def vertaal(pad, uitmap=None, tijdstip="piek", per_asset=False, tanphi=0.2, zijb
         R["zijbestand"] = None; aanname("geen zijbestand met elektrische gegevens: standaardimpedanties voor alle kabels en trafo's")
 
     A = [a for a in es.eAllContents() if isinstance(a, esdl.EnergyAsset)]
+    R["systeem"] = es.name or ""
     if len({a.id for a in A}) != len(A):
         raise Fout("dubbele id's in het ESDL-bestand")
     elek = lambda p: p.carrier is None or isinstance(p.carrier, esdl.ElectricityCommodity)

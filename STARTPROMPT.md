@@ -26,6 +26,7 @@ Lees eerst AGENTS.md en daarna casussen/<buurt>/README.md. Volg wat daar staat.
 5. Help ons na ongeveer 20 minuten het advies aan de wethouder te schrijven in
    werk/advies.md, volgens docs/opdracht.md: drie zinnen, een plaatje, en wat we
    niet weten. Lever ook resultaten/<tafelnaam>_winter.json en _zonnig.json in.
+   Inleveren: upload die twee bestanden op https://www.dropbox.com/request/lz881xb6euoa3cwgdela
 
 Houd je antwoorden kort. Wij zitten met vijf mensen om een laptop.
 ```

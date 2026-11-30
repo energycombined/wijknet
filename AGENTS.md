@@ -16,6 +16,8 @@ Zes buurten in Leiden, elk als een 10 kV-ring met wijktrafo's aan onderstation L
 | `gereedschap/reken.py` | rekent een ESDL door: loadflow per kwartier over de week |
 | `gereedschap/voeg_toe.py` | voegt zon, warmtepompen, laadpalen, batterij of een eigen profiel toe |
 | `gereedschap/vergelijk.py` | zet alle uitkomsten in `resultaten/` naast elkaar |
+| `gereedschap/bord.py` | het live bord: telt de ingeleverde resultaten van de zes buurten op tot het onderstation (`bord/README.md`) |
+| `inzendingen/README.md` | hoe en waar een tafel inlevert |
 | `gereedschap/esdl_naar_cgmes.py` | de vertaling ESDL naar CGMES die `reken.py` gebruikt |
 | `docs/data.md` | per gegeven: gemeten, berekend of aanname |
 | `docs/valkuilen.md` | fouten die we zelf maakten |

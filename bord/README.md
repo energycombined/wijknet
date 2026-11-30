@@ -1,0 +1,18 @@
+# Het bord
+
+Eén scherm met de zes buurten samen op onderstation Leiden Noord: de winterweek, de zonnigste week, en per buurt het aantal wijktrafo's boven 100%.
+
+```bash
+python3 gereedschap/bord.py --inzendingen <map met inzendingen>
+```
+
+Open daarna `bord/bord.html` in een browser. De pagina ververst zichzelf elke 5 seconden; het script kijkt elke 3 seconden of er iets nieuws in de map staat.
+
+- **Start**: zonder inzendingen toont het bord de situatie nu (alleen het gemeten verbruik, geen extra zon of warmtepompen).
+- **Inzending**: een resultaatbestand van `reken.py` (`<naam>_winter.json`, `<naam>_zonnig.json`) of een `.esdl`-bestand. Het bord herkent de buurt aan de naam van het energiesysteem in het bestand.
+- **Optellen**: per buurt en per week telt de laatst ingeleverde; de andere buurten tellen mee zoals ze nu zijn. Het totaal is de som van de zes voedingen, kwartier voor kwartier.
+- **Stippellijn**: ter vergelijking het geval dat elke woning een warmtepomp en 5 zonnepanelen heeft (`casussen/<buurt>/esdl/<buurt>_net_warmtepomp_5panelen_<week>.esdl`).
+
+`bord/basis/` bevat de doorgerekende uitgangssituatie (`nu`) en dat vergelijkingsgeval (`alles`). Opnieuw maken: `python3 gereedschap/bord.py --basis` (ongeveer twee minuten).
+
+Wat het bord niet doet: het rekent het onderstation niet als één net door. Het telt zes losse ringen op en vergelijkt dat met 20 MVA (één trafo) en 40 MVA (twee). De grootte van het onderstation is een aanname.

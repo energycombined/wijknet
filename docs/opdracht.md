@@ -15,6 +15,8 @@ Eén advies, voor te lezen in één minuut:
 
 Plus één plaatje en de twee resultaatbestanden (`resultaten/<tafelnaam>_winter.json` en `_zonnig.json`).
 
+Inleveren doe je door die twee bestanden te uploaden op https://www.dropbox.com/request/lz881xb6euoa3cwgdela (geen account nodig). Het bord op het scherm telt dan de zes buurten opnieuw op tot het onderstation. Een `.esdl`-bestand uploaden mag ook.
+
 Gebruik `werk/advies.md`; het sjabloon staat in `docs/advies_sjabloon.md`.
 
 ## Spelregels
