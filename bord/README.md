@@ -3,6 +3,7 @@
 Eén scherm met de zes buurten samen op onderstation Leiden Noord: de winterweek, de zonnigste week, en per buurt het aantal wijktrafo's boven 100%.
 
 ```bash
+pip3 install -r requirements.txt     # eenmalig: het tabblad Kaart en ESDL heeft pyesdl nodig, een ingeleverd .esdl doorrekenen pypowsybl
 python3 gereedschap/bord.py --inzendingen <map met inzendingen>
 ```
 

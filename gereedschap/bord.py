@@ -189,9 +189,10 @@ def bouw(inz, uit):
         rij2 = "".join(f"<tr><td><b style='color:{KLEUR[i]}'>{i+1} {d['buurt']}</b></td><td>{html.escape(d['bestand']) if d['ingeleverd'] else '<span style=color:#9aa3ad>nog niets ingeleverd: de buurt zoals hij nu is</span>'}</td><td>{', '.join(f'{n} {v:,.0f} kW'.replace(',', '.') for n, v in som.items()) or '-'}</td></tr>" for i, (d, som) in enumerate(lijst))
         tab2 = f'<div class="onder" style="grid-template-columns:1.5fr 1fr"><div class="kaart"><img src="{kaartbeeld}"></div><div class="kaart"><h3 style="margin:8px 8px 4px">Eén ESDL voor het hele onderstation</h3><p style="margin:0 8px 10px;font-size:14px">De zes buurten zijn samengevoegd tot één energiesysteem, met per buurt het laatst ingeleverde plan. Te openen in de ESDL MapEditor:<br><code>{html.escape(os.path.abspath(doel_w))}</code><br><code>{html.escape(os.path.abspath(doel_z))}</code></p><table><tr><th>buurt</th><th>ingeleverd bestand</th><th>toegevoegd</th></tr>{rij2}</table></div></div>'
     except Exception as ex:
-        tab2 = f'<div class="onder"><div class="kaart">De kaart kon niet worden gemaakt: {html.escape(type(ex).__name__ + ": " + str(ex))}</div></div>'
+        hulp = " Installeer het ontbrekende pakket in de terminal waarin het bord draait: <code>pip3 install -r requirements.txt</code> en start het bord opnieuw." if isinstance(ex, ModuleNotFoundError) else ""
+        tab2 = f'<div class="onder"><div class="kaart" style="padding:16px">De kaart kon niet worden gemaakt: {html.escape(type(ex).__name__ + ": " + str(ex))}.{hulp}</div></div>'
     GN, GA = sum(W["gas_nu"]), sum(W["gas_act"]); gasd = "" if GN - GA < 1 else f'<span class="was">{(GN - GA) / GN * 100:.0f}% minder</span>'
-    pagina = f"""<!doctype html><html lang="nl"><head><meta charset="utf-8"><meta http-equiv="refresh" content="5"><title>Onderstation Leiden Noord: live</title><style>
+    pagina = f"""<!doctype html><html lang="nl"><head><meta charset="utf-8"><title>Onderstation Leiden Noord: live</title><style>
 body{{font-family:Calibri,Arial,sans-serif;margin:0;background:#f0f3fa;color:#00030a}} header{{background:#123eb7;color:#fff;padding:14px 28px;display:flex;justify-content:space-between;align-items:baseline}} h1{{margin:0;font-size:28px}}
 .kpis{{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;padding:14px 28px 0}} .kpi{{background:#fff;border-radius:10px;padding:12px 16px}} .kpi .g{{font-size:32px;font-weight:700;color:#123eb7}} .kpi .l{{font-size:14px;color:#5b6475}} .was{{font-size:15px;color:#f57118;margin-left:8px;font-weight:400}}
 .rij{{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:14px 28px 0}} .kaart{{background:#fff;border-radius:10px;padding:8px}} .kaart img{{width:100%}}
@@ -209,7 +210,8 @@ table{{width:100%;border-collapse:collapse;font-size:13px}} td,th{{padding:4px 8
 <div class="tegels">{tegel}</div>
 <div class="onder"><div class="kaart"><img src="{beelden['trafo']}"></div><div class="kaart"><table><tr><th>tijd</th><th>tafel</th><th>buurt</th><th>week</th><th>max MW</th><th>min MW</th><th>trafo's vol</th></tr>{rijen or '<tr><td colspan=7>Nog geen inzendingen. Het bord toont de situatie nu.</td></tr>'}</table></div></div>
 </section><section id="kaart">{tab2}</section>
-<script>function k(){{var h=location.hash=="#kaart";document.getElementById("bord").style.display=h?"none":"block";document.getElementById("kaart").style.display=h?"block":"none";document.getElementById("t1").className=h?"":"aan";document.getElementById("t2").className=h?"aan":"";}}window.addEventListener("hashchange",k);k();</script>
+<script>function tab(){{try{{if(location.hash)sessionStorage.setItem("tab",location.hash);else if(sessionStorage.getItem("tab"))history.replaceState(null,"",sessionStorage.getItem("tab"));}}catch(e){{}}}}
+function k(){{tab();var h=location.hash=="#kaart";document.getElementById("bord").style.display=h?"none":"block";document.getElementById("kaart").style.display=h?"block":"none";document.getElementById("t1").className=h?"":"aan";document.getElementById("t2").className=h?"aan":"";}}window.addEventListener("hashchange",k);k();setTimeout(function(){{location.reload();}},5000);</script>
 </body></html>"""
     tmp = os.path.join(uit, "bord.html.tmp"); open(tmp, "w", encoding="utf-8").write(pagina); os.replace(tmp, os.path.join(uit, "bord.html")); return len(alle)
 
