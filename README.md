@@ -49,4 +49,4 @@ Het laagspanningsnet in de straat is niet doorgerekend. Uitkomsten zijn een orde
 
 Liander (trafo's, kabelligging) · gezamenlijke netbeheerders via EDSN (gebiedsprofielen), met dank aan de documentatie van [Zenmo](https://github.com/Zenmo/gebiedsprofielen) · Kadaster (BAG) · CBS (buurtgrenzen) · OpenStreetMap-bijdragers (onderstation, kaartondergrond) · KNMI (straling en temperatuur) · Open-Meteo. Details en licenties: [opbouw/BRONNEN.md](opbouw/BRONNEN.md).
 
-Gemaakt door Thomas van Dijk en Joep van Genuchten (TNO) voor een workshop over AI en open energiedata, 1 december 2026.
+Gemaakt door Thomas van Dijk (TNO) en Joep van Genuchten (uuidea) voor een workshop over AI en open energiedata, 1 december 2026.
