@@ -6,13 +6,13 @@ Tijdens de workshop van 1 december 2026 lever je in via deze uploadlink (geen ac
 
 ## Wat lever je in
 
-Twee resultaatbestanden: jullie eindplan, doorgerekend voor de winterweek en voor de zonnigste week.
+Twee resultaatbestanden (`.json`): de uitkomst van het doorrekenen van jullie eindplan, voor de winterweek en voor de zonnigste week. Je maakt ze uit de twee `.esdl`-bestanden van jullie plan:
 
 ```bash
 python3 gereedschap/lever_in.py --naam tafel3 werk/plan_winter.esdl werk/plan_zonnig.esdl
 ```
 
-Dat maakt `inleveren/tafel3/tafel3_winter.json` en `inleveren/tafel3/tafel3_zonnig.json`, en opent die map en de uploadpagina. Sleep de twee bestanden naar de uploadpagina. Of plak de afsluitprompt uit `STARTPROMPT.md`; dan doet je assistent dit.
+De twee `.esdl`-bestanden zijn de invoer (jullie plan). Het script rekent ze door en maakt de uitvoer: `inleveren/tafel3/tafel3_winter.json` en `inleveren/tafel3/tafel3_zonnig.json`. Het opent die map en de uploadpagina. Sleep de twee `.json`-bestanden naar de uploadpagina. Of plak de afsluitprompt uit `STARTPROMPT.md`; dan doet je assistent dit.
 
 Een `.esdl`-bestand inleveren mag ook; dat rekent het bord zelf door.
 

@@ -34,20 +34,28 @@ Houd je antwoorden kort. Wij zitten met vijf mensen om een laptop.
 
 ## Afsluitprompt: inleveren
 
-Plak dit als jullie plan af is. De assistent maakt dan de twee resultaatbestanden en zet ze klaar.
+Plak dit als jullie plan af is. Er zijn twee soorten bestanden, houd ze uit elkaar:
+
+| | Bestand | Wat het is |
+|---|---|---|
+| **Invoer** | twee `.esdl`-bestanden | jullie plan: het net met wat jullie hebben toegevoegd, één keer voor de winterweek en één keer voor de zonnigste week |
+| **Uitvoer** | twee `.json`-bestanden | de uitkomst van het doorrekenen. **Dit lever je in** |
+
+`lever_in.py` rekent de twee `.esdl`-bestanden door en maakt de twee `.json`-bestanden.
 
 ```text
 We zijn klaar. Lever ons eindplan in.
-1. Zorg dat ons eindplan bestaat als twee ESDL-bestanden: hetzelfde plan voor de
-   winterweek en voor de zonnigste week. Ontbreekt er één, maak die dan eerst met
+1. Invoer: ons eindplan moet er zijn als twee .esdl-bestanden, hetzelfde plan voor
+   de winterweek en voor de zonnigste week. Ontbreekt er één, maak die dan eerst met
    dezelfde wijzigingen.
-2. Draai: python3 gereedschap/lever_in.py --naam <onze tafelnaam> <plan winter>.esdl <plan zonnig>.esdl
-3. Zeg me letterlijk waar de twee bestanden staan (inleveren/<tafelnaam>/) en geef de
-   uitkomst in twee regels: winterweek en zonnigste week.
+2. Reken ze door: python3 gereedschap/lever_in.py --naam <onze tafelnaam> <plan winter>.esdl <plan zonnig>.esdl
+3. Uitvoer: dat maakt twee resultaatbestanden, <tafelnaam>_winter.json en
+   <tafelnaam>_zonnig.json, in inleveren/<tafelnaam>/. Zeg me letterlijk waar ze
+   staan en geef de uitkomst in twee regels: winterweek en zonnigste week.
 4. Werk werk/advies.md bij met deze eindcijfers.
 ```
 
-**De twee resultaatbestanden** zijn `<tafelnaam>_winter.json` en `<tafelnaam>_zonnig.json`: de doorgerekende winterweek en zonnigste week van jullie plan (stroom op de voeding per kwartier, belasting per wijktrafo, vermeden gas). `lever_in.py` zet ze in `inleveren/<tafelnaam>/` en opent die map en de uploadpagina. Sleep de twee bestanden naar https://www.dropbox.com/request/lz881xb6euoa3cwgdela. Binnen een minuut staan ze op het bord.
+In de `.json`-bestanden staat per week de stroom op de voeding per kwartier, de belasting per wijktrafo en het vermeden gas. `lever_in.py` zet ze in `inleveren/<tafelnaam>/` en opent die map en de uploadpagina. Sleep de twee `.json`-bestanden naar https://www.dropbox.com/request/lz881xb6euoa3cwgdela. Binnen een minuut staan ze op het bord.
 
 ## Geen assistent die code kan draaien?
 
