@@ -10,8 +10,7 @@ opbouw/bronnen/buurten.gpkg*
 .DS_Store
 bord/bord.html
 bord/basis/cgmes/
-inzendingen/*
-!inzendingen/README.md
+inzendingen/
 *.pptx
 *.ppt
 presentatie/

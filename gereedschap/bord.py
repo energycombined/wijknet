@@ -15,6 +15,7 @@ BUURTEN = ["Noorderkwartier", "Groenoord", "Slaaghwijk", "Marewijk", "De Camp", 
 KLEUR = ["#1f77b4", "#d35400", "#27ae60", "#8e44ad", "#c0392b", "#16a085"]
 WEKEN = {"winter": "Winterweek 5-11 januari 2026", "zonnig": "Zonnigste week 20-26 april 2026"}
 OS_MVA = 40.0
+LINK = os.environ.get("WIJKNET_UPLOADLINK", "dropbox.com/request/lz881xb6euoa3cwgdela")
 slug = lambda b: b.lower().replace(" ", "_")
 
 def buurt_van(r):
@@ -101,7 +102,7 @@ body{{font-family:Calibri,Arial,sans-serif;margin:0;background:#f0f3fa;color:#00
 .rij{{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:14px 28px 0}} .kaart{{background:#fff;border-radius:10px;padding:8px}} .kaart img{{width:100%}}
 .tegels{{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;padding:14px 28px 0}} .tegel{{background:#fff;border-radius:10px;padding:10px 12px;position:relative}} .nr{{position:absolute;right:12px;top:6px;font-size:26px;font-weight:700;color:#c9d0d8}} .b{{font-weight:700;font-size:17px}} .wie{{font-size:13px;color:#9aa3ad;margin:2px 0 6px}} .wie.ok{{color:#1e8e5a;font-weight:700}} .r{{font-size:13px}}
 table{{width:100%;border-collapse:collapse;font-size:13px}} td,th{{padding:4px 8px;text-align:left;border-bottom:1px solid #e3e8f2}} th{{color:#5b6475}} .onder{{display:grid;grid-template-columns:1.25fr 1fr;gap:14px;padding:14px 28px 20px}}
-</style></head><body><header><h1>Onderstation Leiden Noord: zes buurten samen</h1><div>{len(alle)} inzendingen · bijgewerkt {dt.datetime.now().strftime('%H:%M:%S')}</div></header>
+</style></head><body><header><h1>Onderstation Leiden Noord: zes buurten samen</h1><div style="text-align:right">{len(alle)} inzendingen · bijgewerkt {dt.datetime.now().strftime('%H:%M:%S')}<br><span style="font-size:13px;opacity:.85">inleveren: {html.escape(LINK)} · map: {html.escape(os.path.abspath(inz))}</span></div></header>
 <div class="kpis"><div class="kpi"><div class="g">{W['act_max']:.1f} MW{d(W['act_max'], W['nu_max'])}</div><div class="l">hoogste afname in de winterweek</div></div>
 <div class="kpi"><div class="g">{-min(Z['act_min'], 0):.1f} MW{d(-min(Z['act_min'], 0), -min(Z['nu_min'], 0))}</div><div class="l">hoogste teruglevering in de zonnigste week</div></div>
 <div class="kpi"><div class="g">{sum(W['vol_act'])} van {sum(W['n'])}{d(sum(W['vol_act']), sum(W['vol_nu']))}</div><div class="l">wijktrafo's boven 100%, winterweek</div></div>
@@ -131,7 +132,8 @@ def reken_esdl(inz):
 if __name__ == "__main__":
     o = sys.argv[1:]
     if "--basis" in o: maak_basis(); sys.exit()
-    inz = o[o.index("--inzendingen") + 1] if "--inzendingen" in o else os.path.join(HIER, "inzendingen"); uit = os.path.join(HIER, "bord"); os.makedirs(inz, exist_ok=True); vorige = None
+    buur = os.path.join(os.path.dirname(HIER), "inzendingen")          # de map naast de repo, als die er is (zo staat het in de Dropbox van de workshop)
+    inz = o[o.index("--inzendingen") + 1] if "--inzendingen" in o else (buur if os.path.isdir(buur) else os.path.join(HIER, "inzendingen")); uit = os.path.join(HIER, "bord"); os.makedirs(inz, exist_ok=True); vorige = None
     print(f"Bord: {os.path.join(uit, 'bord.html')}  ·  inzendingen uit: {os.path.abspath(inz)}  ·  stoppen met Ctrl-C")
     while True:
         reken_esdl(inz)

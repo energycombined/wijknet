@@ -36,7 +36,7 @@ Zie [casussen/overzicht.md](casussen/overzicht.md). Elke buurt heeft een eigen m
 | [`opbouw/`](opbouw/) | hoe alles uit open data is gebouwd, met 23 controles per buurt |
 | [`resultaten/`](resultaten/) | hier komen de uitkomsten van `reken.py` |
 | [`skills/`](skills/) | instructiesets voor AI-assistenten uit de Energy Agent Harness van TNO: ESDL schrijven, profielen, ESSIM |
-| [`inzendingen/`](inzendingen/) | inleveren tijdens de workshop |
+| [`inleveren/`](inleveren/) | hoe je inlevert tijdens de workshop (de inzendingen zelf staan niet in deze repo) |
 | [`bord/`](bord/) | het live bord: de zes buurten samen op het onderstation, bijgewerkt bij elke inzending |
 
 ## Wat is echt

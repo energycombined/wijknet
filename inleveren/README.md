@@ -10,4 +10,8 @@ Een `.esdl`-bestand inleveren mag ook; dat rekent het bord zelf door. Zet je taf
 Het bord op het scherm telt de zes buurten op tot het onderstation. Per buurt en per week telt de laatst ingeleverde.
 Een buurt zonder inzending telt mee zoals ze nu is.
 
-Zelf het bord draaien: `python3 gereedschap/bord.py --inzendingen inzendingen` en open `bord/bord.html`. Zie `bord/README.md`.
+## Waar komen de inzendingen terecht?
+
+Niet in deze repo. De uploadlink zet ze in een Dropbox-map van de organisator. Het bord leest die map.
+
+Zelf het bord draaien met een eigen map: `python3 gereedschap/bord.py --inzendingen <map>` en open `bord/bord.html`. Zie `bord/README.md`.

@@ -6,6 +6,8 @@ Eén scherm met de zes buurten samen op onderstation Leiden Noord: de winterweek
 python3 gereedschap/bord.py --inzendingen <map met inzendingen>
 ```
 
+Zonder `--inzendingen` leest het bord de map `inzendingen` die náást de repo staat, als die er is. Rechtsboven op het bord staat welke map het leest en wat de uploadlink is.
+
 Open daarna `bord/bord.html` in een browser. De pagina ververst zichzelf elke 5 seconden; het script kijkt elke 3 seconden of er iets nieuws in de map staat.
 
 - **Start**: zonder inzendingen toont het bord de situatie nu (alleen het gemeten verbruik, geen extra zon of warmtepompen).

@@ -18,7 +18,7 @@ De skills zijn geschreven voor de harness. In deze repo ontbreekt een deel van d
 | het tool `generate_esdl` | draai je script zelf: `python3 werk/<naam>.py`. Begin met `voorbeelden/generator_sjabloon.py` |
 | het tool `esdl_schema_lookup` | `python3 gereedschap/schema.py <Klasse>` |
 | `/workspace/` | de map `werk/` |
-| push naar MapEditor, leaderboard | niet beschikbaar. Inleveren gaat via `inzendingen/README.md` |
+| push naar MapEditor, leaderboard | niet beschikbaar. Inleveren gaat via `inleveren/README.md` |
 | ESSIM draaien | niet beschikbaar in deze repo. De ESSIM-skills helpen alleen bij het schrijven |
 
 Let op bij `reken.py`: dat leest het elektrische net (knopen, kabels, trafo's, vraag, opwek, opslag) en het zijbestand `<naam>.electrical.json`. Warmte, gas en regelstrategieën uit de ESSIM-skills rekent het niet door.
