@@ -12,3 +12,6 @@ bord/bord.html
 bord/basis/cgmes/
 inzendingen/*
 !inzendingen/README.md
+*.pptx
+*.ppt
+presentatie/
