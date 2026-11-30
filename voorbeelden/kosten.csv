@@ -1,0 +1,14 @@
+post,waarde,eenheid,levensduur_jaar,bron
+warmtepomp_lucht,12000,euro per woning,15,"Milieu Centraal, richtprijs volledig elektrische lucht-waterwarmtepomp incl. btw en plaatsing (2026), zonder subsidie"
+warmtepomp_bodem,22500,euro per woning,15,"midden van de bandbreedte 15.000-30.000 euro voor een bodemwarmtepomp (vergelijkingssites 2026); aanname"
+cop_lucht,2.5,-,,zelfde aanname als in de rest van de repo
+cop_bodem,4.0,-,,aanname
+trafo_verzwaren,150,euro per kVA,40,aanname: geen openbare bron gevonden
+batterij,400,euro per kWh,15,"aanname voor een buurtbatterij van 4 uur, geen openbare bron gevonden"
+buffervat,150,euro per kWh warmte,20,aanname; hoogstens 10 kWh warmte per woning
+stroom,0.25,euro per kWh,,aanname: vaste prijs voor afname en teruglevering
+warmtenet_aansluiting,5296.30,euro per woning,30,"ACM maximumtarief 2026: eenmalige aansluitbijdrage incl. 25 m leiding, incl. btw"
+warmtenet_vast,827.91,euro per woning per jaar,,"ACM maximumtarief 2026: vaste kosten per jaar (standaard aansluiting), incl. btw"
+warmtenet_warmte,40.97,euro per GJ,,"ACM maximumtarief 2026: variabel tarief, incl. btw"
+gas,1.30,euro per m3,,"aanname, alleen voor de vergelijking met nu"
+rente,0.04,per jaar,,aanname

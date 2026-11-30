@@ -7,6 +7,7 @@ Tijden gemeten op een laptop, met de data klaar. Voor PyPSA en `opbouw/` eerst: 
 | [PowSyBl](https://www.powsybl.org) | loadflow, CGMES lezen en schrijven | `gereedschap/reken.py` | 672 loadflows in ongeveer 10 s |
 | [power-grid-model](https://github.com/PowerGridModel/power-grid-model) | snelle loadflow voor distributienetten | tweede rekenkern in `opbouw/herbouw.py` | seconden |
 | [PyPSA](https://pypsa.org) | optimaliseren: waar en hoe groot | `voorbeelden/pypsa_batterij.py` | installeren 20 s, een week 8 s |
+| [PyPSA](https://pypsa.org) | goedkoopste route van het gas af: warmtepomp, warmtenet, verzwaren, batterij, buffervat | `voorbeelden/pypsa_gasvrij.py`, kosten in `voorbeelden/kosten.csv` | zes scenario's in een minuut (per uur) |
 | [ETM](https://energytransitionmodel.com) | scenario voor een gemeente of land | `voorbeelden/etm_leiden.py` | 20 s, niets installeren |
 | [ESSIM](https://github.com/ESSIM-Simulator) | energiebalans per kwartier op ESDL | ESSIM-varianten uit `opbouw/herbouw.py` | niet getest: heeft een draaiende server nodig |
 
