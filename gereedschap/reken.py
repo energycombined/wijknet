@@ -36,6 +36,8 @@ if __name__ == "__main__":
     print(f"{U['naam']} ({U['week']}): {U['stappen']} kwartieren, {U['niet_geconvergeerd']} niet geconvergeerd")
     print(f"  ring: hoogste afname {U['voeding_max_mw']:.2f} MW, laagste {U['voeding_min_mw']:.2f} MW (min = teruglevering)")
     print(f"  wijktrafo's boven 100%: {len(vol)} van {len(wijk)}" + (f"  -> {vol}" if vol else ""))
+    top = sorted(wijk, key=lambda k: -U["trafo_max_pct"][k])[:3]
+    print("  zwaarst belast: " + ", ".join(f"{k} {U['trafo_max_pct'][k]:.0f}% van {U['trafo_mva'][k] * 1000:.0f} kVA" for k in top) + "  (alle trafo's: trafo_max_pct in het .json)")
     print(f"  spanning: {U['spanning_min_pu']:.3f} tot {U['spanning_max_pu']:.3f} pu")
     for k in ("fouten", "waarschuwingen", "aannames"):
         for x in U[k]: print(f"  {k[:-2] if k != 'aannames' else 'aanname'}: {x}")

@@ -13,9 +13,9 @@ Eén advies, voor te lezen in één minuut:
 3. **Wat raden we aan.** Eén keuze voor de wethouder: verzwaren, spreiden, opslag, een warmtenet, of iets anders. Met het getal dat die keuze onderbouwt.
 4. **Wat weten we niet.** Eén ding dat het advies kan omgooien.
 
-Plus één plaatje en de twee resultaatbestanden (`inleveren/<tafelnaam>/<tafelnaam>_winter.json` en `_zonnig.json`).
+Plus één plaatje en de inlevermap `inleveren/<tafelnaam>/`: de twee resultaatbestanden (`<tafelnaam>_winter.json` en `_zonnig.json`) en jullie plan zelf (de `.esdl`-bestanden).
 
-Die twee bestanden maak je met `python3 gereedschap/lever_in.py --naam <tafelnaam> <plan winter>.esdl <plan zonnig>.esdl`, of met de afsluitprompt in `STARTPROMPT.md`. Ze komen in `inleveren/<tafelnaam>/`. Inleveren doe je door ze te uploaden op https://www.dropbox.com/request/lz881xb6euoa3cwgdela (geen account nodig). Het bord op het scherm telt dan de zes buurten opnieuw op tot het onderstation. Een `.esdl`-bestand uploaden mag ook.
+Die map maak je met `python3 gereedschap/lever_in.py --naam <tafelnaam> <plan winter>.esdl <plan zonnig>.esdl`, of met de afsluitprompt in `STARTPROMPT.md`. Ze komen in `inleveren/<tafelnaam>/`. Inleveren doe je door alle bestanden uit die map te uploaden op https://www.dropbox.com/request/lz881xb6euoa3cwgdela (geen account nodig). Het bord op het scherm telt dan de zes buurten opnieuw op tot het onderstation. Een `.esdl`-bestand uploaden mag ook.
 
 Gebruik `werk/advies.md`; het sjabloon staat in `docs/advies_sjabloon.md`.
 

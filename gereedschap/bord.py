@@ -300,7 +300,7 @@ if __name__ == "__main__":
     if "--basis" in o: maak_basis(); sys.exit()
     buur = os.path.join(os.path.dirname(HIER), "inzendingen")          # de map naast de repo, als die er is (zo staat het in de Dropbox van de workshop)
     inz = o[o.index("--inzendingen") + 1] if "--inzendingen" in o else (buur if os.path.isdir(buur) else os.path.join(HIER, "inzendingen")); uit = os.path.join(HIER, "bord"); os.makedirs(inz, exist_ok=True); vorige = None
-    print(f"Bord: {os.path.join(uit, 'bord.html')}  ·  inzendingen uit: {os.path.abspath(inz)}  ·  stoppen met Ctrl-C")
+    print(f"Bord: {os.path.join(uit, 'bord.html')}  ·  inzendingen uit: {os.path.abspath(inz)}" + ("" if "--eenmalig" in o else "  ·  stoppen met Ctrl-C"))
     while True:
         reken_esdl(inz)
         sig = sorted((f, os.path.getmtime(f), os.path.getsize(f)) for e in ("*.json", "*.esdl") for f in glob.glob(os.path.join(inz, "**", e), recursive=True))

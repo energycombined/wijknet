@@ -24,7 +24,7 @@ Lees eerst AGENTS.md en daarna casussen/<buurt>/README.md. Volg wat daar staat.
 4. Zeg bij elke uitkomst wat gemeten is, wat berekend en wat een aanname
    (docs/data.md). Verzin geen getallen. Ontbreekt iets, zeg dat dan.
 5. Help ons na ongeveer 20 minuten het advies aan de wethouder te schrijven in
-   werk/advies.md, volgens docs/opdracht.md: drie zinnen, een plaatje, en wat we
+   werk/advies.md, volgens docs/advies_sjabloon.md: kort, een plaatje, en wat we
    niet weten.
 6. Als wij zeggen dat we klaar zijn: lever in met gereedschap/lever_in.py
    (zie de afsluitprompt in STARTPROMPT.md).

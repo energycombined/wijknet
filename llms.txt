@@ -10,3 +10,6 @@
 - [docs/valkuilen.md](docs/valkuilen.md): fouten die we zelf maakten.
 - [docs/modellen.md](docs/modellen.md): PowSyBl, power-grid-model, PyPSA, ETM, ESSIM.
 - [docs/nieuwe-casus.md](docs/nieuwe-casus.md): een andere stad of buurt toevoegen.
+- [voorbeelden/kosten.csv](voorbeelden/kosten.csv): kostenaannames met bron per regel.
+- [inleveren/README.md](inleveren/README.md): inleveren tijdens de workshop.
+- [bord/README.md](bord/README.md): het live bord met de zes buurten samen.

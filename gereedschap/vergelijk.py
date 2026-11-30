@@ -15,7 +15,8 @@ def vergelijk(m="resultaten", os_mva=40.0):
     som = {}
     for w in sorted({r["week"] for r in R}):
         S = [np.array(r["voeding_mw"]) for r in R if r["week"] == w]
-        if len({len(x) for x in S}) == 1:
+        buurt = [(r.get("systeem") or r.get("bestand") or r["naam"]).split(" (")[0].split(":")[0] for r in R if r["week"] == w]
+        if len({len(x) for x in S}) == 1 and len(set(buurt)) == len(buurt) and len(S) > 1:      # alleen optellen als elke run een andere buurt is; varianten van dezelfde buurt staan naast elkaar
             t = np.sum(S, axis=0); som[w] = t; regels.append(f"| **samen ({len(S)} runs opgeteld)** | {w} | **{np.nanmax(t):.2f}** | **{np.nanmin(t):.2f}** | | | |")
     tekst = "# Vergelijking op het onderstation\n\n" + "\n".join(regels) + f"\n\nOnderstation: 2 x 20 MVA is een aanname. Min = teruglevering naar het hoogspanningsnet.\n"
     open(os.path.join(m, "vergelijking.md"), "w").write(tekst); print(tekst)

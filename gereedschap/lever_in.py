@@ -1,15 +1,16 @@
 #!/usr/bin/env python3
-"""Maak de twee resultaatbestanden van jullie plan en zet ze klaar om in te leveren.
+"""Reken jullie eindplan door voor beide weken en zet alles klaar om in te leveren.
 
     python3 gereedschap/lever_in.py --naam tafel3 werk/plan_winter.esdl werk/plan_zonnig.esdl
 
 Geef de twee ESDL-bestanden van jullie eindplan: hetzelfde plan voor de winterweek en voor de zonnigste week.
-Het script rekent beide door en zet in inleveren/<naam>/ precies twee bestanden:
+Het script rekent beide door en zet in inleveren/<naam>/:
 
-    <naam>_winter.json    de doorgerekende winterweek (5-11 januari 2026)
-    <naam>_zonnig.json    de doorgerekende zonnigste week (20-26 april 2026)
+    <naam>_winter.json, <naam>_zonnig.json     de uitkomst: de doorgerekende winterweek en zonnigste week (hiermee kom je op het bord)
+    <naam>_winter.esdl, <naam>_zonnig.esdl     jullie plan zelf, met zijbestand (hiermee kom je op de kaart en in de kosten)
+    de twee plaatjes en werk/advies.md, als die er zijn
 
-Daarna opent het die map en de uploadpagina. Sleep de twee bestanden naar de uploadpagina; het bord op het scherm werkt zichzelf bij.
+Daarna opent het die map en de uploadpagina. Sleep ALLE bestanden uit de map naar de uploadpagina; het bord op het scherm werkt zichzelf bij.
 Met --niet-openen opent het niets (voor een assistent zonder scherm)."""
 import sys, os, shutil, subprocess, webbrowser
 
@@ -36,6 +37,9 @@ def main():
         d = os.path.join(doelmap, os.path.basename(R[w][1])); shutil.copyfile(R[w][1], d); klaar.append(d)
         shutil.copyfile(R[w][2], d[:-5] + ".esdl")                                  # het plan zelf gaat mee: het bord voegt de zes buurten samen tot één ESDL
         if os.path.exists(R[w][2][:-5] + ".electrical.json"): shutil.copyfile(R[w][2][:-5] + ".electrical.json", d[:-5] + ".electrical.json")
+        if os.path.exists(R[w][1][:-5] + ".png"): shutil.copyfile(R[w][1][:-5] + ".png", d[:-5] + ".png")
+    adv = os.path.join(HIER, "werk", "advies.md")
+    if os.path.exists(adv): shutil.copyfile(adv, os.path.join(doelmap, f"{naam}_advies.md"))
     print("\nKLAAR OM IN TE LEVEREN")
     for w, d in zip(("winter", "zonnig"), klaar):
         u = R[w][0]; wijk = [k for k, m in u["trafo_mva"].items() if m < 5]; vol = sum(u["trafo_max_pct"][k] > 100 for k in wijk)

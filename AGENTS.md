@@ -42,6 +42,16 @@ python3 gereedschap/vergelijk.py
 
 Elke run van `reken.py` duurt ongeveer tien seconden en schrijft `resultaten/<naam>_<week>.json` en `.png`.
 
+Handig om te weten:
+
+- **Mapnaam van een buurt:** kleine letters, spatie wordt een streepje laag: De Camp is `casussen/de_camp/`.
+- **Beide weken:** elk plan maak en reken je twee keer, op `<buurt>_net_winter.esdl` en op `<buurt>_net_zonnig.esdl`, met dezelfde opties.
+- **Welke trafo zit het hoogst:** `reken.py` drukt de drie zwaarst belaste af; alle trafo's staan in het `.json` onder `trafo_max_pct` (procent) en `trafo_uren_boven_100`.
+- **Panelen:** `voeg_toe.py` wil kWp. Eén paneel is 0,445 kWp, dus 5 panelen op 100 woningen is `--zon-kwp 222.5`.
+- **Kosten:** de aannames staan in `voorbeelden/kosten.csv` (met bron per regel). Het bord rekent ze voor een ingeleverd plan uit op het tabblad "Plannen per buurt". `voorbeelden/pypsa_gasvrij.py <buurt>` zoekt de goedkoopste manier om de hele buurt van het gas te halen.
+- **Inleveren:** `python3 gereedschap/lever_in.py --naam <tafelnaam> <plan winter>.esdl <plan zonnig>.esdl`, daarna alle bestanden uit `inleveren/<tafelnaam>/` uploaden.
+- **Meldingen bij elke run** over `'opf' extra dependencies` en `java.lang.System` zijn onschuldig.
+
 ## Welke variant
 
 Per buurt en per week staan er twee bestanden in `casussen/<buurt>/esdl/`:
