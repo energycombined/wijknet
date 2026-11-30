@@ -18,6 +18,9 @@ Zes buurten in Leiden, elk als een 10 kV-ring met wijktrafo's aan onderstation L
 | `gereedschap/vergelijk.py` | zet alle uitkomsten in `resultaten/` naast elkaar |
 | `gereedschap/bord.py` | het live bord: telt de ingeleverde resultaten van de zes buurten op tot het onderstation (`bord/README.md`) |
 | `inzendingen/README.md` | hoe en waar een tafel inlevert |
+| `gereedschap/schema.py` | zoekt ESDL-klassen, attributen, eenheden en enum-waarden op in pyESDL |
+| `skills/` | instructiesets voor ESDL schrijven met pyESDL, profielen en ESSIM (`skills/README.md`) |
+| `voorbeelden/generator_sjabloon.py` | sjabloon voor een eigen aanpassing met pyESDL |
 | `gereedschap/esdl_naar_cgmes.py` | de vertaling ESDL naar CGMES die `reken.py` gebruikt |
 | `docs/data.md` | per gegeven: gemeten, berekend of aanname |
 | `docs/valkuilen.md` | fouten die we zelf maakten |
@@ -55,6 +58,19 @@ Geen van beide bevat zon of warmtepompen: die voeg je toe.
 5. Lees de regels `aanname`, `waarschuwing` en `fout` in de uitvoer van `reken.py` en geef ze door aan de gebruiker.
 6. Een trafo is "vol" boven 100% van zijn kVA. De spanning hoort tussen 0,90 en 1,10 pu te blijven.
 7. Zeg wat je niet weet. Het laagspanningsnet in de straat is niet doorgerekend; uitspraken over spanning bij woningen kun je hiermee niet doen.
+
+## Zelf een ESDL aanpassen
+
+Voor zon, warmtepompen, laadpalen en batterijen is `voeg_toe.py` de snelste weg. Wil je iets anders, werk dan zo (uit `skills/esdl-authoring/SKILL.md`):
+
+1. Schrijf de aanpassing als script `werk/<naam>.py` dat `werk/<naam>.esdl` schrijft. Begin met `voorbeelden/generator_sjabloon.py`. Het script is de bron; bewaar het.
+2. Bewerk nooit de XML van een `.esdl` met de hand of met zoek-en-vervang. Alles via pyESDL.
+3. Laat het bronbestand in `casussen/` ongemoeid. Laad het, pas aan, bewaar onder een nieuwe naam.
+4. Zoek klassen, attributen en eenheden op met `python3 gereedschap/schema.py <Klasse>`. Niet gokken. `power` is in watt en een kommagetal.
+5. Geef elk nieuw object een id en controleer daarna dat het bestand geen `"//@` bevat.
+6. Controleer dat er geen poorten zonder verbinding zijn, tenzij dat de bedoeling is.
+7. Kopieer het zijbestand `.electrical.json` mee onder dezelfde naam, en reken door met `reken.py`. Lees de aannames en waarschuwingen in de uitvoer.
+8. Een waarde uit eigen kennis in plaats van uit de data: zet haar als benoemde constante bovenin het script en noem haar in het advies als aanname.
 
 ## Id's in de ESDL-bestanden
 
