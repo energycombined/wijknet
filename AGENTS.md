@@ -17,6 +17,7 @@ Zes buurten in Leiden, elk als een 10 kV-ring met wijktrafo's aan onderstation L
 | `gereedschap/voeg_toe.py` | voegt zon, warmtepompen, laadpalen, batterij of een eigen profiel toe |
 | `gereedschap/vergelijk.py` | zet alle uitkomsten in `resultaten/` naast elkaar |
 | `gereedschap/bord.py` | het live bord: telt de ingeleverde resultaten van de zes buurten op tot het onderstation (`bord/README.md`) |
+| `gereedschap/lever_in.py` | rekent het eindplan door voor beide weken en zet de twee resultaatbestanden klaar in `inleveren/<tafelnaam>/` |
 | `inleveren/README.md` | hoe en waar een tafel inlevert |
 | `gereedschap/schema.py` | zoekt ESDL-klassen, attributen, eenheden en enum-waarden op in pyESDL |
 | `skills/` | instructiesets voor ESDL schrijven met pyESDL, profielen en ESSIM (`skills/README.md`) |

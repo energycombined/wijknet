@@ -25,11 +25,29 @@ Lees eerst AGENTS.md en daarna casussen/<buurt>/README.md. Volg wat daar staat.
    (docs/data.md). Verzin geen getallen. Ontbreekt iets, zeg dat dan.
 5. Help ons na ongeveer 20 minuten het advies aan de wethouder te schrijven in
    werk/advies.md, volgens docs/opdracht.md: drie zinnen, een plaatje, en wat we
-   niet weten. Lever ook resultaten/<tafelnaam>_winter.json en _zonnig.json in.
-   Inleveren: upload die twee bestanden op https://www.dropbox.com/request/lz881xb6euoa3cwgdela
+   niet weten.
+6. Als wij zeggen dat we klaar zijn: lever in met gereedschap/lever_in.py
+   (zie de afsluitprompt in STARTPROMPT.md).
 
 Houd je antwoorden kort. Wij zitten met vijf mensen om een laptop.
 ```
+
+## Afsluitprompt: inleveren
+
+Plak dit als jullie plan af is. De assistent maakt dan de twee resultaatbestanden en zet ze klaar.
+
+```text
+We zijn klaar. Lever ons eindplan in.
+1. Zorg dat ons eindplan bestaat als twee ESDL-bestanden: hetzelfde plan voor de
+   winterweek en voor de zonnigste week. Ontbreekt er één, maak die dan eerst met
+   dezelfde wijzigingen.
+2. Draai: python3 gereedschap/lever_in.py --naam <onze tafelnaam> <plan winter>.esdl <plan zonnig>.esdl
+3. Zeg me letterlijk waar de twee bestanden staan (inleveren/<tafelnaam>/) en geef de
+   uitkomst in twee regels: winterweek en zonnigste week.
+4. Werk werk/advies.md bij met deze eindcijfers.
+```
+
+**De twee resultaatbestanden** zijn `<tafelnaam>_winter.json` en `<tafelnaam>_zonnig.json`: de doorgerekende winterweek en zonnigste week van jullie plan (stroom op de voeding per kwartier, belasting per wijktrafo, vermeden gas). `lever_in.py` zet ze in `inleveren/<tafelnaam>/` en opent die map en de uploadpagina. Sleep de twee bestanden naar https://www.dropbox.com/request/lz881xb6euoa3cwgdela. Binnen een minuut staan ze op het bord.
 
 ## Geen assistent die code kan draaien?
 

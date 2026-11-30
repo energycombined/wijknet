@@ -4,8 +4,17 @@ Tijdens de workshop van 1 december 2026 lever je in via deze uploadlink (geen ac
 
 **https://www.dropbox.com/request/lz881xb6euoa3cwgdela**
 
-Upload de twee resultaatbestanden van `reken.py` uit de map `resultaten/`: `<tafelnaam>_winter.json` en `<tafelnaam>_zonnig.json`.
-Een `.esdl`-bestand inleveren mag ook; dat rekent het bord zelf door. Zet je tafelnummer in de naam (`--naam tafel3`).
+## Wat lever je in
+
+Twee resultaatbestanden: jullie eindplan, doorgerekend voor de winterweek en voor de zonnigste week.
+
+```bash
+python3 gereedschap/lever_in.py --naam tafel3 werk/plan_winter.esdl werk/plan_zonnig.esdl
+```
+
+Dat maakt `inleveren/tafel3/tafel3_winter.json` en `inleveren/tafel3/tafel3_zonnig.json`, en opent die map en de uploadpagina. Sleep de twee bestanden naar de uploadpagina. Of plak de afsluitprompt uit `STARTPROMPT.md`; dan doet je assistent dit.
+
+Een `.esdl`-bestand inleveren mag ook; dat rekent het bord zelf door.
 
 Het bord op het scherm telt de zes buurten op tot het onderstation. Per buurt en per week telt de laatst ingeleverde.
 Een buurt zonder inzending telt mee zoals ze nu is.
