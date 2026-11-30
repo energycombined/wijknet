@@ -76,6 +76,8 @@
   "S16": 0.0,
   "S17": 0.0
  },
+ "warmtepomp_kwh_el": 0.0,
+ "gas_vermeden_m3": 0.0,
  "aannames": [
   "blindvermogen van belasting = 0.2 x werkelijk vermogen (staat niet in ESDL)"
  ],

@@ -279,10 +279,14 @@ def vertaal(pad, uitmap=None, tijdstip="piek", per_asset=False, tanphi=0.2, zijb
             VO[t_] = float(-net.get_generators().loc[bid, "p"] + sum(x.active_power_mismatch for x in r_[0].slack_bus_results)) if ok_ else np.nan
             bb = net.get_bus_breaker_view_buses(); pu = (bb.v_mag / bb.voltage_level_id.map(nom)).dropna(); VMIN[t_], VMAX[t_] = (pu.min(), pu.max()) if len(pu) else (np.nan, np.nan)
         TS = np.nan_to_num(TS); uur = stap / 3600
+        wp_el = wp_warmte = 0.0                                      # warmtepompen: elektriciteit in de periode, en het gas dat een cv-ketel voor dezelfde warmte had verstookt
+        for a, k, v in Lw:
+            if isinstance(a, esdl.HeatPump):
+                e_ = float(np.sum(v if v is not None else np.full(n, opgesteld(a)))) / 1000 * uur; wp_el += e_; wp_warmte += e_ * (a.COP or 2.5)
         R["week"] = dict(start=start.isoformat(), tijdstap_s=stap, stappen=n, niet_geconvergeerd=int(mis_n), voeding_max_mw=round(float(np.nanmax(VO)), 4), voeding_min_mw=round(float(np.nanmin(VO)), 4),
                          spanning_min_pu=round(float(np.nanmin(VMIN)), 4), spanning_max_pu=round(float(np.nanmax(VMAX)), 4), trafos_boven_100=int((TS.max(axis=0) > 100).sum()), trafos=len(tid), trafo_mva={i: float(tr.rated_s[i]) for i in tid},
                          trafo_max_pct={i: round(float(TS[:, j].max()), 1) for j, i in enumerate(tid)}, trafo_uren_boven_100={i: round(float((TS[:, j] > 100).sum() * uur), 2) for j, i in enumerate(tid)},
-                         voeding_mw=[round(float(x), 4) for x in VO], trafo_p_kw={i: [round(float(x), 1) for x in np.nan_to_num(TP[:, j])] for j, i in enumerate(tid)})
+                         warmtepomp_kwh_el=round(wp_el, 1), gas_vermeden_m3=round(wp_warmte / (0.9 * 8.79), 1), voeding_mw=[round(float(x), 4) for x in VO], trafo_p_kw={i: [round(float(x), 1) for x in np.nan_to_num(TP[:, j])] for j, i in enumerate(tid)})
     return R, net
 
 

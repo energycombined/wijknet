@@ -73,24 +73,31 @@ def bouw(inz, uit):
         R = [Snu, Sact] + ([Sal] if Sal is not None else []); lo = min(min(r.min() for r in R), 0); hi = max(max(r.max() for r in R), OS_MVA / 2); ax.set_ylim(lo * 1.1 - 2, hi * 1.08 + 4); ax.set_xlim(0, 7)
         ax.set_xticks([i + .5 for i in range(7)]); ax.set_xticklabels(["ma", "di", "wo", "do", "vr", "za", "zo"]); ax.tick_params(axis="x", length=0); [ax.axvline(i, color="#dde2ea", lw=.6, zorder=0) for i in range(1, 7)]; ax.set_ylabel("MW (onder nul = teruglevering)"); ax.set_title(titel, fontsize=13, fontweight="bold", loc="left")
         ax.legend(loc="lower right", bbox_to_anchor=(1, 1.0), fontsize=8, ncol=3, frameon=False); ax.spines[["top", "right"]].set_visible(False); fig.tight_layout(); beelden[w] = png(fig)
-        kpi[w] = dict(nu_max=float(Snu.max()), nu_min=float(Snu.min()), act_max=float(Sact.max()), act_min=float(Sact.min()), vol_nu=[vol(x) for x in nu], vol_act=[vol(x) for x in act], n=[len(wijk(x)) for x in nu],
+        gnu = [float(x.get("gas_vermeden_m3", 0)) if x else 0.0 for x in al]          # gas nu = wat het geval 'iedereen een warmtepomp' aan gas vermijdt
+        gact = [max(g - (float(laatste[(b, w)].get("gas_vermeden_m3", 0)) if (b, w) in laatste else 0.0), 0.0) for g, b in zip(gnu, BUURTEN)]
+        kpi[w] = dict(gas_nu=gnu, gas_act=gact, nu_max=float(Snu.max()), nu_min=float(Snu.min()), act_max=float(Sact.max()), act_min=float(Sact.min()), vol_nu=[vol(x) for x in nu], vol_act=[vol(x) for x in act], n=[len(wijk(x)) for x in nu],
                       top=[max(x["trafo_max_pct"][k] for k in wijk(x)) for x in act], wie=[(laatste[(b, w)]["naam"] if (b, w) in laatste else None) for b in BUURTEN])
-    fig, axs = plt.subplots(1, 2, figsize=(11.5, 2.9), sharey=True); x = np.arange(len(BUURTEN))
+    fig, axs = plt.subplots(1, 3, figsize=(11.5, 2.9), gridspec_kw=dict(width_ratios=[1, 1, 1.1])); x = np.arange(len(BUURTEN))
     for ax, (w, titel) in zip(axs, WEKEN.items()):
         ax.bar(x - .2, kpi[w]["vol_nu"], .4, color="#c9d0d8", label="nu"); ax.bar(x + .2, kpi[w]["vol_act"], .4, color=KLEUR, label="met inzending")
         for i, nn in enumerate(kpi[w]["n"]): ax.plot([i - .42, i + .42], [nn, nn], color="k", lw=1)
         ax.set_xticks(x); ax.set_xticklabels([f"{i+1} {b}" for i, b in enumerate(BUURTEN)], rotation=20, ha="right", fontsize=8); ax.set_title(f"Wijktrafo's boven 100%: {titel.split(' 2')[0].split(' 5')[0]}", fontsize=10, loc="left"); ax.spines[["top", "right"]].set_visible(False)
-    axs[0].set_ylabel("aantal (streep = alle trafo's)"); fig.tight_layout(); beelden["trafo"] = png(fig)
+    axs[0].set_ylabel("aantal (streep = alle trafo's)"); axs[1].sharey(axs[0]); ax = axs[2]; W_ = kpi["winter"]
+    ax.bar(x - .2, [g / 1000 for g in W_["gas_nu"]], .4, color="#c9d0d8"); ax.bar(x + .2, [g / 1000 for g in W_["gas_act"]], .4, color=KLEUR)
+    ax.set_xticks(x); ax.set_xticklabels([f"{i+1} {b}" for i, b in enumerate(BUURTEN)], rotation=20, ha="right", fontsize=8); ax.set_title("Gas winterweek: nu (grijs) en met plannen", fontsize=10, loc="left"); ax.set_ylabel("duizend m³"); ax.spines[["top", "right"]].set_visible(False)
+    fig.tight_layout(); beelden["trafo"] = png(fig)
     tegel = ""
     for i, b in enumerate(BUURTEN):
         w1, w2 = kpi["winter"], kpi["zonnig"]; klaar = bool(w1["wie"][i] or w2["wie"][i]); wie = w1["wie"][i] or w2["wie"][i] or "wacht op inzending"
         tegel += f'<div class="tegel" style="border-top:6px solid {KLEUR[i]}"><div class="nr">{i+1}</div><div class="b">{b}</div><div class="wie {"ok" if klaar else ""}">{html.escape(str(wie))}</div>' \
+                 f'<div class="r">gas winterweek: <b>{w1["gas_act"][i] / 1000:.1f}</b> van {w1["gas_nu"][i] / 1000:.1f} duizend m³</div>' \
                  f'<div class="r">winter: <b>{w1["vol_act"][i]}</b> van {w1["n"][i]} vol, hoogste {w1["top"][i]:.0f}%{" ✓" if w1["wie"][i] else ""}</div><div class="r">zonnig: <b>{w2["vol_act"][i]}</b> van {w2["n"][i]} vol, hoogste {w2["top"][i]:.0f}%{" ✓" if w2["wie"][i] else ""}</div></div>'
     rijen = "".join(f"<tr><td>{dt.datetime.fromtimestamp(r['_tijd']).strftime('%H:%M:%S')}</td><td>{html.escape(r['naam'])}</td><td>{r['_buurt']}</td><td>{r['week']}</td><td>{r['voeding_max_mw']:.2f}</td><td>{r['voeding_min_mw']:.2f}</td><td>{vol(r)} van {len(wijk(r))}</td></tr>" for r in alle[::-1][:12])
     W, Z = kpi["winter"], kpi["zonnig"]; d = lambda a, b: "" if abs(a - b) < 0.05 else (f'<span class="was">was {b}</span>' if isinstance(b, int) else f'<span class="was">was {b:.1f}</span>')
+    GN, GA = sum(W["gas_nu"]), sum(W["gas_act"]); gasd = "" if GN - GA < 1 else f'<span class="was">{(GN - GA) / GN * 100:.0f}% minder</span>'
     pagina = f"""<!doctype html><html lang="nl"><head><meta charset="utf-8"><meta http-equiv="refresh" content="5"><title>Onderstation Leiden Noord: live</title><style>
 body{{font-family:Calibri,Arial,sans-serif;margin:0;background:#f0f3fa;color:#00030a}} header{{background:#123eb7;color:#fff;padding:14px 28px;display:flex;justify-content:space-between;align-items:baseline}} h1{{margin:0;font-size:28px}}
-.kpis{{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;padding:14px 28px 0}} .kpi{{background:#fff;border-radius:10px;padding:12px 16px}} .kpi .g{{font-size:38px;font-weight:700;color:#123eb7}} .kpi .l{{font-size:14px;color:#5b6475}} .was{{font-size:15px;color:#f57118;margin-left:8px;font-weight:400}}
+.kpis{{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;padding:14px 28px 0}} .kpi{{background:#fff;border-radius:10px;padding:12px 16px}} .kpi .g{{font-size:32px;font-weight:700;color:#123eb7}} .kpi .l{{font-size:14px;color:#5b6475}} .was{{font-size:15px;color:#f57118;margin-left:8px;font-weight:400}}
 .rij{{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:14px 28px 0}} .kaart{{background:#fff;border-radius:10px;padding:8px}} .kaart img{{width:100%}}
 .tegels{{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;padding:14px 28px 0}} .tegel{{background:#fff;border-radius:10px;padding:10px 12px;position:relative}} .nr{{position:absolute;right:12px;top:6px;font-size:26px;font-weight:700;color:#c9d0d8}} .b{{font-weight:700;font-size:17px}} .wie{{font-size:13px;color:#9aa3ad;margin:2px 0 6px}} .wie.ok{{color:#1e8e5a;font-weight:700}} .r{{font-size:13px}}
 table{{width:100%;border-collapse:collapse;font-size:13px}} td,th{{padding:4px 8px;text-align:left;border-bottom:1px solid #e3e8f2}} th{{color:#5b6475}} .onder{{display:grid;grid-template-columns:1.25fr 1fr;gap:14px;padding:14px 28px 20px}}
@@ -98,7 +105,8 @@ table{{width:100%;border-collapse:collapse;font-size:13px}} td,th{{padding:4px 8
 <div class="kpis"><div class="kpi"><div class="g">{W['act_max']:.1f} MW{d(W['act_max'], W['nu_max'])}</div><div class="l">hoogste afname in de winterweek</div></div>
 <div class="kpi"><div class="g">{-min(Z['act_min'], 0):.1f} MW{d(-min(Z['act_min'], 0), -min(Z['nu_min'], 0))}</div><div class="l">hoogste teruglevering in de zonnigste week</div></div>
 <div class="kpi"><div class="g">{sum(W['vol_act'])} van {sum(W['n'])}{d(sum(W['vol_act']), sum(W['vol_nu']))}</div><div class="l">wijktrafo's boven 100%, winterweek</div></div>
-<div class="kpi"><div class="g">{sum(Z['vol_act'])} van {sum(Z['n'])}{d(sum(Z['vol_act']), sum(Z['vol_nu']))}</div><div class="l">wijktrafo's boven 100%, zonnigste week</div></div></div>
+<div class="kpi"><div class="g">{sum(Z['vol_act'])} van {sum(Z['n'])}{d(sum(Z['vol_act']), sum(Z['vol_nu']))}</div><div class="l">wijktrafo's boven 100%, zonnigste week</div></div>
+<div class="kpi"><div class="g">{f"{GA:,.0f}".replace(",", ".")} m³{gasd}</div><div class="l">gas in de winterweek, zes buurten</div></div></div>
 <div class="rij"><div class="kaart"><img src="{beelden['winter']}"></div><div class="kaart"><img src="{beelden['zonnig']}"></div></div>
 <div class="tegels">{tegel}</div>
 <div class="onder"><div class="kaart"><img src="{beelden['trafo']}"></div><div class="kaart"><table><tr><th>tijd</th><th>tafel</th><th>buurt</th><th>week</th><th>max MW</th><th>min MW</th><th>trafo's vol</th></tr>{rijen or '<tr><td colspan=7>Nog geen inzendingen. Het bord toont de situatie nu.</td></tr>'}</table></div></div>

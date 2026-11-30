@@ -72,7 +72,7 @@ def main(doel):
     for f in ("herbouw.py", "maak_esdl_onderstation.py", "test_esdl_naar_cgmes.py", "maak_repo.py", "controle_alles.md"): shutil.copy(f"{H.HIER}/{f}", P)
     for f in os.listdir(H.BRON):
         if os.path.isfile(f"{H.BRON}/{f}") and not f.startswith("buurten.gpkg") and not f.startswith("profiel_"): shutil.copy(f"{H.BRON}/{f}", B)   # gebiedsprofielen: licentie voor herverspreiding onbekend, dus niet in de repo
-    for m in ("werk", "resultaten", "presentatie"): kop(f"{doel}/{m}")
+    for m in ("werk", "resultaten"): kop(f"{doel}/{m}")
     open(f"{doel}/werk/.gitkeep", "w").write(""); open(f"{doel}/.gitignore", "w").write("werk/*\n!werk/.gitkeep\nresultaten/cgmes/\n__pycache__/\n*.pyc\nopbouw/casus/\nopbouw/esdl_klaar/\nopbouw/bronnen/tegels/\nopbouw/bronnen/buurten.gpkg*\n.DS_Store\n")
     n = sum(len(f) for _, _, f in os.walk(doel)); mb = sum(os.path.getsize(os.path.join(a, x)) for a, _, f in os.walk(doel) for x in f) / 1e6; print(f"{doel}: {n} bestanden, {mb:.0f} MB")
 

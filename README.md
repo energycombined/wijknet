@@ -18,7 +18,7 @@ Werk je met een AI-assistent? Geef hem de **[startprompt](STARTPROMPT.md)**. De 
 
 ## De workshop
 
-Elke tafel krijgt één buurt en geeft na 30 minuten een advies aan de wethouder: [de opdracht](docs/opdracht.md). Dia's: [presentatie/](presentatie/).
+Elke tafel krijgt één buurt en geeft na 30 minuten een advies aan de wethouder: [de opdracht](docs/opdracht.md).
 
 ## De zes buurten
 

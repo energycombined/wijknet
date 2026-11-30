@@ -73,6 +73,8 @@
   "S15": 0.0,
   "S16": 0.0
  },
+ "warmtepomp_kwh_el": 321549.7,
+ "gas_vermeden_m3": 101614.8,
  "aannames": [
   "blindvermogen van belasting = 0.2 x werkelijk vermogen (staat niet in ESDL)",
   "32 verbruikers en 16 opwekkers samengevoegd per knoop (16 belastingen, 16 opwek)"
