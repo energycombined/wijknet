@@ -42,8 +42,8 @@ def main():
     if os.path.exists(adv): shutil.copyfile(adv, os.path.join(doelmap, f"{naam}_advies.md"))
     print("\nKLAAR OM IN TE LEVEREN")
     for w, d in zip(("winter", "zonnig"), klaar):
-        u = R[w][0]; wijk = [k for k, m in u["trafo_mva"].items() if m < 5]; vol = sum(u["trafo_max_pct"][k] > 100 for k in wijk)
-        print(f"  {d}\n      {w}: voeding {u['voeding_min_mw']:.2f} tot {u['voeding_max_mw']:.2f} MW, {vol} van {len(wijk)} wijktrafo's boven 100%, vermeden gas {f"{u.get('gas_vermeden_m3', 0):,.0f}".replace(",", ".")} m3")
+        u = R[w][0]; gas = format(u.get('gas_vermeden_m3', 0), ',.0f').replace(',', '.'); wijk = [k for k, m in u["trafo_mva"].items() if m < 5]; vol = sum(u["trafo_max_pct"][k] > 100 for k in wijk)
+        print(f"  {d}\n      {w}: voeding {u['voeding_min_mw']:.2f} tot {u['voeding_max_mw']:.2f} MW, {vol} van {len(wijk)} wijktrafo's boven 100%, vermeden gas {gas} m3")
     print(f"\nIn {doelmap} staan nu de twee resultaatbestanden (.json) en jullie plan (.esdl met zijbestand).\nUpload ALLE bestanden uit die map op: {LINK}\nBinnen een minuut staan ze op het bord.")
     if "--niet-openen" not in o:
         try:
