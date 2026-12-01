@@ -42,7 +42,7 @@ def voor_mapeditor(inpad, uitpad, gas=True, naam_suffix=" (voor MapEditor)"):
         uit = esdl.OutPort(id="GASNET-uit", name="OutPort", carrier=dr); net.port.append(uit); buurt.asset.append(net)
         per_woning = np.array(wp.values) * COP / KETEL                                        # W gas per woning
         for t in T:
-            m = re.search(r"(\d+) woningen", (t.description or "") + " " + " ".join(x.name or "" for x in buurt.asset if x.id == t.id + "-VRAAG")); won = int(m.group(1)) if m else 0
+            m = re.search(r"(\d+) woningen", (t.description or "") + " " + " ".join(x.name or "" for x in buurt.asset if x.id == t.id + "-VRAAG")); won = int(m.group(1)) if m else sum(1 for x in buurt.asset if isinstance(x, esdl.ElectricityDemand) and x.id.startswith("W-") and any(getattr(c.eContainer(), "id", "") == t.id + "-LS" for q_ in x.port for c in q_.connectedTo))   # huishoudensbestand: tel de woningen aan de laagspanningsrail
             if not won: continue
             d = esdl.GasDemand(id=t.id + "-GAS", name=f"Gasverbruik bij {t.id} ({won} woningen)", power=float(per_woning.max() * won)); d.geometry = esdl.Point(lat=t.geometry.lat - 0.00018, lon=t.geometry.lon - 0.0002)
             i = esdl.InPort(id=t.id + "-GAS-in", name="InPort", carrier=dr); i.connectedTo.append(uit); i.profile.append(eigen(f"Gas bij {t.id}: gebiedsprofiel per uur, verdeeld naar aantal woningen", wp.startDateTime, wp.timestep, per_woning * won, t.id + "-GAS-p")); d.port.append(i); buurt.asset.append(d); g += 1
