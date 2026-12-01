@@ -12,7 +12,7 @@ import numpy as np
 
 HIER = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BUURTEN = ["Noorderkwartier", "Groenoord", "Slaaghwijk", "Marewijk", "De Camp", "Stationskwartier"]
-KLEUR = ["#1f77b4", "#d35400", "#27ae60", "#8e44ad", "#c0392b", "#16a085"]
+KLEUR = ["#1f77b4", "#d35400", "#27ae60", "#8e44ad", "#c0392b", "#d4a017"]
 WEKEN = {"winter": "Winterweek 5-11 januari 2026", "zonnig": "Zonnigste week 20-26 april 2026"}
 OS_MVA = 40.0
 LINK = os.environ.get("WIJKNET_UPLOADLINK", "dropbox.com/request/lz881xb6euoa3cwgdela")
@@ -215,15 +215,23 @@ def bouw(inz, uit):
         act = [a if len(a["voeding_mw"]) == n else nu[i] for i, a in enumerate(act)]
         Snu = np.sum([x["voeding_mw"] for x in nu], axis=0); Sact = np.sum([x["voeding_mw"] for x in act], axis=0)
         al = [basis.get(("alles", b, w)) for b in BUURTEN]; Sal = np.sum([x["voeding_mw"] for x in al], axis=0) if all(al) else None
-        fig, ax = plt.subplots(figsize=(8.6, 3.7)); ax.axhspan(-OS_MVA / 2, OS_MVA / 2, color="#eef4ee", zorder=0)
+        fig, ax = plt.subplots(figsize=(8.6, 4.3)); ax.axhspan(-OS_MVA / 2, OS_MVA / 2, color="#eef4ee", zorder=0)
         for y in (OS_MVA / 2, -OS_MVA / 2): ax.axhline(y, color="#2e8b57", lw=.8, ls="--")
         for y in (OS_MVA, -OS_MVA): ax.axhline(y, color="#c0392b", lw=1, ls="--")
         ax.text(6.97, OS_MVA / 2 + .4, "1 trafo van het onderstation (20 MVA)", ha="right", va="bottom", fontsize=8, color="#2e8b57")
+        P_ = [np.clip(np.array(a["voeding_mw"]), 0, None) for a in act]; N_ = [np.clip(np.array(a["voeding_mw"]), None, 0) for a in act]      # de zes buurten gestapeld: zo zie je hoe ze optellen
+        lab = [f"{i+1} {b}" + (" ✓" if (b, w) in laatste else "") for i, b in enumerate(BUURTEN)]
+        ax.stackplot(t, *P_, colors=KLEUR, alpha=.55, labels=lab, linewidth=0); ax.stackplot(t, *N_, colors=KLEUR, alpha=.55, linewidth=0)
         if Sal is not None: ax.plot(t, Sal, color="#8e44ad", lw=1, ls=":", label="iedereen warmtepomp + 5 panelen")
-        ax.plot(t, Snu, color="#9aa3ad", lw=1.4, label="nu"); ax.plot(t, Sact, color="#123eb7", lw=2.2, label="met de inzendingen"); ax.axhline(0, color="k", lw=.6)
+        ax.plot(t, Snu, color="#5b6475", lw=1.3, ls="--", label="som nu"); ax.plot(t, Sact, color="#00030a", lw=1.8, label="som met de inzendingen"); ax.axhline(0, color="k", lw=.6)
+        dag = ["ma", "di", "wo", "do", "vr", "za", "zo"]; im = int(np.argmax(Sact)); ax.plot(t[im], Sact[im], "o", color="#c0392b", ms=6, zorder=6)
+        ax.annotate(f"hoogste: {Sact[im]:.1f} MW ({dag[min(int(t[im]), 6)]} {int(t[im] % 1 * 24):02d}:{int(round(t[im] % 1 * 24 % 1 * 60)):02d})", (t[im], Sact[im]), xytext=(6, 8), textcoords="offset points", fontsize=9, fontweight="bold", color="#c0392b")
+        il = int(np.argmin(Sact))
+        if Sact[il] < -0.05:
+            ax.plot(t[il], Sact[il], "o", color="#c0392b", ms=6, zorder=6); ax.annotate(f"meeste teruglevering: {-Sact[il]:.1f} MW ({dag[min(int(t[il]), 6)]} {int(t[il] % 1 * 24):02d}:{int(round(t[il] % 1 * 24 % 1 * 60)):02d})", (t[il], Sact[il]), xytext=(6, -14), textcoords="offset points", fontsize=9, fontweight="bold", color="#c0392b")
         R = [Snu, Sact] + ([Sal] if Sal is not None else []); lo = min(min(r.min() for r in R), 0); hi = max(max(r.max() for r in R), OS_MVA / 2); ax.set_ylim(lo * 1.1 - 2, hi * 1.08 + 4); ax.set_xlim(0, 7)
         ax.set_xticks([i + .5 for i in range(7)]); ax.set_xticklabels(["ma", "di", "wo", "do", "vr", "za", "zo"]); ax.tick_params(axis="x", length=0); [ax.axvline(i, color="#dde2ea", lw=.6, zorder=0) for i in range(1, 7)]; ax.set_ylabel("MW (onder nul = teruglevering)"); ax.set_title(titel, fontsize=13, fontweight="bold", loc="left")
-        ax.legend(loc="lower right", bbox_to_anchor=(1, 1.0), fontsize=8, ncol=3, frameon=False); ax.spines[["top", "right"]].set_visible(False); fig.tight_layout(); beelden[w] = png(fig)
+        ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.07), fontsize=7.5, ncol=5, frameon=False, columnspacing=1.0, handlelength=1.4); ax.spines[["top", "right"]].set_visible(False); fig.tight_layout(); beelden[w] = png(fig)
         gnu = [float(x.get("gas_vermeden_m3", 0)) if x else 0.0 for x in al]          # gas nu = wat het geval 'iedereen een warmtepomp' aan gas vermijdt
         gact = [max(g - (float(laatste[(b, w)].get("gas_vermeden_m3", 0)) if (b, w) in laatste else 0.0), 0.0) for g, b in zip(gnu, BUURTEN)]
         kpi[w] = dict(gas_nu=gnu, gas_act=gact, nu_max=float(Snu.max()), nu_min=float(Snu.min()), act_max=float(Sact.max()), act_min=float(Sact.min()), vol_nu=[vol(x) for x in nu], vol_act=[vol(x) for x in act], n=[len(wijk(x)) for x in nu],
@@ -243,7 +251,7 @@ def bouw(inz, uit):
         tegel += f'<div class="tegel" style="border-top:6px solid {KLEUR[i]}"><div class="nr">{i+1}</div><div class="b">{b}</div><div class="wie {"ok" if klaar else ""}">{html.escape(str(wie))}</div>' \
                  f'<div class="r">gas winterweek: <b>{w1["gas_act"][i] / 1000:.1f}</b> van {w1["gas_nu"][i] / 1000:.1f} duizend m³</div>' \
                  f'<div class="r">winter: <b>{w1["vol_act"][i]}</b> van {w1["n"][i]} vol, hoogste {w1["top"][i]:.0f}%{" ✓" if w1["wie"][i] else ""}</div><div class="r">zonnig: <b>{w2["vol_act"][i]}</b> van {w2["n"][i]} vol, hoogste {w2["top"][i]:.0f}%{" ✓" if w2["wie"][i] else ""}</div></div>'
-    rijen = "".join(f"<tr><td>{dt.datetime.fromtimestamp(r['_tijd']).strftime('%H:%M:%S')}</td><td>{html.escape(r['naam'])}</td><td>{r['_buurt']}</td><td>{r['week']}</td><td>{r['voeding_max_mw']:.2f}</td><td>{r['voeding_min_mw']:.2f}</td><td>{vol(r)} van {len(wijk(r))}</td></tr>" for r in alle[::-1][:12])
+    rijen = "".join(f"<tr><td>{dt.datetime.fromtimestamp(r['_tijd']).strftime('%H:%M:%S')}</td><td>{html.escape(r['naam'])}</td><td>{r['_buurt']}</td><td>{r['week']}</td><td>{r['voeding_max_mw']:.2f}</td><td>{r['voeding_min_mw']:.2f}</td><td>{vol(r)} van {len(wijk(r))}</td><td>{"<b style=color:#1e8e5a>telt mee</b>" if laatste.get((r["_buurt"], r["week"])) is r else "<span style=color:#9aa3ad>vervangen</span>"}</td></tr>" for r in alle[::-1][:14])
     W, Z = kpi["winter"], kpi["zonnig"]; d = lambda a, b: "" if abs(a - b) < 0.05 else (f'<span class="was">was {b}</span>' if isinstance(b, int) else f'<span class="was">was {b:.1f}</span>')
     try:
         doel_w, info = voeg_samen(inz, "winter", uit); doel_z, _ = voeg_samen(inz, "zonnig", uit); kaartbeeld, lijst = kaart(info, W)
@@ -272,7 +280,7 @@ table{{width:100%;border-collapse:collapse;font-size:13px}} td,th{{padding:4px 8
 <div class="kpi"><div class="g">{f"{GA:,.0f}".replace(",", ".")} m³{gasd}</div><div class="l">gas in de winterweek, zes buurten</div></div></div>
 <div class="rij"><div class="kaart"><img src="{beelden['winter']}"></div><div class="kaart"><img src="{beelden['zonnig']}"></div></div>
 <div class="tegels">{tegel}</div>
-<div class="onder"><div class="kaart"><img src="{beelden['trafo']}"></div><div class="kaart"><table><tr><th>tijd</th><th>tafel</th><th>buurt</th><th>week</th><th>max MW</th><th>min MW</th><th>trafo's vol</th></tr>{rijen or '<tr><td colspan=7>Nog geen inzendingen. Het bord toont de situatie nu.</td></tr>'}</table></div></div>
+<div class="onder"><div class="kaart"><img src="{beelden['trafo']}"></div><div class="kaart"><table><tr><th>tijd</th><th>tafel</th><th>buurt</th><th>week</th><th>max MW</th><th>min MW</th><th>trafo's vol</th><th></th></tr>{rijen or '<tr><td colspan=8>Nog geen inzendingen. Het bord toont de situatie nu.</td></tr>'}</table></div></div>
 </section><section id="kaart">{tab2}</section><section id="plannen"><div class="plannen">{tab3}</div></section>
 <script>function tab(){{try{{if(location.hash)sessionStorage.setItem("tab",location.hash);else if(sessionStorage.getItem("tab"))history.replaceState(null,"",sessionStorage.getItem("tab"));}}catch(e){{}}}}
 function k(){{tab();var h=["#kaart","#plannen"].indexOf(location.hash)>=0?location.hash.slice(1):"bord";["bord","kaart","plannen"].forEach(function(x,i){{document.getElementById(x).style.display=x==h?"block":"none";document.getElementById("t"+(i+1)).className=x==h?"aan":"";}});}}window.addEventListener("hashchange",k);k();setTimeout(function(){{location.reload();}},5000);</script>
