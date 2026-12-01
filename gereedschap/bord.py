@@ -127,25 +127,36 @@ def voeg_samen(inz, week, uit):
 
 SOORT = {"PVInstallation": ("zon", "#f2a900", "o"), "HeatPump": ("warmtepomp", "#c0392b", "^"), "EVChargingStation": ("laadpalen", "#1e8e5a", "s"), "Battery": ("batterij", "#8e44ad", "D")}
 
-def kaart(info, kpi_w):
-    import matplotlib.pyplot as plt
-    fig, ax = plt.subplots(figsize=(11.2, 7.6)); k = np.cos(np.radians(52.165)); lijst = []
+def kaart(info, kpi_w, kpi_z=None):
+    """De zes ringen op de kaart: woningen als achtergrond, kabels, wijktrafo's gekleurd naar hun hoogste belasting in de twee weken, en wat de tafels hebben toegevoegd."""
+    import matplotlib.pyplot as plt, matplotlib.patheffects as pe, csv
+    from matplotlib.lines import Line2D
+    fig, ax = plt.subplots(figsize=(12.4, 8.6)); k = np.cos(np.radians(52.165)); lijst = []; wit = [pe.withStroke(linewidth=3, foreground="white")]
     for i, d in enumerate(info):
-        for lijn in d["kabels"]: ax.plot([q[1] * k for q in lijn], [q[0] for q in lijn], color=KLEUR[i], lw=1.6, alpha=.8, zorder=2)
-        pct = kpi_w["pct"][i]
+        try:                                                              # woningen als lichte achtergrond: zo zie je de buurt
+            W_ = list(csv.DictReader(open(f"{HIER}/casussen/{slug(d['buurt'])}/woningen.csv")))
+            ax.scatter([float(r["lon"]) * k for r in W_], [float(r["lat"]) for r in W_], s=3.5, color=KLEUR[i], alpha=.32, lw=0, zorder=1)
+        except Exception: pass
+        for lijn in d["kabels"]:
+            ax.plot([q[1] * k for q in lijn], [q[0] for q in lijn], color="white", lw=4.2, zorder=2, solid_capstyle="round"); ax.plot([q[1] * k for q in lijn], [q[0] for q in lijn], color=KLEUR[i], lw=2.2, zorder=3, solid_capstyle="round")
+        pct = dict(kpi_w["pct"][i])
+        if kpi_z is not None:
+            for t_, v_ in kpi_z["pct"][i].items(): pct[t_] = max(pct.get(t_, 0), v_)
         for t in d["trafos"]:
-            v = pct.get(t["id"], 0); ax.scatter(t["lon"] * k, t["lat"], s=46, marker="s", color="#c0392b" if v > 100 else ("#f57118" if v > 80 else "#ffffff"), edgecolor=KLEUR[i], lw=1.4, zorder=4)
+            v = pct.get(t["id"], 0); kl = "#c0392b" if v > 100 else ("#f57118" if v > 80 else ("#f6d55c" if v > 50 else "#ffffff"))
+            ax.scatter(t["lon"] * k, t["lat"], s=150 if v > 100 else 105, marker="s", color=kl, edgecolor="#00030a", lw=1.3, zorder=5)
+            if v > 100: ax.annotate(f"{t['id']} {v:.0f}%", (t["lon"] * k, t["lat"]), xytext=(7, 6), textcoords="offset points", fontsize=8.5, fontweight="bold", color="#c0392b", zorder=7, path_effects=wit)
         for a in d["nieuw"]:
-            naam, kl, m = SOORT.get(a["soort"], (a["soort"], "#5b6475", "P")); ax.scatter((a["lon"] + 0.00035 * (list(SOORT).index(a["soort"]) - 1.5 if a["soort"] in SOORT else 2)) * k, a["lat"], s=16 + 2.5 * np.sqrt(max(a["kw"], 0)), marker=m, color=kl, alpha=.75, edgecolor="white", lw=.5, zorder=5)
+            naam, kl, m = SOORT.get(a["soort"], (a["soort"], "#5b6475", "P")); ax.scatter((a["lon"] + 0.00042 * (list(SOORT).index(a["soort"]) - 1.5 if a["soort"] in SOORT else 2)) * k, a["lat"] - 0.00032, s=26 + 2.2 * np.sqrt(max(a["kw"], 0)), marker=m, color=kl, alpha=.9, edgecolor="white", lw=.7, zorder=6)
         if d["trafos"]:
-            ax.text(np.mean([t["lon"] for t in d["trafos"]]) * k, max(t["lat"] for t in d["trafos"]) + 0.0006, f"{i+1} {d['buurt']}" + ("" if d["ingeleverd"] else " (nu)"), color=KLEUR[i], fontsize=10, fontweight="bold", ha="center", zorder=6)
+            ax.text(np.mean([t["lon"] for t in d["trafos"]]) * k, max(t["lat"] for t in d["trafos"]) + 0.0007, f"{i+1} {d['buurt']}" + ("" if d["ingeleverd"] else " (nu)"), color=KLEUR[i], fontsize=12, fontweight="bold", ha="center", zorder=8, path_effects=wit)
         som = {}
         for a in d["nieuw"]: som[SOORT.get(a["soort"], (a["soort"],))[0]] = som.get(SOORT.get(a["soort"], (a["soort"],))[0], 0) + a["kw"]
         lijst.append((d, som))
-    from matplotlib.lines import Line2D
-    H = [Line2D([], [], marker="s", ls="", color="w", markeredgecolor="#5b6475", markerfacecolor=c, markersize=8, label=l) for c, l in (("#ffffff", "wijktrafo tot 80%"), ("#f57118", "80 tot 100%"), ("#c0392b", "boven 100% (winterweek)"))]
-    H += [Line2D([], [], marker=m, ls="", color=c, markersize=8, label=f"toegevoegd: {n}") for n, c, m in SOORT.values()]
-    ax.legend(handles=H, loc="lower left", fontsize=8, frameon=True, framealpha=.9); ax.set_aspect("equal"); ax.axis("off"); fig.tight_layout()
+    ax.scatter(4.4931732 * k, 52.1675465, s=330, marker="*", color="#123eb7", edgecolor="white", lw=1.2, zorder=9); ax.annotate("onderstation\nLeiden Noord", (4.4931732 * k, 52.1675465), xytext=(10, -4), textcoords="offset points", fontsize=9, fontweight="bold", color="#123eb7", zorder=9, path_effects=wit)
+    H = [Line2D([], [], marker="s", ls="", color="w", markeredgecolor="#00030a", markerfacecolor=c, markersize=10, label=l) for c, l in (("#ffffff", "wijktrafo tot 50%"), ("#f6d55c", "50 tot 80%"), ("#f57118", "80 tot 100%"), ("#c0392b", "boven 100%"))]
+    H += [Line2D([], [], marker=m, ls="", color=c, markersize=9, markeredgecolor="white", label=f"toegevoegd: {n}") for n, c, m in SOORT.values()] + [Line2D([], [], color="#5b6475", lw=2.2, label="10 kV-ring (kleur = buurt)"), Line2D([], [], marker="o", ls="", color="#9aa3ad", markersize=3, label="woningen")]
+    ax.legend(handles=H, loc="lower right", fontsize=8.5, frameon=True, framealpha=.95, title="hoogste belasting in de twee weken", title_fontsize=8.5); ax.set_aspect("equal"); ax.axis("off"); fig.tight_layout(pad=.3)
     return png(fig), lijst
 
 def kosten():
@@ -205,7 +216,7 @@ def png(fig):
     import matplotlib.pyplot as plt
     b = io.BytesIO(); fig.savefig(b, format="png", dpi=110, facecolor="white"); plt.close(fig); return "data:image/png;base64," + base64.b64encode(b.getvalue()).decode()
 
-def bouw(inz, uit):
+def bouw(inz, uit, vast=False):
     import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
     basis, alle, laatste = verzamel(inz); os.makedirs(uit, exist_ok=True); beelden = {}; kpi = {}
     for w, titel in WEKEN.items():
@@ -254,9 +265,9 @@ def bouw(inz, uit):
     rijen = "".join(f"<tr><td>{dt.datetime.fromtimestamp(r['_tijd']).strftime('%H:%M:%S')}</td><td>{html.escape(r['naam'])}</td><td>{r['_buurt']}</td><td>{r['week']}</td><td>{r['voeding_max_mw']:.2f}</td><td>{r['voeding_min_mw']:.2f}</td><td>{vol(r)} van {len(wijk(r))}</td><td>{"<b style=color:#1e8e5a>telt mee</b>" if laatste.get((r["_buurt"], r["week"])) is r else "<span style=color:#9aa3ad>vervangen</span>"}</td></tr>" for r in alle[::-1][:14])
     W, Z = kpi["winter"], kpi["zonnig"]; d = lambda a, b: "" if abs(a - b) < 0.05 else (f'<span class="was">was {b}</span>' if isinstance(b, int) else f'<span class="was">was {b:.1f}</span>')
     try:
-        doel_w, info = voeg_samen(inz, "winter", uit); doel_z, _ = voeg_samen(inz, "zonnig", uit); kaartbeeld, lijst = kaart(info, W)
+        doel_w, info = voeg_samen(inz, "winter", uit); doel_z, _ = voeg_samen(inz, "zonnig", uit); kaartbeeld, lijst = kaart(info, W, Z)
         rij2 = "".join(f"<tr><td><b style='color:{KLEUR[i]}'>{i+1} {d['buurt']}</b></td><td>{html.escape(d['bestand']) if d['ingeleverd'] else '<span style=color:#9aa3ad>nog niets ingeleverd: de buurt zoals hij nu is</span>'}</td><td>{', '.join(f'{n} {v:,.0f} kW'.replace(',', '.') for n, v in som.items()) or '-'}</td></tr>" for i, (d, som) in enumerate(lijst))
-        tab2 = f'<div class="onder" style="grid-template-columns:1.5fr 1fr"><div class="kaart"><img src="{kaartbeeld}"></div><div class="kaart"><h3 style="margin:8px 8px 4px">Eén ESDL voor het hele onderstation</h3><p style="margin:0 8px 10px;font-size:14px">De zes buurten zijn samengevoegd tot één energiesysteem, met per buurt het laatst ingeleverde plan. Te openen in de ESDL MapEditor:<br><code>{html.escape(os.path.abspath(doel_w))}</code><br><code>{html.escape(os.path.abspath(doel_z))}</code></p><table><tr><th>buurt</th><th>ingeleverd bestand</th><th>toegevoegd</th></tr>{rij2}</table></div></div>'
+        tab2 = f'<div class="onder" style="grid-template-columns:1.5fr 1fr"><div class="kaart"><img src="{kaartbeeld}"></div><div class="kaart"><h3 style="margin:8px 8px 4px">Eén ESDL voor het hele onderstation</h3><p style="margin:0 8px 10px;font-size:14px">De zes buurten zijn samengevoegd tot één energiesysteem, met per buurt het laatst ingeleverde plan. Te openen in de ESDL MapEditor:<br><code>{html.escape(os.path.basename(doel_w) if vast else os.path.abspath(doel_w))}</code><br><code>{html.escape(os.path.basename(doel_z) if vast else os.path.abspath(doel_z))}</code></p><table><tr><th>buurt</th><th>ingeleverd bestand</th><th>toegevoegd</th></tr>{rij2}</table></div></div>'
     except Exception as ex:
         hulp = " Installeer het ontbrekende pakket in de terminal waarin het bord draait: <code>pip3 install -r requirements.txt</code> en start het bord opnieuw." if isinstance(ex, ModuleNotFoundError) else ""
         info = None; tab2 = f'<div class="onder"><div class="kaart" style="padding:16px">De kaart kon niet worden gemaakt: {html.escape(type(ex).__name__ + ": " + str(ex))}.{hulp}</div></div>'
@@ -271,7 +282,7 @@ body{{font-family:Calibri,Arial,sans-serif;margin:0;background:#f0f3fa;color:#00
 .plannen{{padding:14px 28px 20px}} .plan{{background:#fff;border-radius:10px;padding:10px 16px;margin-bottom:12px;display:grid;grid-template-columns:1.15fr .95fr 1.5fr;gap:18px;align-items:start}} .plan h3{{margin:4px 0 6px;font-size:20px}} .plan h3 span{{font-size:13px;color:#1e8e5a;margin-left:8px}} .plan p{{margin:6px 0;font-size:14px}} .plan img{{width:100%}} .klein{{font-size:11px!important;color:#5b6475}}
 nav{{padding:10px 28px 0}} nav a{{display:inline-block;padding:7px 18px;margin-right:6px;border-radius:8px 8px 0 0;background:#dfe6f6;color:#123eb7;text-decoration:none;font-weight:700}} nav a.aan{{background:#123eb7;color:#fff}} code{{font-size:12px;word-break:break-all}}
 table{{width:100%;border-collapse:collapse;font-size:13px}} td,th{{padding:4px 8px;text-align:left;border-bottom:1px solid #e3e8f2}} th{{color:#5b6475}} .onder{{display:grid;grid-template-columns:1.25fr 1fr;gap:14px;padding:14px 28px 20px}}
-</style></head><body><header><h1>Onderstation Leiden Noord: zes buurten samen</h1><div style="text-align:right">{len(alle)} inzendingen · bijgewerkt {dt.datetime.now().strftime('%H:%M:%S')}<br><span style="font-size:13px;opacity:.85">inleveren: {html.escape(LINK)} · map: {html.escape(os.path.abspath(inz))}</span></div></header>
+</style></head><body><header><h1>Onderstation Leiden Noord: zes buurten samen</h1><div style="text-align:right">{len(alle)} inzendingen · bijgewerkt {dt.datetime.now().strftime('%H:%M:%S')}<br><span style="font-size:13px;opacity:.85">{"stand van " + dt.datetime.now().strftime("%d-%m-%Y %H:%M") + " · dit is een momentopname" if vast else "inleveren: " + html.escape(LINK) + " · map: " + html.escape(os.path.abspath(inz))}</span></div></header>
 <nav><a href="#bord" id="t1">Onderstation</a><a href="#kaart" id="t2">Kaart en ESDL</a><a href="#plannen" id="t3">Plannen per buurt</a></nav>
 <section id="bord"><div class="kpis"><div class="kpi"><div class="g">{W['act_max']:.1f} MW{d(W['act_max'], W['nu_max'])}</div><div class="l">hoogste afname in de winterweek</div></div>
 <div class="kpi"><div class="g">{-min(Z['act_min'], 0):.1f} MW{d(-min(Z['act_min'], 0), -min(Z['nu_min'], 0))}</div><div class="l">hoogste teruglevering in de zonnigste week</div></div>
@@ -283,9 +294,10 @@ table{{width:100%;border-collapse:collapse;font-size:13px}} td,th{{padding:4px 8
 <div class="onder"><div class="kaart"><img src="{beelden['trafo']}"></div><div class="kaart"><table><tr><th>tijd</th><th>tafel</th><th>buurt</th><th>week</th><th>max MW</th><th>min MW</th><th>trafo's vol</th><th></th></tr>{rijen or '<tr><td colspan=8>Nog geen inzendingen. Het bord toont de situatie nu.</td></tr>'}</table></div></div>
 </section><section id="kaart">{tab2}</section><section id="plannen"><div class="plannen">{tab3}</div></section>
 <script>function tab(){{try{{if(location.hash)sessionStorage.setItem("tab",location.hash);else if(sessionStorage.getItem("tab"))history.replaceState(null,"",sessionStorage.getItem("tab"));}}catch(e){{}}}}
-function k(){{tab();var h=["#kaart","#plannen"].indexOf(location.hash)>=0?location.hash.slice(1):"bord";["bord","kaart","plannen"].forEach(function(x,i){{document.getElementById(x).style.display=x==h?"block":"none";document.getElementById("t"+(i+1)).className=x==h?"aan":"";}});}}window.addEventListener("hashchange",k);k();setTimeout(function(){{location.reload();}},5000);</script>
+function k(){{tab();var h=["#kaart","#plannen"].indexOf(location.hash)>=0?location.hash.slice(1):"bord";["bord","kaart","plannen"].forEach(function(x,i){{document.getElementById(x).style.display=x==h?"block":"none";document.getElementById("t"+(i+1)).className=x==h?"aan":"";}});}}window.addEventListener("hashchange",k);k();{"" if vast else "setTimeout(function(){location.reload();},5000);"}</script>
 </body></html>"""
-    tmp = os.path.join(uit, "bord.html.tmp"); open(tmp, "w", encoding="utf-8").write(pagina); os.replace(tmp, os.path.join(uit, "bord.html")); return len(alle)
+    naam_ = "bord_momentopname.html" if vast else "bord.html"
+    tmp = os.path.join(uit, naam_ + ".tmp"); open(tmp, "w", encoding="utf-8").write(pagina); os.replace(tmp, os.path.join(uit, naam_)); return len(alle)
 
 def reken_esdl(inz):
     """Een ingeleverd .esdl-bestand rekent het bord zelf door; het resultaat komt in <inzendingen>/_berekend/."""
@@ -333,6 +345,9 @@ if __name__ == "__main__":
     if "--basis" in o: maak_basis(); sys.exit()
     buur = os.path.join(os.path.dirname(HIER), "inzendingen")          # de map naast de repo, als die er is (zo staat het in de Dropbox van de workshop)
     inz = o[o.index("--inzendingen") + 1] if "--inzendingen" in o else (buur if os.path.isdir(buur) else os.path.join(HIER, "inzendingen")); uit = os.path.join(HIER, "bord"); os.makedirs(inz, exist_ok=True); vorige = None
+    if "--momentopname" in o:                                          # één los bestand om te versturen: alle grafieken zitten erin, het ververst niet
+        if "--geen-github" not in o: haal_github(inz)
+        reken_esdl(inz); n = bouw(inz, uit, vast=True); print(f"Momentopname met {n} inzendingen: {os.path.join(uit, 'bord_momentopname.html')}"); sys.exit()
     print(f"Bord: {os.path.join(uit, 'bord.html')}  ·  inzendingen uit: {os.path.abspath(inz)}" + ("" if "--eenmalig" in o else "  ·  stoppen met Ctrl-C"))
     while True:
         if "--geen-github" not in o: haal_github(inz)
