@@ -303,6 +303,31 @@ def reken_esdl(inz):
             open(os.path.join(uit, stam + ".fout.txt"), "w").write(f"{type(ex).__name__}: {ex}"); print("niet door te rekenen:", os.path.basename(f), "-", ex)
     return n
 
+REPO = os.environ.get("WIJKNET_REPO", "energycombined/wijknet"); _GH = dict(tijd=0.0, gezien={})
+PATROON = r"^inleveren/[A-Za-z0-9_-]+/[A-Za-z0-9_.-]+\.(json|esdl)$"
+def haal_github(inz, elke=180):
+    """Haal inleveringen op die via GitHub binnenkomen: de map inleveren/<tafelnaam>/ op main en in open pull requests.
+    Alleen lezen: het bord voegt niets samen en voert niets uit de pull request uit. Bestanden komen in <inzendingen>/_github/."""
+    if time.time() - _GH["tijd"] < elke: return
+    _GH["tijd"] = time.time()
+    import urllib.request, urllib.parse
+    def api(pad): return json.load(urllib.request.urlopen(urllib.request.Request(f"https://api.github.com/repos/{REPO}/{pad}", headers={"User-Agent": "wijknet-bord"}), timeout=15))
+    def bewaar(url, pad, sleutel, versie):
+        if _GH["gezien"].get(sleutel) == versie: return
+        data = urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "wijknet-bord"}), timeout=30).read(25_000_000)
+        doel = os.path.join(inz, "_github", *pad.split("/")[1:]); os.makedirs(os.path.dirname(doel), exist_ok=True); open(doel, "wb").write(data); _GH["gezien"][sleutel] = versie; print("van GitHub:", pad)
+    try:
+        for b in api("git/trees/main?recursive=1").get("tree", []):
+            if b["type"] == "blob" and re.match(PATROON, b["path"]): bewaar(f"https://raw.githubusercontent.com/{REPO}/main/" + urllib.parse.quote(b["path"]), b["path"], "main:" + b["path"], b["sha"])
+        for pr in api("pulls?state=open&per_page=30"):
+            kop = pr["head"]["sha"]
+            if _GH["gezien"].get(("pr", pr["number"])) == kop: continue
+            for f in api(f"pulls/{pr['number']}/files?per_page=60"):
+                if f["status"] != "removed" and re.match(PATROON, f["filename"]): bewaar(f["raw_url"], f["filename"], f"pr{pr['number']}:" + f["filename"], f["sha"])
+            _GH["gezien"][("pr", pr["number"])] = kop
+    except Exception as ex:
+        print("GitHub niet bereikt:", type(ex).__name__, str(ex)[:80])
+
 if __name__ == "__main__":
     o = sys.argv[1:]
     if "--basis" in o: maak_basis(); sys.exit()
@@ -310,6 +335,7 @@ if __name__ == "__main__":
     inz = o[o.index("--inzendingen") + 1] if "--inzendingen" in o else (buur if os.path.isdir(buur) else os.path.join(HIER, "inzendingen")); uit = os.path.join(HIER, "bord"); os.makedirs(inz, exist_ok=True); vorige = None
     print(f"Bord: {os.path.join(uit, 'bord.html')}  ·  inzendingen uit: {os.path.abspath(inz)}" + ("" if "--eenmalig" in o else "  ·  stoppen met Ctrl-C"))
     while True:
+        if "--geen-github" not in o: haal_github(inz)
         reken_esdl(inz)
         sig = sorted((f, os.path.getmtime(f), os.path.getsize(f)) for e in ("*.json", "*.esdl") for f in glob.glob(os.path.join(inz, "**", e), recursive=True))
         if sig != vorige:
