@@ -262,7 +262,8 @@ def bouw(inz, uit, vast=False):
         tegel += f'<div class="tegel" style="border-top:6px solid {KLEUR[i]}"><div class="nr">{i+1}</div><div class="b">{b}</div><div class="wie {"ok" if klaar else ""}">{html.escape(str(wie))}</div>' \
                  f'<div class="r">gas winterweek: <b>{w1["gas_act"][i] / 1000:.1f}</b> van {w1["gas_nu"][i] / 1000:.1f} duizend m³</div>' \
                  f'<div class="r">winter: <b>{w1["vol_act"][i]}</b> van {w1["n"][i]} vol, hoogste {w1["top"][i]:.0f}%{" ✓" if w1["wie"][i] else ""}</div><div class="r">zonnig: <b>{w2["vol_act"][i]}</b> van {w2["n"][i]} vol, hoogste {w2["top"][i]:.0f}%{" ✓" if w2["wie"][i] else ""}</div></div>'
-    rijen = "".join(f"<tr><td>{dt.datetime.fromtimestamp(r['_tijd']).strftime('%H:%M:%S')}</td><td>{html.escape(r['naam'])}</td><td>{r['_buurt']}</td><td>{r['week']}</td><td>{r['voeding_max_mw']:.2f}</td><td>{r['voeding_min_mw']:.2f}</td><td>{vol(r)} van {len(wijk(r))}</td><td>{"<b style=color:#1e8e5a>telt mee</b>" if laatste.get((r["_buurt"], r["week"])) is r else "<span style=color:#9aa3ad>vervangen</span>"}</td></tr>" for r in alle[::-1][:14])
+    telt = lambda r: "<b style=color:#1e8e5a>telt mee</b>" if laatste.get((r["_buurt"], r["week"])) is r else "<span style=color:#9aa3ad>vervangen</span>"
+    rijen = "".join(f"<tr><td>{dt.datetime.fromtimestamp(r['_tijd']).strftime('%H:%M:%S')}</td><td>{html.escape(r['naam'])}</td><td>{r['_buurt']}</td><td>{r['week']}</td><td>{r['voeding_max_mw']:.2f}</td><td>{r['voeding_min_mw']:.2f}</td><td>{vol(r)} van {len(wijk(r))}</td><td>{telt(r)}</td></tr>" for r in alle[::-1][:14])
     W, Z = kpi["winter"], kpi["zonnig"]; d = lambda a, b: "" if abs(a - b) < 0.05 else (f'<span class="was">was {b}</span>' if isinstance(b, int) else f'<span class="was">was {b:.1f}</span>')
     try:
         doel_w, info = voeg_samen(inz, "winter", uit); doel_z, _ = voeg_samen(inz, "zonnig", uit); kaartbeeld, lijst = kaart(info, W, Z)
