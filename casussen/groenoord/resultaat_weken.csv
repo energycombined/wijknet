@@ -1,9 +1,0 @@
-buurt,week,scenario,ring_max_mw,ring_min_mw,max_trafo_pct,trafos_boven_100,max_kabel_pct,spanning_min_pu,spanning_max_pu,kwartieren_teruglevering
-Groenoord,winter,nu,0.884,0.298,49.384,0,8.407,0.99,0.998,0
-Groenoord,winter,1 paneel per woning,0.884,0.298,49.384,0,8.407,0.99,0.998,0
-Groenoord,winter,10 panelen per woning,0.884,-0.437,71.554,0,8.407,0.99,1.005,28
-Groenoord,winter,warmtepomp in elke woning,1.215,0.403,82.364,0,10.819,0.986,0.998,0
-Groenoord,zonnig,nu,0.508,0.109,28.321,0,4.804,0.995,0.999,0
-Groenoord,zonnig,1 paneel per woning,0.508,-0.048,28.321,0,4.804,0.995,1.001,65
-Groenoord,zonnig,10 panelen per woning,0.508,-1.517,165.924,2,10.551,0.995,1.014,295
-Groenoord,zonnig,warmtepomp in elke woning,0.572,0.141,34.671,0,5.271,0.994,0.999,0

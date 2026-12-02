@@ -41,7 +41,7 @@ Zie [casussen/overzicht.md](casussen/overzicht.md). Elke buurt heeft een eigen m
 
 ## Wat is echt
 
-De trafo's (capaciteit en piekbelasting volgens Liander), de woningen en de ligging van de kabels zijn echt. Welke trafo's samen een ring vormen, het kabeltype en de vraag per woning zijn aannames. De buurtprofielen zijn deels gemeten en deels berekend. Lees [docs/data.md](docs/data.md) voordat je een uitkomst gebruikt.
+De trafo's (capaciteit en piekbelasting volgens Liander), de woningen en de ligging van de kabels zijn echt. Welke trafo's samen een ring vormen, het kabeltype en de verdeling van het buurtverbruik over woningen en niet-woningen zijn aannames (`docs/verdeling.md`). De buurtprofielen zijn deels gemeten en deels berekend. Lees [docs/data.md](docs/data.md) voordat je een uitkomst gebruikt.
 
 Het laagspanningsnet in de straat is niet doorgerekend. Uitkomsten zijn een orde van grootte, geen netstudie.
 

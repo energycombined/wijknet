@@ -25,6 +25,8 @@ Zes buurten in Leiden, elk als een 10 kV-ring met wijktrafo's aan onderstation L
 | `voorbeelden/generator_sjabloon.py` | sjabloon voor een eigen aanpassing met pyESDL |
 | `gereedschap/esdl_naar_cgmes.py` | de vertaling ESDL naar CGMES die `reken.py` gebruikt |
 | `docs/data.md` | per gegeven: gemeten, berekend of aanname |
+| `docs/verdeling.md` | hoe het buurtverbruik over trafo's, woningen en niet-woningen is verdeeld |
+| `casussen/<buurt>/verdeling.csv` | per trafo: woningen, woningen op gas, piek van woningen en niet-woningen |
 | `docs/valkuilen.md` | fouten die we zelf maakten |
 | `opbouw/` | hoe alles uit open data is gebouwd; niet nodig om mee te rekenen |
 
@@ -47,6 +49,7 @@ Handig om te weten:
 - **Mapnaam van een buurt:** kleine letters, spatie wordt een streepje laag: De Camp is `casussen/de_camp/`.
 - **Beide weken:** elk plan maak en reken je twee keer, op `<buurt>_net_winter.esdl` en op `<buurt>_net_zonnig.esdl`, met dezelfde opties.
 - **Welke trafo zit het hoogst:** `reken.py` drukt de drie zwaarst belaste af; alle trafo's staan in het `.json` onder `trafo_max_pct` (procent) en `trafo_uren_boven_100`.
+- **Warmtepompen:** het aantal woningen op gas per trafo staat in `casussen/<buurt>/verdeling.csv` (kolom `woningen_gas`). Voor de hele buurt: `--trafo alle --warmtepompen <som van woningen_gas>`.
 - **Panelen:** `voeg_toe.py` wil kWp. Eén paneel is 0,445 kWp, dus 5 panelen op 100 woningen is `--zon-kwp 222.5`.
 - **Kosten:** de aannames staan in `voorbeelden/kosten.csv` (met bron per regel). Het bord rekent ze voor een ingeleverd plan uit op het tabblad "Plannen per buurt". `voorbeelden/pypsa_gasvrij.py <buurt>` zoekt de goedkoopste manier om de hele buurt van het gas te halen.
 - **Inleveren:** `python3 gereedschap/lever_in.py --naam <tafelnaam> <plan winter>.esdl <plan zonnig>.esdl`, daarna alle bestanden uit `inleveren/<tafelnaam>/` uploaden.
@@ -56,8 +59,8 @@ Handig om te weten:
 
 Per buurt en per week staan er twee bestanden in `casussen/<buurt>/esdl/`:
 
-- `<buurt>_net_winter.esdl`, `_net_zonnig.esdl`: per trafo één vraag. Klein en snel. **Begin hier.**
-- `<buurt>_huishoudens_verbruik_winter.esdl`, `_zonnig.esdl`: elke woning apart, alleen verbruik. Gebruik dit als woningen van elkaar moeten verschillen. Alle woningen achter een trafo hebben hetzelfde profiel, dus per trafo is de uitkomst gelijk aan het net-bestand.
+- `<buurt>_net_winter.esdl`, `_net_zonnig.esdl`: per trafo twee vragen, de woningen samen en de niet-woningen. Klein en snel. **Begin hier.**
+- `<buurt>_huishoudens_verbruik_winter.esdl`, `_zonnig.esdl`: elke woning apart, alleen verbruik. Gebruik dit als woningen van elkaar moeten verschillen. Het verbruik per woning schaalt met het vloeroppervlak; de vorm is voor alle woningen gelijk. Per trafo is de uitkomst gelijk aan het net-bestand.
 
 Geen van beide bevat zon of warmtepompen: die voeg je toe.
 
@@ -73,7 +76,7 @@ Geen van beide bevat zon of warmtepompen: die voeg je toe.
 
 ## Gas
 
-In elk `_net_`-bestand staat per wijktrafo ook het gasverbruik van de woningen erachter (`GasDemand`, id `<trafo>-GAS`, uurprofiel in watt, 8,79 kWh per m³). `voeg_toe.py --warmtepompen` verlaagt dat gas naar rato. Het resultaat van `reken.py` geeft `gas_m3` (gas dat nog in het bestand staat, in die week) en `gas_vermeden_m3`. Er is geen ligging van gasleidingen; het gasnet in het bestand is één knoop.
+In elk `_net_`-bestand staat per wijktrafo ook het gasverbruik van de aardgaswoningen erachter (`GasDemand`, id `<trafo>-GAS`, uurprofiel in watt, 8,79 kWh per m³). In de naam staat hoeveel woningen er zijn en hoeveel nog op gas staan. Een deel van de woningen heeft stadsverwarming (17 tot 61% in vier van de zes buurten): die hebben geen gasprofiel en krijgen geen warmtepomp. `voeg_toe.py --warmtepompen` plaatst hooguit zoveel warmtepompen als er woningen op gas staan, meldt het als je er meer vraagt, en verlaagt het gas naar rato. Het resultaat van `reken.py` geeft `gas_m3` (gas dat nog in het bestand staat, in die week) en `gas_vermeden_m3`. Er is geen ligging van gasleidingen; het gasnet in het bestand is één knoop.
 
 ## Zelf een ESDL aanpassen
 
@@ -90,10 +93,10 @@ Voor zon, warmtepompen, laadpalen en batterijen is `voeg_toe.py` de snelste weg.
 
 ## Id's in de ESDL-bestanden
 
-`S01` trafo · `S01-MS` 10 kV-rail · `S01-LS` 400 V-rail · `S01-VRAAG` bestaande vraag · `K01` ringkabel · `OS-T1`, `OS-T2` onderstationstrafo's · `OS-MS-RAIL` · `NET-HS` voeding · `W-<bag-id>` woning · `NIEUW-001-S05` iets wat met `voeg_toe.py` is toegevoegd.
+`S01` trafo · `S01-MS` 10 kV-rail · `S01-LS` 400 V-rail · `S01-VRAAG` de woningen · `S01-OVERIG` de niet-woningen · `S01-GAS` gas van de aardgaswoningen · `K01` ringkabel · `OS-T1`, `OS-T2` onderstationstrafo's · `OS-MS-RAIL` · `NET-HS` voeding · `W-<bag-id>` woning · `NIEUW-001-S05` iets wat met `voeg_toe.py` is toegevoegd.
 
-Profielen in elk bestand: `vorm-afname` (1 = jaarpiek van de buurt), `vorm-zon` (W per Wp), `vorm-warmtepomp` (W elektrisch per woning). Zon, vraag en gas komen uit hetzelfde jaar (oktober 2025 tot en met september 2026), dus het weer klopt onderling.
+Profielen in elk bestand: `vorm-afname` (buurtprofiel, 1 = jaarpiek van de buurt), `vorm-woning` (W voor een gemiddelde woning), `vorm-zon` (W per Wp), `vorm-warmtepomp` (W elektrisch per aardgaswoning). Zon, vraag en gas komen uit hetzelfde jaar (oktober 2025 tot en met september 2026), dus het weer klopt onderling.
 
 ## Wat het model is en niet is
 
-Echt: de trafo's met capaciteit en gemeten piek, de woningen, de ligging van de kabels. Aanname: welke trafo's samen een ring vormen, de netopening, het kabeltype, dat elke woning achter een trafo hetzelfde profiel heeft. Zie `docs/data.md`. Geef uitkomsten daarom als orde van grootte, niet tot op de kilowatt.
+Echt: de trafo's met capaciteit en piek volgens Liander, de woningen, de ligging van de kabels, het buurtverbruik en de gemiddelden per woning van CBS. Aanname: welke trafo's samen een ring vormen, de netopening, het kabeltype, hoe het verbruik over woningen en niet-woningen is verdeeld en welke woningen stadsverwarming hebben. Zie `docs/data.md` en `docs/verdeling.md`. Geef uitkomsten daarom als orde van grootte, niet tot op de kilowatt.

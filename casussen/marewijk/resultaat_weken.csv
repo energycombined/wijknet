@@ -1,9 +1,0 @@
-buurt,week,scenario,ring_max_mw,ring_min_mw,max_trafo_pct,trafos_boven_100,max_kabel_pct,spanning_min_pu,spanning_max_pu,kwartieren_teruglevering
-Marewijk,winter,nu,2.026,0.576,68.144,0,18.842,0.983,0.998,0
-Marewijk,winter,1 paneel per woning,2.026,0.576,68.144,0,18.842,0.983,0.998,0
-Marewijk,winter,10 panelen per woning,2.026,-0.64,114.951,2,18.842,0.983,1.009,21
-Marewijk,winter,warmtepomp in elke woning,3.466,1.012,146.929,4,26.652,0.977,0.997,0
-Marewijk,zonnig,nu,1.449,0.46,49.03,0,13.478,0.988,0.998,0
-Marewijk,zonnig,1 paneel per woning,1.333,0.46,49.03,0,12.857,0.988,0.999,0
-Marewijk,zonnig,10 panelen per woning,1.21,-2.614,222.046,5,25.76,0.989,1.019,269
-Marewijk,zonnig,warmtepomp in elke woning,1.73,0.555,52.948,0,14.994,0.988,0.998,0

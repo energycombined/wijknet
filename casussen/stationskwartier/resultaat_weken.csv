@@ -1,9 +1,0 @@
-buurt,week,scenario,ring_max_mw,ring_min_mw,max_trafo_pct,trafos_boven_100,max_kabel_pct,spanning_min_pu,spanning_max_pu,kwartieren_teruglevering
-Stationskwartier,winter,nu,3.961,1.714,117.167,1,28.572,0.968,0.996,0
-Stationskwartier,winter,1 paneel per woning,3.912,1.714,116.677,1,28.219,0.969,0.996,0
-Stationskwartier,winter,10 panelen per woning,3.811,0.082,145.861,2,27.491,0.969,1.01,0
-Stationskwartier,winter,warmtepomp in elke woning,5.0,2.124,125.088,2,36.074,0.965,0.996,0
-Stationskwartier,zonnig,nu,2.979,1.358,89.405,0,21.436,0.976,0.997,0
-Stationskwartier,zonnig,1 paneel per woning,2.814,0.88,87.115,0,20.25,0.977,0.999,0
-Stationskwartier,zonnig,10 panelen per woning,2.132,-4.189,300.387,3,31.029,0.981,1.031,234
-Stationskwartier,zonnig,warmtepomp in elke woning,3.253,1.429,91.124,0,23.41,0.976,0.997,0

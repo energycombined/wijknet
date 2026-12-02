@@ -37,7 +37,10 @@
    "piek_kw": 162.0,
    "peildatum": "30-6-2025",
    "woningen": 100,
-   "panelen_tot_vol": 18.5
+   "panelen_tot_vol": 18.5,
+   "woningen_gas": 44,
+   "woningen_stadsverwarming": 50,
+   "aandeel_niet_woningen_buurt": 0.148
   },
   {
    "id": "S02",
@@ -48,7 +51,10 @@
    "piek_kw": 120.0,
    "peildatum": "30-6-2025",
    "woningen": 116,
-   "panelen_tot_vol": 6.0
+   "panelen_tot_vol": 6.0,
+   "woningen_gas": 51,
+   "woningen_stadsverwarming": 58,
+   "aandeel_niet_woningen_buurt": 0.1133
   },
   {
    "id": "S03",
@@ -59,7 +65,10 @@
    "piek_kw": 241.0,
    "peildatum": "30-6-2025",
    "woningen": 8,
-   "panelen_tot_vol": null
+   "panelen_tot_vol": null,
+   "woningen_gas": 4,
+   "woningen_stadsverwarming": 4,
+   "aandeel_niet_woningen_buurt": 0.3976
   },
   {
    "id": "S04",
@@ -70,7 +79,10 @@
    "piek_kw": 96.0,
    "peildatum": "30-6-2025",
    "woningen": 111,
-   "panelen_tot_vol": 6.5
+   "panelen_tot_vol": 6.5,
+   "woningen_gas": 49,
+   "woningen_stadsverwarming": 56,
+   "aandeel_niet_woningen_buurt": 0.0369
   },
   {
    "id": "S05",
@@ -81,7 +93,10 @@
    "piek_kw": 261.0,
    "peildatum": "30-6-2025",
    "woningen": 128,
-   "panelen_tot_vol": 15.0
+   "panelen_tot_vol": 15.0,
+   "woningen_gas": 56,
+   "woningen_stadsverwarming": 64,
+   "aandeel_niet_woningen_buurt": 0.3056
   }
  ],
  "kabel_km": [
@@ -1667,12 +1682,12 @@
   ]
  ],
  "kabel_bron": [
-  "kabeltrac\u00e9",
-  "kabeltrac\u00e9",
-  "kabeltrac\u00e9",
-  "kabeltrac\u00e9",
-  "kabeltrac\u00e9",
-  "kabeltrac\u00e9"
+  "kabeltracé",
+  "kabeltracé",
+  "kabeltracé",
+  "kabeltracé",
+  "kabeltracé",
+  "kabeltracé"
  ],
  "ligging": {
   "gebruikt": true,
@@ -1708,5 +1723,21 @@
  "netopening_na_segment": 2,
  "woningen": 463,
  "woningen_buurt": 1492,
- "andere_verblijfsobjecten": 205
+ "andere_verblijfsobjecten": 205,
+ "verdeling": {
+  "methode": "woningen: CBS-verbruik per woning naar vloeroppervlak, vorm van Leidse woonbuurten; niet-woningen: rest van het buurtprofiel, per trafo geschaald tot de trafopiek van Liander",
+  "kwh_per_woning": 2170,
+  "gas_m3_per_woning": 350,
+  "pct_aardgaswoningen": 44,
+  "pct_stadsverwarming": 50,
+  "woningen_buurt": 1492,
+  "aandeel_woningen_in_buurtverbruik": 0.564,
+  "som_aandeel_niet_woningen": 1.001,
+  "deel_buurtgas_bij_woningen": 0.802,
+  "gelijktijdige_piek_kw": {
+   "winter": 880.0,
+   "zonnig": 518.9
+  },
+  "gelijktijdige_jaarpiek_kw": 880.0
+ }
 }

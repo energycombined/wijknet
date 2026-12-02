@@ -26,7 +26,7 @@ Scenario's maak je zelf met `gereedschap/voeg_toe.py`. Kant-en-klare scenariobes
 
 Beide bestaan. Samengevoegd is de standaard, om drie redenen:
 
-1. **Er is geen meting per woning.** De vraag per woning is de trafovraag gedeeld door het aantal woningen. Duizend woningen met hetzelfde profiel geven per trafo exact dezelfde uitkomst als één opgetelde vraag.
+1. **Er is geen meting per woning.** De vraag per woning is het CBS-gemiddelde van de buurt naar vloeroppervlak, met voor elke woning dezelfde vorm. Per trafo geeft het bestand met alle woningen daarom dezelfde uitkomst als het net-bestand met één opgetelde woningvraag.
 2. **Het laagspanningsnet wordt niet doorgerekend.** De berekening houdt op bij de 400 V-rail van de trafo. Waar een woning in de straat zit maakt voor de uitkomst dus niet uit.
 3. **Snelheid.** Een `_net_`-bestand heeft ongeveer 70 assets, een `_huishoudens_`-bestand 500 tot 2.800. MapEditor en ESSIM worden daar traag van.
 

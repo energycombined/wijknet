@@ -37,7 +37,10 @@
    "piek_kw": 122.0,
    "peildatum": "30-6-2025",
    "woningen": 0,
-   "panelen_tot_vol": null
+   "panelen_tot_vol": null,
+   "woningen_gas": 0,
+   "woningen_stadsverwarming": 0,
+   "aandeel_niet_woningen_buurt": 0.0356
   },
   {
    "id": "S02",
@@ -48,7 +51,10 @@
    "piek_kw": 291.0,
    "peildatum": "30-6-2025",
    "woningen": 86,
-   "panelen_tot_vol": 17.0
+   "panelen_tot_vol": 17.0,
+   "woningen_gas": 49,
+   "woningen_stadsverwarming": 36,
+   "aandeel_niet_woningen_buurt": 0.0776
   },
   {
    "id": "S03",
@@ -59,7 +65,10 @@
    "piek_kw": 170.0,
    "peildatum": "30-6-2025",
    "woningen": 0,
-   "panelen_tot_vol": null
+   "panelen_tot_vol": null,
+   "woningen_gas": 0,
+   "woningen_stadsverwarming": 0,
+   "aandeel_niet_woningen_buurt": 0.0496
   },
   {
    "id": "S04",
@@ -70,7 +79,10 @@
    "piek_kw": 286.0,
    "peildatum": "30-6-2025",
    "woningen": 33,
-   "panelen_tot_vol": 31.0
+   "panelen_tot_vol": 31.0,
+   "woningen_gas": 19,
+   "woningen_stadsverwarming": 14,
+   "aandeel_niet_woningen_buurt": 0.0804
   },
   {
    "id": "S05",
@@ -81,7 +93,10 @@
    "piek_kw": 152.0,
    "peildatum": "30-6-2025",
    "woningen": 113,
-   "panelen_tot_vol": 7.5
+   "panelen_tot_vol": 7.5,
+   "woningen_gas": 64,
+   "woningen_stadsverwarming": 47,
+   "aandeel_niet_woningen_buurt": 0.0363
   },
   {
    "id": "S06",
@@ -92,7 +107,10 @@
    "piek_kw": 225.0,
    "peildatum": "30-6-2025",
    "woningen": 91,
-   "panelen_tot_vol": 15.0
+   "panelen_tot_vol": 15.0,
+   "woningen_gas": 52,
+   "woningen_stadsverwarming": 38,
+   "aandeel_niet_woningen_buurt": 0.0575
   },
   {
    "id": "S07",
@@ -103,7 +121,10 @@
    "piek_kw": 147.0,
    "peildatum": "30-6-2025",
    "woningen": 48,
-   "panelen_tot_vol": 40.0
+   "panelen_tot_vol": 40.0,
+   "woningen_gas": 27,
+   "woningen_stadsverwarming": 20,
+   "aandeel_niet_woningen_buurt": 0.0385
   },
   {
    "id": "S08",
@@ -114,7 +135,10 @@
    "piek_kw": 233.0,
    "peildatum": "30-6-2025",
    "woningen": 243,
-   "panelen_tot_vol": 8.0
+   "panelen_tot_vol": 8.0,
+   "woningen_gas": 139,
+   "woningen_stadsverwarming": 102,
+   "aandeel_niet_woningen_buurt": 0.0367
   },
   {
    "id": "S09",
@@ -125,7 +149,10 @@
    "piek_kw": 228.0,
    "peildatum": "30-6-2025",
    "woningen": 119,
-   "panelen_tot_vol": 17.0
+   "panelen_tot_vol": 17.0,
+   "woningen_gas": 68,
+   "woningen_stadsverwarming": 50,
+   "aandeel_niet_woningen_buurt": 0.0519
   },
   {
    "id": "S10",
@@ -136,7 +163,10 @@
    "piek_kw": 76.0,
    "peildatum": "30-6-2025",
    "woningen": 24,
-   "panelen_tot_vol": 32.5
+   "panelen_tot_vol": 32.5,
+   "woningen_gas": 14,
+   "woningen_stadsverwarming": 10,
+   "aandeel_niet_woningen_buurt": 0.019
   },
   {
    "id": "S11",
@@ -147,7 +177,10 @@
    "piek_kw": 286.0,
    "peildatum": "30-6-2025",
    "woningen": 191,
-   "panelen_tot_vol": 11.0
+   "panelen_tot_vol": 11.0,
+   "woningen_gas": 109,
+   "woningen_stadsverwarming": 80,
+   "aandeel_niet_woningen_buurt": 0.0627
   },
   {
    "id": "S12",
@@ -158,7 +191,10 @@
    "piek_kw": 118.0,
    "peildatum": "30-6-2025",
    "woningen": 219,
-   "panelen_tot_vol": 3.5
+   "panelen_tot_vol": 3.5,
+   "woningen_gas": 125,
+   "woningen_stadsverwarming": 92,
+   "aandeel_niet_woningen_buurt": 0.0
   },
   {
    "id": "S13",
@@ -169,7 +205,10 @@
    "piek_kw": 82.0,
    "peildatum": "30-6-2025",
    "woningen": 0,
-   "panelen_tot_vol": null
+   "panelen_tot_vol": null,
+   "woningen_gas": 0,
+   "woningen_stadsverwarming": 0,
+   "aandeel_niet_woningen_buurt": 0.0239
   },
   {
    "id": "S14",
@@ -180,7 +219,10 @@
    "piek_kw": 95.0,
    "peildatum": "30-6-2025",
    "woningen": 170,
-   "panelen_tot_vol": 11.0
+   "panelen_tot_vol": 11.0,
+   "woningen_gas": 97,
+   "woningen_stadsverwarming": 71,
+   "aandeel_niet_woningen_buurt": 0.0095
   },
   {
    "id": "S15",
@@ -191,7 +233,10 @@
    "piek_kw": 71.0,
    "peildatum": "30-6-2025",
    "woningen": 3,
-   "panelen_tot_vol": null
+   "panelen_tot_vol": null,
+   "woningen_gas": 2,
+   "woningen_stadsverwarming": 1,
+   "aandeel_niet_woningen_buurt": 0.0199
   },
   {
    "id": "S16",
@@ -202,7 +247,10 @@
    "piek_kw": 88.0,
    "peildatum": "30-6-2025",
    "woningen": 0,
-   "panelen_tot_vol": null
+   "panelen_tot_vol": null,
+   "woningen_gas": 0,
+   "woningen_stadsverwarming": 0,
+   "aandeel_niet_woningen_buurt": 0.0257
   },
   {
    "id": "S17",
@@ -213,7 +261,10 @@
    "piek_kw": 88.0,
    "peildatum": "30-6-2025",
    "woningen": 0,
-   "panelen_tot_vol": null
+   "panelen_tot_vol": null,
+   "woningen_gas": 0,
+   "woningen_stadsverwarming": 0,
+   "aandeel_niet_woningen_buurt": 0.0257
   },
   {
    "id": "S18",
@@ -224,7 +275,10 @@
    "piek_kw": 228.0,
    "peildatum": "29-3-2025",
    "woningen": 0,
-   "panelen_tot_vol": null
+   "panelen_tot_vol": null,
+   "woningen_gas": 0,
+   "woningen_stadsverwarming": 0,
+   "aandeel_niet_woningen_buurt": 0.0665
   },
   {
    "id": "S19",
@@ -235,7 +289,10 @@
    "piek_kw": 228.0,
    "peildatum": "29-3-2025",
    "woningen": 127,
-   "panelen_tot_vol": 16.0
+   "panelen_tot_vol": 16.0,
+   "woningen_gas": 72,
+   "woningen_stadsverwarming": 53,
+   "aandeel_niet_woningen_buurt": 0.0613
   },
   {
    "id": "S20",
@@ -246,7 +303,10 @@
    "piek_kw": 200.0,
    "peildatum": "30-6-2025",
    "woningen": 65,
-   "panelen_tot_vol": 30.5
+   "panelen_tot_vol": 30.5,
+   "woningen_gas": 37,
+   "woningen_stadsverwarming": 27,
+   "aandeel_niet_woningen_buurt": 0.052
   },
   {
    "id": "S21",
@@ -257,7 +317,10 @@
    "piek_kw": 147.0,
    "peildatum": "30-6-2025",
    "woningen": 6,
-   "panelen_tot_vol": null
+   "panelen_tot_vol": null,
+   "woningen_gas": 3,
+   "woningen_stadsverwarming": 3,
+   "aandeel_niet_woningen_buurt": 0.0412
   },
   {
    "id": "S22",
@@ -268,7 +331,10 @@
    "piek_kw": 147.0,
    "peildatum": "30-6-2025",
    "woningen": 35,
-   "panelen_tot_vol": 36.5
+   "panelen_tot_vol": 36.5,
+   "woningen_gas": 20,
+   "woningen_stadsverwarming": 15,
+   "aandeel_niet_woningen_buurt": 0.0405
   },
   {
    "id": "S23",
@@ -279,7 +345,10 @@
    "piek_kw": 168.0,
    "peildatum": "30-6-2025",
    "woningen": 22,
-   "panelen_tot_vol": 59.5
+   "panelen_tot_vol": 59.5,
+   "woningen_gas": 13,
+   "woningen_stadsverwarming": 9,
+   "aandeel_niet_woningen_buurt": 0.0455
   },
   {
    "id": "S24",
@@ -290,7 +359,10 @@
    "piek_kw": 115.0,
    "peildatum": "30-6-2025",
    "woningen": 9,
-   "panelen_tot_vol": null
+   "panelen_tot_vol": null,
+   "woningen_gas": 5,
+   "woningen_stadsverwarming": 4,
+   "aandeel_niet_woningen_buurt": 0.031
   }
  ],
  "kabel_km": [
@@ -6033,31 +6105,31 @@
   ]
  ],
  "kabel_bron": [
-  "kabeltrac\u00e9",
-  "kabeltrac\u00e9",
-  "kabeltrac\u00e9",
-  "kabeltrac\u00e9",
-  "kabeltrac\u00e9",
-  "kabeltrac\u00e9",
-  "kabeltrac\u00e9",
-  "kabeltrac\u00e9",
-  "kabeltrac\u00e9",
-  "kabeltrac\u00e9",
-  "kabeltrac\u00e9",
-  "kabeltrac\u00e9",
-  "kabeltrac\u00e9",
-  "kabeltrac\u00e9",
-  "kabeltrac\u00e9",
-  "kabeltrac\u00e9",
-  "kabeltrac\u00e9",
-  "kabeltrac\u00e9",
-  "kabeltrac\u00e9",
-  "kabeltrac\u00e9",
-  "kabeltrac\u00e9",
-  "kabeltrac\u00e9",
-  "kabeltrac\u00e9",
-  "kabeltrac\u00e9",
-  "kabeltrac\u00e9"
+  "kabeltracé",
+  "kabeltracé",
+  "kabeltracé",
+  "kabeltracé",
+  "kabeltracé",
+  "kabeltracé",
+  "kabeltracé",
+  "kabeltracé",
+  "kabeltracé",
+  "kabeltracé",
+  "kabeltracé",
+  "kabeltracé",
+  "kabeltracé",
+  "kabeltracé",
+  "kabeltracé",
+  "kabeltracé",
+  "kabeltracé",
+  "kabeltracé",
+  "kabeltracé",
+  "kabeltracé",
+  "kabeltracé",
+  "kabeltracé",
+  "kabeltracé",
+  "kabeltracé",
+  "kabeltracé"
  ],
  "ligging": {
   "gebruikt": true,
@@ -6131,5 +6203,21 @@
  "netopening_na_segment": 10,
  "woningen": 1604,
  "woningen_buurt": 1912,
- "andere_verblijfsobjecten": 294
+ "andere_verblijfsobjecten": 294,
+ "verdeling": {
+  "methode": "woningen: CBS-verbruik per woning naar vloeroppervlak, vorm van Leidse woonbuurten; niet-woningen: rest van het buurtprofiel, per trafo geschaald tot de trafopiek van Liander",
+  "kwh_per_woning": 1820,
+  "gas_m3_per_woning": 420,
+  "pct_aardgaswoningen": 57,
+  "pct_stadsverwarming": 42,
+  "woningen_buurt": 1912,
+  "aandeel_woningen_in_buurtverbruik": 0.192,
+  "som_aandeel_niet_woningen": 0.988,
+  "deel_buurtgas_bij_woningen": 0.997,
+  "gelijktijdige_piek_kw": {
+   "winter": 3786.1,
+   "zonnig": 2930.6
+  },
+  "gelijktijdige_jaarpiek_kw": 3859.2
+ }
 }

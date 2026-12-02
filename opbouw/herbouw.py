@@ -7,6 +7,7 @@
     python3 herbouw.py casus "Noorderkwartier" # net, simulatie, ESDL, CGMES, controle, plaatjes voor één buurt
     python3 herbouw.py esdl                    # alleen de ESDL-bestanden opnieuw schrijven
     python3 herbouw.py overzicht               # zes casussen samen op het onderstation
+    python3 verdeel.py                         # daarna: verbruik per trafo verdelen over woningen en niet-woningen (CBS, woonvorm), gas alleen voor aardgaswoningen
 
 Nodig: pip install duckdb pandas numpy matplotlib shapely pyproj pypowsybl pyESDL power-grid-model
 De landelijke gebiedsprofielen (twee parquetbestanden, 2,7 GB) moeten lokaal staan; map via GEBIEDSPROFIELEN_DIR.

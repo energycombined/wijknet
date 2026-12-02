@@ -7,7 +7,7 @@ Lees dit voordat je een uitkomst presenteert.
 | Gegeven | Bron | Soort | Toelichting |
 |---|---|---|---|
 | Wijktrafo: plek, capaciteit (kVA) | Liander, Netbewust publiek laden 2026-01 | Register | |
-| Wijktrafo: hoogste belasting (kW) | idem | **Gemeten** | Eén piekwaarde per trafo met datum. In deze buurten bijna altijd 30 juni 2025: mogelijk een zomerpiek door zon, geen winteravond. |
+| Wijktrafo: hoogste belasting (kW) | idem | **Opgave Liander** | Volgens Liander de hoogste piekbelasting in het afgelopen jaar. Eén waarde per trafo met een datum, hier bijna altijd 30 juni 2025: waarschijnlijk een peildatum, niet het moment van de piek. Een definitie hebben we niet gevonden. |
 | Ligging laag- en middenspanningskabels, stations | Liander Open Data Elektra (ArcGIS, CC-BY 4.0) | Register | Alleen de ligging. Geen kabeltype, geen schakelstand, geen huisaansluiting. |
 | Woningen: adres, oppervlak, bouwjaar | BAG via PDOK | Register | |
 | Buurtgrenzen | CBS wijk- en buurtkaart 2025 | Register | |
@@ -19,9 +19,10 @@ Lees dit voordat je een uitkomst presenteert.
 | Welke trafo's samen een ring vormen, netopening | wij | **Aanname** | De route tussen twee trafo's volgt wel echte kabels. |
 | Kabeltype en impedantie, trafo-impedantie | wij | **Aanname** | 3x240 Al, uk 4%. |
 | Welke woning aan welke trafo | wij, uit de kabelligging | **Afgeleid** | Kortste weg over de laagspanningskabels, alsof alles doorverbonden is. |
-| Vraag per trafo per kwartier | wij | **Afgeleid** | Gemeten trafopiek maal de vorm van het buurtprofiel. |
-| Vraag per woning | wij | **Aanname** | Trafovraag gedeeld door het aantal woningen. Geen meting. |
-| Warmtepomp per woning | wij | **Aanname** | Gas van de buurt x 8,79 kWh/m3 x 0,9 / COP 2,5, gelijk verdeeld. |
+| Stroom en gas per woning, aandeel aardgas en stadsverwarming | CBS, kerncijfers wijken en buurten 2024 | Register | Gemiddelden per buurt, van een eerder jaar dan de profielen. |
+| Vraag per woning | wij | **Aanname** | CBS-gemiddelde van de buurt naar vloeroppervlak, met de vorm van Leidse woonbuurten. Geen meting. Zie `docs/verdeling.md`. |
+| Vraag niet-woningen per trafo | wij | **Afgeleid** | Buurtprofiel min de woningen, per trafo geschaald tot de trafopiek van Liander. |
+| Warmtepomp per woning | wij | **Aanname** | Alleen voor aardgaswoningen: gas per woning (CBS) x 8,79 kWh/m3 x 0,9 / COP 2,5, met de vorm van het buurtprofiel gas. |
 
 ## De gebiedsprofielen: wat is gemeten en wat niet
 
@@ -38,7 +39,7 @@ Wat je er dus wel en niet mee kunt:
 | Het weer van dat jaar (koude week, zonnige week) | Verschillen in dagritme tussen woonbuurten |
 | Buurten met veel bedrijven: daar is het grootste deel gemeten | |
 
-Echte pieken zijn scherper dan dit profiel. Daarom schalen we de vorm naar de gemeten trafopiek.
+Echte pieken zijn scherper dan dit profiel. Daarom houden we per trafo de piek volgens Liander aan. Hoe het verbruik over woningen en niet-woningen is verdeeld staat in [verdeling.md](verdeling.md).
 
 Een bekende fout: grootverbruik gas ligt in veel buurten vóór 1 juni 2026 een factor tien of meer te hoog. Leiden is gekozen omdat dat hier het minst speelt.
 

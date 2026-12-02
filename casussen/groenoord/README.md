@@ -9,54 +9,54 @@ Buurt BU05460300 in Leiden. Casus 2 van 6 aan OS Leiden Noord.
 | | |
 |---|---|
 | Wijktrafo's | 5, samen 2.390 kVA |
-| Gemeten pieken samen | 880 kW |
+| Trafopieken volgens Liander samen | 880 kW |
 | Ring | 4,6 km, 6 kabelstukken, netopening na stuk 3 |
 | Woningen in de casus | 463 van de 1.492 in de buurt |
+| Aardgas en stadsverwarming (CBS) | 44% van de woningen heeft aardgas, 50% stadsverwarming |
+| Verbruik per woning (CBS) | 2.170 kWh stroom en 350 m³ gas per jaar |
+| Woningen als deel van het buurtverbruik | 56%; de rest is niet-woningen |
 | Buiten de casus | 1.029 woningen hangen via de kabel aan een station zonder open meetdata |
 | Kabel van woning tot trafo | mediaan 258 m, 95% onder 386 m |
 
-## Uitkomst zoals de buurt nu is, en drie scenario's
+## Uitkomst zoals de buurt nu is, en twee vergelijkingsgevallen
 
-Loadflow per kwartier. Winterweek 5 tot en met 11 januari 2026 en de zonnigste week van het profieljaar, 20 tot en met 26 april 2026.
+Loadflow per kwartier met `gereedschap/reken.py`. Winterweek 5 tot en met 11 januari 2026 en de zonnigste week van het profieljaar, 20 tot en met 26 april 2026.
 
 | Week | Scenario | Ring hoogste MW | Ring laagste MW | Hoogste trafo | Trafo's boven 100% | Spanning pu |
 |---|---|---|---|---|---|---|
-| winter | nu | 0.88 | 0.30 | 49% | 0 van 5 | 0.990 tot 0.998 |
-| winter | 1 paneel per woning | 0.88 | 0.30 | 49% | 0 van 5 | 0.990 tot 0.998 |
-| winter | 10 panelen per woning | 0.88 | -0.44 | 72% | 0 van 5 | 0.990 tot 1.005 |
-| winter | warmtepomp in elke woning | 1.22 | 0.40 | 82% | 0 van 5 | 0.986 tot 0.998 |
-| zonnig | nu | 0.51 | 0.11 | 28% | 0 van 5 | 0.995 tot 0.999 |
-| zonnig | 1 paneel per woning | 0.51 | -0.05 | 28% | 0 van 5 | 0.995 tot 1.001 |
-| zonnig | 10 panelen per woning | 0.51 | -1.52 | 166% | 2 van 5 | 0.995 tot 1.014 |
-| zonnig | warmtepomp in elke woning | 0.57 | 0.14 | 35% | 0 van 5 | 0.994 tot 0.999 |
+| winter | nu | 0.88 | 0.33 | 49% | 0 van 5 | 0.990 tot 1.000 |
+| winter | elke aardgaswoning een warmtepomp, elke woning 5 panelen | 1.15 | 0.25 | 77% | 0 van 5 | 0.985 tot 1.000 |
+| winter | laadpalen bij 10% van de woningen | 1.10 | 0.35 | 74% | 0 van 5 | 0.986 tot 1.000 |
+| zonnig | nu | 0.52 | 0.23 | 29% | 0 van 5 | 0.995 tot 1.000 |
+| zonnig | elke aardgaswoning een warmtepomp, elke woning 5 panelen | 0.57 | -0.48 | 64% | 0 van 5 | 0.994 tot 1.005 |
+| zonnig | laadpalen bij 10% van de woningen | 0.74 | 0.26 | 55% | 0 van 5 | 0.990 tot 1.000 |
 
 Een negatieve waarde voor de ring is teruglevering naar het onderstation.
 
-![Uitkomst per week](resultaat_weken.png)
-
 ## Trafo's
 
-| Id | Capaciteit kVA | Gemeten piek kW | Piek als % | Woningen | Datum van de piek |
-|---|---|---|---|---|---|
-| S01 | 630 | 162 | 26% | 100 | 30-6-2025 |
-| S02 | 250 | 120 | 48% | 116 | 30-6-2025 |
-| S03 | 630 | 241 | 38% | 8 | 30-6-2025 |
-| S04 | 250 | 96 | 38% | 111 | 30-6-2025 |
-| S05 | 630 | 261 | 41% | 128 | 30-6-2025 |
+| Id | Capaciteit kVA | Trafopiek Liander kW | Piek als % | Woningen | Waarvan op gas | Piek woningen kW | Piek niet-woningen kW | Piek in de winterweek kW |
+|---|---|---|---|---|---|---|---|---|
+| S01 | 630 | 162 | 26% | 100 | 44 | 76 | 87 | 162 |
+| S02 | 250 | 120 | 48% | 116 | 51 | 54 | 66 | 120 |
+| S03 | 630 | 241 | 38% | 8 | 4 | 8 | 233 | 241 |
+| S04 | 250 | 96 | 38% | 111 | 49 | 75 | 22 | 96 |
+| S05 | 630 | 261 | 41% | 128 | 56 | 83 | 179 | 261 |
 
 ## Bestanden
 
 | Bestand | Wat |
 |---|---|
-| `esdl/groenoord_net_winter.esdl`, `_net_zonnig.esdl` | het net met per trafo één vraag. **Begin hier.** Met per wijktrafo het gasverbruik en een eigen profiel per poort (te openen in de MapEditor) |
+| `esdl/groenoord_net_winter.esdl`, `_net_zonnig.esdl` | het net met per trafo de woningen en de niet-woningen als twee vragen. **Begin hier.** Met per wijktrafo het gasverbruik en een eigen profiel per poort (te openen in de MapEditor) |
 | `esdl/groenoord_huishoudens_verbruik_winter.esdl`, `_zonnig.esdl` | elke woning apart, alleen verbruik: geen zon, geen warmtepomp |
-| `esdl/groenoord_net_warmtepomp_5panelen_winter.esdl`, `_zonnig.esdl` | vergelijkingsgeval: elke woning een warmtepomp en 5 zonnepanelen (gemaakt met `voeg_toe.py`) |
+| `esdl/groenoord_net_warmtepomp_5panelen_winter.esdl`, `_zonnig.esdl` | vergelijkingsgeval: elke aardgaswoning een warmtepomp en elke woning 5 zonnepanelen (gemaakt met `voeg_toe.py`) |
 | scenario's met zon, warmtepomp of voor ESSIM | niet in de repo: maak ze met `gereedschap/voeg_toe.py` |
 | `esdl/*.electrical.json` | impedanties en nominale spanning die niet in ESDL passen |
-| `cgmes/` | het net als CGMES 3.0 op het piekkwartier van de winterweek |
+| `cgmes/` | het net als CGMES 3.0 op het piekkwartier van de winterweek, nog met de verdeling van vóór 2 december 2026 |
 | `net.json` | stations, kabellengtes en routes als JSON |
-| `woningen.csv` | BAG-woningen met oppervlak, bouwjaar en hun trafo |
-| `controle.md` | de 23 controles op deze casus |
+| `woningen.csv` | BAG-woningen met oppervlak, bouwjaar, hun trafo en het toegekende jaarverbruik |
+| `verdeling.csv` | per trafo: woningen, woningen op gas, piek van woningen en niet-woningen ([docs/verdeling.md](../../docs/verdeling.md)) |
+| `controle.md` | de 23 controles op deze casus, uitgevoerd op de verdeling van vóór 2 december 2026 |
 
 ## Rekenen
 

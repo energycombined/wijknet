@@ -1,0 +1,66 @@
+{
+ "bron": "CBS, Kerncijfers wijken en buurten 2024 (tabel 85984NED), opgehaald 2 december 2026",
+ "licentie": "CC BY 4.0",
+ "buurten": {
+  "BU05460301": {
+   "woningvoorraad": 2737,
+   "kwh_per_woning": 1980,
+   "teruglevering_kwh_per_woning": 190,
+   "gas_m3_per_woning": 620,
+   "pct_stadsverwarming": 17,
+   "pct_aardgaswoningen": 81,
+   "pct_aardgasvrij": 17,
+   "bedrijfsvestigingen": 640
+  },
+  "BU05460300": {
+   "woningvoorraad": 1502,
+   "kwh_per_woning": 2170,
+   "teruglevering_kwh_per_woning": 350,
+   "gas_m3_per_woning": 350,
+   "pct_stadsverwarming": 50,
+   "pct_aardgaswoningen": 44,
+   "pct_aardgasvrij": 54,
+   "bedrijfsvestigingen": 465
+  },
+  "BU05460800": {
+   "woningvoorraad": 1778,
+   "kwh_per_woning": 2460,
+   "teruglevering_kwh_per_woning": 100,
+   "gas_m3_per_woning": 360,
+   "pct_stadsverwarming": 61,
+   "pct_aardgaswoningen": 39,
+   "pct_aardgasvrij": 24,
+   "bedrijfsvestigingen": 475
+  },
+  "BU05460101": {
+   "woningvoorraad": 1461,
+   "kwh_per_woning": 2020,
+   "teruglevering_kwh_per_woning": 30,
+   "gas_m3_per_woning": 810,
+   "pct_stadsverwarming": 0,
+   "pct_aardgaswoningen": 96,
+   "pct_aardgasvrij": 1,
+   "bedrijfsvestigingen": 480
+  },
+  "BU05460100": {
+   "woningvoorraad": 590,
+   "kwh_per_woning": 2000,
+   "teruglevering_kwh_per_woning": 50,
+   "gas_m3_per_woning": 790,
+   "pct_stadsverwarming": 0,
+   "pct_aardgaswoningen": 95,
+   "pct_aardgasvrij": 1,
+   "bedrijfsvestigingen": 270
+  },
+  "BU05460200": {
+   "woningvoorraad": 1415,
+   "kwh_per_woning": 1820,
+   "teruglevering_kwh_per_woning": 120,
+   "gas_m3_per_woning": 420,
+   "pct_stadsverwarming": 42,
+   "pct_aardgaswoningen": 57,
+   "pct_aardgasvrij": 37,
+   "bedrijfsvestigingen": 495
+  }
+ }
+}

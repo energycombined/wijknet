@@ -60,4 +60,4 @@ In de `.json`-bestanden staat per week de stroom op de voeding per kwartier, de 
 
 ## Geen assistent die code kan draaien?
 
-Upload dan uit `casussen/<buurt>/` de `README.md`, `resultaat_weken.png` en een `_net_`-ESDL naar je chat en stel je vragen over die bestanden. Je kunt dan niet zelf doorrekenen; vraag een andere tafel om jouw variant te draaien.
+Upload dan uit `casussen/<buurt>/` de `README.md`, `verdeling.csv` en een `_net_`-ESDL naar je chat en stel je vragen over die bestanden. Je kunt dan niet zelf doorrekenen; vraag een andere tafel om jouw variant te draaien.

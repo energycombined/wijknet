@@ -1,11 +1,11 @@
 {
  "buurt": "noorderkwartier",
- "woningen": 2678,
- "gas_m3_per_jaar": 1609152,
- "gaskosten_per_jaar": 2091897,
+ "woningen": 2169,
+ "gas_m3_per_jaar": 1604195,
+ "gaskosten_per_jaar": 2085454,
  "weging": {
-  "winter": 7.54148757749661,
-  "zonnig": 44.45851242250339
+  "winter": 7.5,
+  "zonnig": 44.5
  },
  "kosten": {
   "warmtepomp_lucht": 12000.0,
@@ -20,181 +20,183 @@
   "warmtenet_vast": 827.91,
   "warmtenet_warmte": 40.97,
   "gas": 1.3,
-  "rente": 0.04
+  "rente": 0.04,
+  "zonnepanelen": 1100.0,
+  "laadpaal": 2000.0
  },
  "scenarios": {
   "1 lucht-WP, trafo's verzwaren": {
    "status": "optimaal",
    "kosten_per_jaar": {
-    "warmtepompen": 2890347,
+    "warmtepompen": 2340987,
     "warmtenet_vast_en_aansluiting": 0,
     "warmtenet_warmte": 0,
-    "verzwaren": 5149,
+    "verzwaren": 5083,
     "batterij": 0,
     "buffervat": 0,
-    "extra_stroom": 1273000
+    "extra_stroom": 1269079
    },
-   "totaal_per_jaar": 4168497,
-   "extra_stroom_mwh": 5092,
+   "totaal_per_jaar": 3615149,
+   "extra_stroom_mwh": 5076,
    "woningen_bodem": 0,
-   "woningen_lucht": 2678,
+   "woningen_lucht": 2169,
    "woningen_warmtenet": 0,
    "verzwaard_kva": {
-    "S01": 172,
-    "S06": 113,
-    "S07": 152,
+    "S01": 170,
+    "S06": 111,
+    "S07": 147,
     "S13": 110,
-    "S14": 133
+    "S14": 132
    },
    "batterij_kw": {},
    "buffer_kwh": {},
-   "piek_trafos_mw": 5.43
+   "piek_trafos_mw": 5.42
   },
   "2 lucht-WP, batterijen in plaats van verzwaren": {
    "status": "optimaal",
    "kosten_per_jaar": {
-    "warmtepompen": 2890347,
+    "warmtepompen": 2340987,
     "warmtenet_vast_en_aansluiting": 0,
     "warmtenet_warmte": 0,
     "verzwaren": 0,
-    "batterij": 335852,
+    "batterij": 315134,
     "buffervat": 0,
-    "extra_stroom": 1285555
+    "extra_stroom": 1273199
    },
-   "totaal_per_jaar": 4511755,
-   "extra_stroom_mwh": 5142,
+   "totaal_per_jaar": 3929319,
+   "extra_stroom_mwh": 5093,
    "woningen_bodem": 0,
-   "woningen_lucht": 2678,
+   "woningen_lucht": 2169,
    "woningen_warmtenet": 0,
    "verzwaard_kva": {},
    "batterij_kw": {
-    "S01": 511,
-    "S06": 372,
-    "S07": 599,
-    "S13": 321,
-    "S14": 530
+    "S01": 476,
+    "S06": 330,
+    "S07": 572,
+    "S13": 309,
+    "S14": 502
    },
    "buffer_kwh": {},
-   "piek_trafos_mw": 4.76
+   "piek_trafos_mw": 4.77
   },
   "3 lucht-WP, buffervaten en verzwaren": {
    "status": "optimaal",
    "kosten_per_jaar": {
-    "warmtepompen": 2890347,
+    "warmtepompen": 2340987,
     "warmtenet_vast_en_aansluiting": 0,
     "warmtenet_warmte": 0,
-    "verzwaren": 5149,
+    "verzwaren": 5083,
     "batterij": 0,
     "buffervat": 0,
-    "extra_stroom": 1273000
+    "extra_stroom": 1269079
    },
-   "totaal_per_jaar": 4168497,
-   "extra_stroom_mwh": 5092,
+   "totaal_per_jaar": 3615149,
+   "extra_stroom_mwh": 5076,
    "woningen_bodem": 0,
-   "woningen_lucht": 2678,
+   "woningen_lucht": 2169,
    "woningen_warmtenet": 0,
    "verzwaard_kva": {
-    "S01": 172,
-    "S06": 113,
-    "S07": 152,
+    "S01": 170,
+    "S06": 111,
+    "S07": 147,
     "S13": 110,
-    "S14": 133
+    "S14": 132
    },
    "batterij_kw": {},
    "buffer_kwh": {},
-   "piek_trafos_mw": 5.43
+   "piek_trafos_mw": 5.42
   },
   "4 bodem-WP, trafo's verzwaren": {
    "status": "optimaal",
    "kosten_per_jaar": {
-    "warmtepompen": 5419401,
+    "warmtepompen": 4389351,
     "warmtenet_vast_en_aansluiting": 0,
     "warmtenet_warmte": 0,
-    "verzwaren": 1647,
+    "verzwaren": 1406,
     "batterij": 0,
     "buffervat": 0,
-    "extra_stroom": 795625
+    "extra_stroom": 793174
    },
-   "totaal_per_jaar": 6216673,
-   "extra_stroom_mwh": 3182,
-   "woningen_bodem": 2678,
+   "totaal_per_jaar": 5183931,
+   "extra_stroom_mwh": 3173,
+   "woningen_bodem": 2169,
    "woningen_lucht": 0,
    "woningen_warmtenet": 0,
    "verzwaard_kva": {
-    "S01": 50,
-    "S06": 43,
-    "S07": 42,
-    "S13": 23,
-    "S14": 60
+    "S01": 41,
+    "S06": 33,
+    "S07": 37,
+    "S13": 21,
+    "S14": 54
    },
    "batterij_kw": {},
    "buffer_kwh": {},
-   "piek_trafos_mw": 4.25
+   "piek_trafos_mw": 4.19
   },
   "5 warmtenet voor alle woningen": {
    "status": "optimaal",
    "kosten_per_jaar": {
     "warmtepompen": 0,
-    "warmtenet_vast_en_aansluiting": 3037376,
-    "warmtenet_warmte": 1877558,
+    "warmtenet_vast_en_aansluiting": 2460070,
+    "warmtenet_warmte": 1871775,
     "verzwaren": 0,
     "batterij": 0,
     "buffervat": 0,
     "extra_stroom": 0
    },
-   "totaal_per_jaar": 4914934,
+   "totaal_per_jaar": 4331845,
    "extra_stroom_mwh": 0,
    "woningen_bodem": 0,
    "woningen_lucht": 0,
-   "woningen_warmtenet": 2678,
+   "woningen_warmtenet": 2169,
    "verzwaard_kva": {},
    "batterij_kw": {},
    "buffer_kwh": {},
-   "piek_trafos_mw": 2.48
+   "piek_trafos_mw": 2.42
   },
   "6 vrije keuze uit alles": {
    "status": "optimaal",
    "kosten_per_jaar": {
-    "warmtepompen": 3040307,
+    "warmtepompen": 2509021,
     "warmtenet_vast_en_aansluiting": 0,
     "warmtenet_warmte": 0,
-    "verzwaren": 4484,
+    "verzwaren": 4051,
     "batterij": 0,
-    "buffervat": 3886,
-    "extra_stroom": 1101912
+    "buffervat": 12364,
+    "extra_stroom": 1036843
    },
-   "totaal_per_jaar": 4150589,
-   "extra_stroom_mwh": 4408,
-   "woningen_bodem": 159,
-   "woningen_lucht": 2519,
+   "totaal_per_jaar": 3562280,
+   "extra_stroom_mwh": 4147,
+   "woningen_bodem": 178,
+   "woningen_lucht": 1991,
    "woningen_warmtenet": 0,
    "verzwaard_kva": {
-    "S01": 146,
-    "S06": 97,
-    "S07": 138,
-    "S13": 95,
-    "S14": 116
+    "S01": 134,
+    "S06": 87,
+    "S07": 120,
+    "S13": 87,
+    "S14": 107
    },
    "batterij_kw": {},
    "buffer_kwh": {
-    "S01": 65,
-    "S02": 7,
-    "S03": 23,
-    "S04": 11,
-    "S05": 7,
-    "S06": 39,
-    "S07": 37,
-    "S08": 15,
-    "S09": 15,
-    "S10": 11,
-    "S11": 12,
-    "S12": 5,
-    "S13": 41,
-    "S14": 41,
-    "S15": 6,
-    "S16": 18
+    "S01": 123,
+    "S02": 33,
+    "S03": 113,
+    "S04": 53,
+    "S05": 36,
+    "S06": 75,
+    "S07": 118,
+    "S08": 75,
+    "S09": 78,
+    "S10": 55,
+    "S11": 57,
+    "S12": 27,
+    "S13": 82,
+    "S14": 78,
+    "S15": 29,
+    "S16": 88
    },
-   "piek_trafos_mw": 5.3
+   "piek_trafos_mw": 5.22
   }
  }
 }

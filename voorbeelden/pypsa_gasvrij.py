@@ -20,7 +20,7 @@ ann = lambda p: k(p) * (k("rente") / (1 - (1 + k("rente")) ** -K[p][1]))        
 KETEL, KWH_M3, BUFFER_MAX = 0.9, 8.79, 10.0                                        # zoals in opbouw/herbouw.py; kWh warmte per woning
 
 def weekdata(b, week):
-    pad = f"{HIER}/../casussen/{b}/esdl/{b}_net_{week}.esdl"; net = json.load(open(f"{HIER}/../casussen/{b}/net.json")); won = {s["id"]: s["woningen"] for s in net["stations"]}
+    pad = f"{HIER}/../casussen/{b}/esdl/{b}_net_{week}.esdl"; net = json.load(open(f"{HIER}/../casussen/{b}/net.json")); won = {s["id"]: s.get("woningen_gas", s["woningen"]) for s in net["stations"]}      # alleen aardgaswoningen moeten van het gas af; de rest heeft stadsverwarming of is al gasloos
     os.makedirs(f"{HIER}/../werk", exist_ok=True); tmp = f"{HIER}/../werk/_gasvrij_{week}.esdl"; V.voeg_toe(pad, tmp, ["alle"], warmtepompen=sum(won.values()))
     W0 = E.vertaal(pad, schrijf=False, week=True)[0]["week"]; W1 = E.vertaal(tmp, schrijf=False, week=True)[0]["week"]
     for f in (tmp, tmp.replace(".esdl", ".electrical.json")):
@@ -77,7 +77,7 @@ if __name__ == "__main__":
     n1 = len(D["winter"][3][T[0]]); gewicht = np.r_[np.full(n1, w1), np.full(len(D["zonnig"][3][T[0]]), w2)]
     alles = (T, mva, won, {t: np.r_[D["winter"][3][t], D["zonnig"][3][t]] for t in T}, {t: np.r_[D["winter"][4][t], D["zonnig"][4][t]] for t in T}, dt, gewicht)
     warmte_jaar = sum((alles[4][t] * gewicht).sum() for t in T) * dt; gas_m3 = warmte_jaar * 1000 / (KETEL * KWH_M3)
-    print(f"{b}: {sum(won.values())} woningen, {len(T)} wijktrafo's. Winterweek telt {w1:.1f} keer, zonnigste week {w2:.1f} keer.")
+    print(f"{b}: {sum(won.values())} aardgaswoningen, {len(T)} wijktrafo's. Winterweek telt {w1:.1f} keer, zonnigste week {w2:.1f} keer.")
     print(f"Nu: {gas_m3:,.0f} m3 gas per jaar = {gas_m3 * k('gas'):,.0f} euro per jaar aan gas (bij {k('gas')} euro per m3).".replace(",", "."))
     S = {"1 lucht-WP, trafo's verzwaren": {"lucht", "verzwaren"}, "2 lucht-WP, batterijen in plaats van verzwaren": {"lucht", "batterij"}, "3 lucht-WP, buffervaten en verzwaren": {"lucht", "buffer", "verzwaren"},
          "4 bodem-WP, trafo's verzwaren": {"bodem", "verzwaren"}, "5 warmtenet voor alle woningen": {"warmtenet"}, "6 vrije keuze uit alles": {"lucht", "bodem", "warmtenet", "verzwaren", "batterij", "buffer"}}

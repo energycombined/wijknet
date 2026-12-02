@@ -1,9 +1,0 @@
-buurt,week,scenario,ring_max_mw,ring_min_mw,max_trafo_pct,trafos_boven_100,max_kabel_pct,spanning_min_pu,spanning_max_pu,kwartieren_teruglevering
-De Camp,winter,nu,1.851,0.528,60.872,0,18.599,0.984,0.998,0
-De Camp,winter,1 paneel per woning,1.851,0.528,60.872,0,18.599,0.984,0.998,0
-De Camp,winter,10 panelen per woning,1.851,0.508,60.872,0,18.599,0.984,0.998,0
-De Camp,winter,warmtepomp in elke woning,2.952,0.911,132.504,3,34.147,0.973,0.998,0
-De Camp,zonnig,nu,1.372,0.433,45.622,0,13.691,0.988,0.998,0
-De Camp,zonnig,1 paneel per woning,1.322,0.433,45.622,0,13.091,0.988,0.998,0
-De Camp,zonnig,10 panelen per woning,1.254,-0.684,78.932,0,13.852,0.989,1.007,169
-De Camp,zonnig,warmtepomp in elke woning,1.53,0.521,54.731,0,15.943,0.987,0.998,0
