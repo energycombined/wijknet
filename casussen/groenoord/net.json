@@ -40,7 +40,7 @@
    "panelen_tot_vol": 18.5,
    "woningen_gas": 44,
    "woningen_stadsverwarming": 50,
-   "aandeel_niet_woningen_buurt": 0.148
+   "aandeel_niet_woningen_buurt": 0.0838
   },
   {
    "id": "S02",
@@ -54,7 +54,7 @@
    "panelen_tot_vol": 6.0,
    "woningen_gas": 51,
    "woningen_stadsverwarming": 58,
-   "aandeel_niet_woningen_buurt": 0.1133
+   "aandeel_niet_woningen_buurt": 0.2339
   },
   {
    "id": "S03",
@@ -68,7 +68,7 @@
    "panelen_tot_vol": null,
    "woningen_gas": 4,
    "woningen_stadsverwarming": 4,
-   "aandeel_niet_woningen_buurt": 0.3976
+   "aandeel_niet_woningen_buurt": 0.0639
   },
   {
    "id": "S04",
@@ -82,7 +82,7 @@
    "panelen_tot_vol": 6.5,
    "woningen_gas": 49,
    "woningen_stadsverwarming": 56,
-   "aandeel_niet_woningen_buurt": 0.0369
+   "aandeel_niet_woningen_buurt": 0.0564
   },
   {
    "id": "S05",
@@ -96,7 +96,7 @@
    "panelen_tot_vol": 15.0,
    "woningen_gas": 56,
    "woningen_stadsverwarming": 64,
-   "aandeel_niet_woningen_buurt": 0.3056
+   "aandeel_niet_woningen_buurt": 0.1732
   }
  ],
  "kabel_km": [
@@ -1725,19 +1725,25 @@
  "woningen_buurt": 1492,
  "andere_verblijfsobjecten": 205,
  "verdeling": {
-  "methode": "woningen: CBS-verbruik per woning naar vloeroppervlak, vorm van Leidse woonbuurten; niet-woningen: rest van het buurtprofiel, per trafo geschaald tot de trafopiek van Liander",
+  "methode": "woningen: CBS-verbruik per woning naar vloeroppervlak, vorm van Leidse woonbuurten; niet-woningen: rest van het buurtprofiel, naar vloeroppervlak bij het dichtstbijzijnde station. Trafo: alleen plek en capaciteit; de trafopiek van Liander is een toets",
+  "toets": {
+   "som_trafopieken_liander_kw": 880.0,
+   "som_trafopieken_verdeling_kw": 651.4,
+   "trafos_binnen_30_procent": 3,
+   "trafos": 5
+  },
   "kwh_per_woning": 2170,
   "gas_m3_per_woning": 350,
   "pct_aardgaswoningen": 44,
   "pct_stadsverwarming": 50,
   "woningen_buurt": 1492,
   "aandeel_woningen_in_buurtverbruik": 0.564,
-  "som_aandeel_niet_woningen": 1.001,
+  "som_aandeel_niet_woningen": 0.611,
   "deel_buurtgas_bij_woningen": 0.802,
   "gelijktijdige_piek_kw": {
-   "winter": 880.0,
-   "zonnig": 518.9
+   "winter": 651.4,
+   "zonnig": 380.2
   },
-  "gelijktijdige_jaarpiek_kw": 880.0
+  "gelijktijdige_jaarpiek_kw": 651.4
  }
 }

@@ -40,7 +40,7 @@
    "panelen_tot_vol": 5.0,
    "woningen_gas": 257,
    "woningen_stadsverwarming": 0,
-   "aandeel_niet_woningen_buurt": 0.0097
+   "aandeel_niet_woningen_buurt": 0.0092
   },
   {
    "id": "S02",
@@ -54,7 +54,7 @@
    "panelen_tot_vol": null,
    "woningen_gas": 0,
    "woningen_stadsverwarming": 0,
-   "aandeel_niet_woningen_buurt": 0.169
+   "aandeel_niet_woningen_buurt": 0.0259
   },
   {
    "id": "S03",
@@ -68,7 +68,7 @@
    "panelen_tot_vol": 6.5,
    "woningen_gas": 200,
    "woningen_stadsverwarming": 0,
-   "aandeel_niet_woningen_buurt": 0.0512
+   "aandeel_niet_woningen_buurt": 0.1027
   },
   {
    "id": "S04",
@@ -82,7 +82,7 @@
    "panelen_tot_vol": 9.5,
    "woningen_gas": 137,
    "woningen_stadsverwarming": 0,
-   "aandeel_niet_woningen_buurt": 0.0862
+   "aandeel_niet_woningen_buurt": 0.1072
   },
   {
    "id": "S05",
@@ -96,7 +96,7 @@
    "panelen_tot_vol": null,
    "woningen_gas": 0,
    "woningen_stadsverwarming": 0,
-   "aandeel_niet_woningen_buurt": 0.106
+   "aandeel_niet_woningen_buurt": 0.1071
   },
   {
    "id": "S06",
@@ -110,7 +110,7 @@
    "panelen_tot_vol": 6.0,
    "woningen_gas": 129,
    "woningen_stadsverwarming": 0,
-   "aandeel_niet_woningen_buurt": 0.0022
+   "aandeel_niet_woningen_buurt": 0.0255
   },
   {
    "id": "S07",
@@ -124,7 +124,7 @@
    "panelen_tot_vol": 5.0,
    "woningen_gas": 150,
    "woningen_stadsverwarming": 0,
-   "aandeel_niet_woningen_buurt": 0.0
+   "aandeel_niet_woningen_buurt": 0.0243
   },
   {
    "id": "S08",
@@ -138,7 +138,7 @@
    "panelen_tot_vol": null,
    "woningen_gas": 0,
    "woningen_stadsverwarming": 0,
-   "aandeel_niet_woningen_buurt": 0.2587
+   "aandeel_niet_woningen_buurt": 0.0193
   },
   {
    "id": "S09",
@@ -152,7 +152,7 @@
    "panelen_tot_vol": null,
    "woningen_gas": 0,
    "woningen_stadsverwarming": 0,
-   "aandeel_niet_woningen_buurt": 0.176
+   "aandeel_niet_woningen_buurt": 0.0
   },
   {
    "id": "S10",
@@ -166,7 +166,7 @@
    "panelen_tot_vol": null,
    "woningen_gas": 0,
    "woningen_stadsverwarming": 0,
-   "aandeel_niet_woningen_buurt": 0.1923
+   "aandeel_niet_woningen_buurt": 0.0
   },
   {
    "id": "S11",
@@ -180,7 +180,7 @@
    "panelen_tot_vol": null,
    "woningen_gas": 17,
    "woningen_stadsverwarming": 0,
-   "aandeel_niet_woningen_buurt": 0.1277
+   "aandeel_niet_woningen_buurt": 0.0011
   },
   {
    "id": "S12",
@@ -194,7 +194,7 @@
    "panelen_tot_vol": 34.5,
    "woningen_gas": 39,
    "woningen_stadsverwarming": 0,
-   "aandeel_niet_woningen_buurt": 0.2229
+   "aandeel_niet_woningen_buurt": 0.032
   },
   {
    "id": "S13",
@@ -208,7 +208,7 @@
    "panelen_tot_vol": null,
    "woningen_gas": 14,
    "woningen_stadsverwarming": 0,
-   "aandeel_niet_woningen_buurt": 0.2351
+   "aandeel_niet_woningen_buurt": 0.2626
   },
   {
    "id": "S14",
@@ -222,7 +222,7 @@
    "panelen_tot_vol": 31.5,
    "woningen_gas": 39,
    "woningen_stadsverwarming": 0,
-   "aandeel_niet_woningen_buurt": 0.1248
+   "aandeel_niet_woningen_buurt": 0.018
   }
  ],
  "kabel_km": [
@@ -3109,19 +3109,25 @@
  "woningen_buurt": 1477,
  "andere_verblijfsobjecten": 278,
  "verdeling": {
-  "methode": "woningen: CBS-verbruik per woning naar vloeroppervlak, vorm van Leidse woonbuurten; niet-woningen: rest van het buurtprofiel, per trafo geschaald tot de trafopiek van Liander",
+  "methode": "woningen: CBS-verbruik per woning naar vloeroppervlak, vorm van Leidse woonbuurten; niet-woningen: rest van het buurtprofiel, naar vloeroppervlak bij het dichtstbijzijnde station. Trafo: alleen plek en capaciteit; de trafopiek van Liander is een toets",
+  "toets": {
+   "som_trafopieken_liander_kw": 2011.0,
+   "som_trafopieken_verdeling_kw": 1158.7,
+   "trafos_binnen_30_procent": 6,
+   "trafos": 14
+  },
   "kwh_per_woning": 2020,
   "gas_m3_per_woning": 810,
   "pct_aardgaswoningen": 96,
   "pct_stadsverwarming": 0,
   "woningen_buurt": 1477,
   "aandeel_woningen_in_buurtverbruik": 0.451,
-  "som_aandeel_niet_woningen": 1.762,
+  "som_aandeel_niet_woningen": 0.735,
   "deel_buurtgas_bij_woningen": 0.91,
   "gelijktijdige_piek_kw": {
-   "winter": 1836.8,
-   "zonnig": 1433.3
+   "winter": 1102.0,
+   "zonnig": 799.5
   },
-  "gelijktijdige_jaarpiek_kw": 1836.8
+  "gelijktijdige_jaarpiek_kw": 1102.0
  }
 }

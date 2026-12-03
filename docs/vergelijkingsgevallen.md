@@ -4,13 +4,13 @@ Aantal wijktrafo's boven 100% in de week, met tussen haakjes de zwaarst belaste 
 
 | Buurt | trafo's | winter: nu | winter: WP + 5 panelen | winter: 10% laadpalen | zonnig: nu | zonnig: WP + 5 panelen | zonnig: 10% laadpalen |
 |---|---|---|---|---|---|---|---|
-| Noorderkwartier | 16 | 0 (79%) | 5 (155%) | 5 (114%) | 0 (48%) | 2 (135%) | 0 (87%) |
-| Groenoord | 5 | 0 (49%) | 0 (77%) | 0 (74%) | 0 (29%) | 0 (64%) | 0 (55%) |
-| Slaaghwijk | 17 | 0 (78%) | 0 (96%) | 0 (94%) | 0 (61%) | 0 (76%) | 0 (74%) |
-| Marewijk | 14 | 0 (60%) | 4 (131%) | 0 (75%) | 0 (50%) | 0 (99%) | 0 (63%) |
-| De Camp | 12 | 0 (58%) | 0 (94%) | 0 (73%) | 0 (44%) | 0 (46%) | 0 (62%) |
-| Stationskwartier | 24 | 1 (114%) | 2 (122%) | 1 (115%) | 0 (91%) | 1 (134%) | 0 (92%) |
-| **Samen** | 88 | 1 trafo's vol, onderstation 4,6 tot 12,4 MW | 11 trafo's vol, onderstation 6,2 tot 19,0 MW | 6 trafo's vol, onderstation 5,1 tot 16,0 MW | 0 trafo's vol, onderstation 3,7 tot 8,5 MW | 3 trafo's vol, onderstation -6,6 tot 8,7 MW | 0 trafo's vol, onderstation 4,1 tot 12,5 MW |
+| Noorderkwartier | 16 | 0 (64%) | 5 (164%) | 1 (114%) | 0 (38%) | 4 (131%) | 0 (92%) |
+| Groenoord | 5 | 0 (79%) | 1 (107%) | 1 (102%) | 0 (46%) | 0 (62%) | 0 (70%) |
+| Slaaghwijk | 17 | 1 (102%) | 1 (102%) | 1 (102%) | 0 (79%) | 0 (83%) | 0 (79%) |
+| Marewijk | 14 | 0 (53%) | 4 (131%) | 0 (79%) | 0 (43%) | 0 (99%) | 0 (65%) |
+| De Camp | 12 | 0 (65%) | 0 (92%) | 0 (76%) | 0 (50%) | 0 (49%) | 0 (64%) |
+| Stationskwartier | 24 | 2 (118%) | 4 (143%) | 3 (126%) | 0 (92%) | 1 (124%) | 0 (94%) |
+| **Samen** | 88 | 3 trafo's vol, onderstation 3,9 tot 10,1 MW | 15 trafo's vol, onderstation 4,1 tot 16,7 MW | 6 trafo's vol, onderstation 4,3 tot 13,8 MW | 0 trafo's vol, onderstation 3,0 tot 6,8 MW | 5 trafo's vol, onderstation -8,1 tot 7,3 MW | 0 trafo's vol, onderstation 3,4 tot 10,8 MW |
 
 ## Elke aardgaswoning een warmtepomp, elke woning 5 zonnepanelen
 
@@ -26,6 +26,6 @@ Woningen met stadsverwarming krijgen geen warmtepomp (`docs/verdeling.md`). Het 
 
 Niet als bestand in de repo; zelf maken met `--trafo alle --laadpalen <0,1 x woningen>` (11 kW per paal).
 
-Het rekent overal door: alle kwartieren convergeren. In Noorderkwartier raken vijf trafo's vol; in Stationskwartier is één trafo ook zonder laadpalen al vol.
+Het rekent overal door: alle kwartieren convergeren. Drie trafo's zijn in deze verdeling ook zonder laadpalen al vol (één in Slaaghwijk, twee in Stationskwartier); dat komt door niet-woningen die wij aan die trafo toewijzen en is dus onzeker.
 
 Let op de aanname: het laadprofiel in `voeg_toe.py` is een grove eigen schatting (tussen 18 en 21 uur laadt ongeveer de helft van de palen tegelijk op vol vermogen, 's nachts 5%). Er zit geen gemeten laadgedrag en geen slim laden in. Met slim laden of een andere gelijktijdigheid verandert de uitkomst sterk; geef een eigen profiel mee met `--vraag-csv` als je dat wilt onderzoeken.

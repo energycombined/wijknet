@@ -9,7 +9,7 @@ Buurt BU05460101 in Leiden. Casus 4 van 6 aan OS Leiden Noord.
 | | |
 |---|---|
 | Wijktrafo's | 14, samen 5.080 kVA |
-| Trafopieken volgens Liander samen | 2.011 kW |
+| Trafopieken samen | 1.159 kW in deze verdeling; Liander geeft 2.011 kW op (alleen als toets, 6 van 14 trafo's binnen 30%) |
 | Ring | 6,1 km, 15 kabelstukken, netopening na stuk 6 |
 | Woningen in de casus | 1.024 van de 1.477 in de buurt |
 | Aardgas en stadsverwarming (CBS) | 96% van de woningen heeft aardgas, 0% stadsverwarming |
@@ -24,33 +24,33 @@ Loadflow per kwartier met `gereedschap/reken.py`. Winterweek 5 tot en met 11 jan
 
 | Week | Scenario | Ring hoogste MW | Ring laagste MW | Hoogste trafo | Trafo's boven 100% | Spanning pu |
 |---|---|---|---|---|---|---|
-| winter | nu | 1.85 | 0.52 | 60% | 0 van 14 | 0.985 tot 1.000 |
-| winter | elke aardgaswoning een warmtepomp, elke woning 5 panelen | 3.18 | 0.92 | 131% | 4 van 14 | 0.970 tot 1.000 |
-| winter | laadpalen bij 10% van de woningen | 2.33 | 0.58 | 75% | 0 van 14 | 0.982 tot 1.000 |
-| zonnig | nu | 1.44 | 0.43 | 50% | 0 van 14 | 0.988 tot 1.000 |
-| zonnig | elke aardgaswoning een warmtepomp, elke woning 5 panelen | 1.43 | -0.59 | 99% | 0 van 14 | 0.988 tot 1.008 |
-| zonnig | laadpalen bij 10% van de woningen | 1.95 | 0.49 | 63% | 0 van 14 | 0.985 tot 1.000 |
+| winter | nu | 1.11 | 0.32 | 53% | 0 van 14 | 0.989 tot 1.000 |
+| winter | elke aardgaswoning een warmtepomp, elke woning 5 panelen | 2.44 | 0.58 | 131% | 4 van 14 | 0.971 tot 1.000 |
+| winter | laadpalen bij 10% van de woningen | 1.62 | 0.37 | 79% | 0 van 14 | 0.983 tot 1.000 |
+| zonnig | nu | 0.80 | 0.25 | 43% | 0 van 14 | 0.991 tot 1.000 |
+| zonnig | elke aardgaswoning een warmtepomp, elke woning 5 panelen | 0.90 | -1.09 | 99% | 0 van 14 | 0.991 tot 1.008 |
+| zonnig | laadpalen bij 10% van de woningen | 1.34 | 0.31 | 65% | 0 van 14 | 0.986 tot 1.000 |
 
 Een negatieve waarde voor de ring is teruglevering naar het onderstation.
 
 ## Trafo's
 
-| Id | Capaciteit kVA | Trafopiek Liander kW | Piek als % | Woningen | Waarvan op gas | Piek woningen kW | Piek niet-woningen kW | Piek in de winterweek kW |
-|---|---|---|---|---|---|---|---|---|
-| S01 | 400 | 147 | 37% | 268 | 257 | 140 | 8 | 147 |
-| S02 | 400 | 145 | 36% | 0 | 0 | 0 | 145 | 128 |
-| S03 | 400 | 146 | 36% | 208 | 200 | 110 | 44 | 146 |
-| S04 | 400 | 151 | 38% | 143 | 137 | 90 | 74 | 151 |
-| S05 | 250 | 91 | 36% | 0 | 0 | 0 | 91 | 81 |
-| S06 | 250 | 77 | 31% | 134 | 129 | 75 | 2 | 77 |
-| S07 | 250 | 74 | 30% | 156 | 150 | 95 | 0 | 95 |
-| S08 | 630 | 222 | 35% | 0 | 0 | 0 | 222 | 197 |
-| S09 | 250 | 151 | 60% | 0 | 0 | 0 | 151 | 134 |
-| S10 | 250 | 165 | 66% | 0 | 0 | 0 | 165 | 146 |
-| S11 | 400 | 115 | 29% | 18 | 17 | 12 | 110 | 105 |
-| S12 | 400 | 204 | 51% | 41 | 39 | 28 | 191 | 190 |
-| S13 | 400 | 206 | 52% | 15 | 14 | 9 | 202 | 184 |
-| S14 | 400 | 117 | 29% | 41 | 39 | 22 | 107 | 112 |
+| Id | Capaciteit kVA | Woningen | Waarvan op gas | Piek woningen kW | Piek niet-woningen kW | Jaarpiek kW | Jaarpiek als % | Piek in de winterweek kW | Toets: piek Liander kW |
+|---|---|---|---|---|---|---|---|---|---|
+| S01 | 400 | 268 | 257 | 140 | 8 | 147 | 37% | 147 | 147 |
+| S02 | 400 | 0 | 0 | 0 | 22 | 22 | 6% | 20 | 145 |
+| S03 | 400 | 208 | 200 | 110 | 88 | 182 | 47% | 182 | 146 |
+| S04 | 400 | 143 | 137 | 90 | 92 | 166 | 42% | 166 | 151 |
+| S05 | 250 | 0 | 0 | 0 | 92 | 92 | 37% | 81 | 91 |
+| S06 | 250 | 134 | 129 | 75 | 22 | 94 | 38% | 94 | 77 |
+| S07 | 250 | 156 | 150 | 95 | 21 | 112 | 46% | 112 | 74 |
+| S08 | 630 | 0 | 0 | 0 | 17 | 17 | 3% | 15 | 222 |
+| S09 | 250 | 0 | 0 | 0 | 0 | 0 | 0% | 0 | 151 |
+| S10 | 250 | 0 | 0 | 0 | 0 | 0 | 0% | 0 | 165 |
+| S11 | 400 | 18 | 17 | 12 | 1 | 13 | 3% | 13 | 115 |
+| S12 | 400 | 41 | 39 | 28 | 28 | 50 | 13% | 50 | 204 |
+| S13 | 400 | 15 | 14 | 9 | 225 | 230 | 59% | 205 | 206 |
+| S14 | 400 | 41 | 39 | 22 | 16 | 34 | 9% | 34 | 117 |
 
 ## Bestanden
 

@@ -26,7 +26,7 @@ Zes buurten in Leiden, elk als een 10 kV-ring met wijktrafo's aan onderstation L
 | `gereedschap/esdl_naar_cgmes.py` | de vertaling ESDL naar CGMES die `reken.py` gebruikt |
 | `docs/data.md` | per gegeven: gemeten, berekend of aanname |
 | `docs/verdeling.md` | hoe het buurtverbruik over trafo's, woningen en niet-woningen is verdeeld |
-| `casussen/<buurt>/verdeling.csv` | per trafo: woningen, woningen op gas, piek van woningen en niet-woningen |
+| `casussen/<buurt>/verdeling.csv` | per trafo: woningen, woningen op gas, piek van woningen en niet-woningen, en de toets tegen de trafopiek van Liander |
 | `docs/valkuilen.md` | fouten die we zelf maakten |
 | `opbouw/` | hoe alles uit open data is gebouwd; niet nodig om mee te rekenen |
 
@@ -99,4 +99,4 @@ Profielen in elk bestand: `vorm-afname` (buurtprofiel, 1 = jaarpiek van de buurt
 
 ## Wat het model is en niet is
 
-Echt: de trafo's met capaciteit en piek volgens Liander, de woningen, de ligging van de kabels, het buurtverbruik en de gemiddelden per woning van CBS. Aanname: welke trafo's samen een ring vormen, de netopening, het kabeltype, hoe het verbruik over woningen en niet-woningen is verdeeld en welke woningen stadsverwarming hebben. Zie `docs/data.md` en `docs/verdeling.md`. Geef uitkomsten daarom als orde van grootte, niet tot op de kilowatt.
+Echt: de plek en capaciteit van de trafo's, de woningen, de ligging van de kabels, het buurtverbruik en de gemiddelden per woning van CBS. Aanname: welke trafo's samen een ring vormen, de netopening, het kabeltype, hoe het buurtverbruik over de trafo's is verdeeld en welke woningen stadsverwarming hebben. De trafopiek van Liander is niet gebruikt; ze is een toets, en die laat zien dat de belasting per trafo met open data niet realistisch te maken is (30 van de 88 binnen 30%). Zie `docs/data.md` en `docs/verdeling.md`. Geef uitkomsten daarom als orde van grootte, niet tot op de kilowatt.

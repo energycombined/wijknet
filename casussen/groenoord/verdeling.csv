@@ -1,6 +1,6 @@
-buurt,trafo,kva,liander_piek_kw,woningen,woningen_gas,woningen_stadsverwarming,woningen_piek_kw,woningen_mwh_jaar,niet_woningen_piek_kw,niet_woningen_mwh_jaar,jaarpiek_kw,jaarpiek_moment,piek_winterweek_kw,piek_zonnige_week_kw,woningen_boven_liander,gas_m3_jaar
-Groenoord,S01,630,162.0,100,44,50,75.9,272.6,86.7,369.8,162.0,2026-01-11 17:45,162.0,94.4,,35000
-Groenoord,S02,250,120.0,116,51,58,54.0,194.1,66.4,283.1,120.0,2026-01-11 17:45,120.0,70.1,,40568
-Groenoord,S03,630,241.0,8,4,4,8.0,28.9,233.0,993.6,241.0,2026-01-11 17:45,241.0,145.9,,3182
-Groenoord,S04,250,96.0,111,49,56,75.0,269.3,21.6,92.3,96.0,2026-01-11 17:45,96.0,55.3,,38977
-Groenoord,S05,630,261.0,128,56,64,82.6,296.7,179.1,763.5,261.0,2026-01-11 17:45,261.0,154.2,,44545
+buurt,trafo,kva,toets_liander_piek_kw,woningen,woningen_gas,woningen_stadsverwarming,woningen_piek_kw,woningen_mwh_jaar,niet_woningen_piek_kw,niet_woningen_mwh_jaar,jaarpiek_kw,jaarpiek_moment,piek_winterweek_kw,piek_zonnige_week_kw,verhouding_tot_liander,gas_m3_jaar
+Groenoord,S01,630,162.0,100,44,50,75.9,272.6,49.1,209.5,124.4,2026-01-11 17:45,124.4,71.6,0.77,35000
+Groenoord,S02,250,120.0,116,51,58,54.0,194.1,137.1,584.5,190.7,2026-01-11 17:45,190.7,113.0,1.59,40568
+Groenoord,S03,630,241.0,8,4,4,8.0,28.9,37.5,159.7,45.4,2026-01-11 17:45,45.4,27.2,0.19,3182
+Groenoord,S04,250,96.0,111,49,56,75.0,269.3,33.1,140.9,107.4,2026-01-11 17:45,107.4,61.3,1.12,38977
+Groenoord,S05,630,261.0,128,56,64,82.6,296.7,101.5,432.8,183.4,2026-01-11 17:45,183.4,107.1,0.7,44545

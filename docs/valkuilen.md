@@ -13,7 +13,7 @@ Fouten die we bij het bouwen zelf maakten of tegenkwamen. Een model rekent ze al
 9. **Een batterij tegen kou.** Een tweeuursbatterij haalt een trafo niet onder zijn grens als de overbelasting een hele koude dag duurt.
 10. **Weer uit een ander jaar.** De zon kwam eerst uit 2023 en de vraag uit 2025-2026. Dan valt een zonnige dag in het ene profiel op een bewolkte dag in het andere.
 11. **Geldig is niet waar.** Een bestand dat door het schema komt kan nog steeds onzin bevatten.
-12. **De hele trafopiek aan de woningen geven.** Eerst verdeelden we de trafovraag over de woningen erachter. Een woning kreeg zo mediaan 1,3 kW piek, ruim twee keer te veel: achter een trafo zitten ook winkels, kantoren en scholen. Nu krijgen woningen het CBS-verbruik en is de rest niet-woningen (`docs/verdeling.md`).
+12. **De hele trafopiek aan de woningen geven.** Eerst verdeelden we de trafopiek van Liander over de woningen erachter. Een woning kreeg zo mediaan 1,3 kW piek, ruim twee keer te veel: achter een trafo zitten ook winkels, kantoren en scholen, en welke woningen erachter zitten bepalen we zelf. Nu vertrekken we vanuit het buurtprofiel en CBS, en is de trafopiek alleen nog een toets (`docs/verdeling.md`).
 13. **Elke woning een warmtepomp.** In vier van de zes buurten heeft 17 tot 61% van de woningen stadsverwarming. Die hebben geen gasprofiel en geen warmtepomp nodig.
 
 ## Wat helpt

@@ -9,7 +9,7 @@ Buurt BU05460301 in Leiden. Casus 1 van 6 aan OS Leiden Noord.
 | | |
 |---|---|
 | Wijktrafo's | 16, samen 6.450 kVA |
-| Trafopieken volgens Liander samen | 2.585 kW |
+| Trafopieken samen | 2.112 kW in deze verdeling; Liander geeft 2.585 kW op (alleen als toets, 6 van 16 trafo's binnen 30%) |
 | Ring | 9,9 km, 17 kabelstukken, netopening na stuk 12 |
 | Woningen in de casus | 2.678 van de 2.889 in de buurt |
 | Aardgas en stadsverwarming (CBS) | 81% van de woningen heeft aardgas, 17% stadsverwarming |
@@ -24,35 +24,35 @@ Loadflow per kwartier met `gereedschap/reken.py`. Winterweek 5 tot en met 11 jan
 
 | Week | Scenario | Ring hoogste MW | Ring laagste MW | Hoogste trafo | Trafo's boven 100% | Spanning pu |
 |---|---|---|---|---|---|---|
-| winter | nu | 2.55 | 0.80 | 79% | 0 van 16 | 0.981 tot 1.000 |
-| winter | elke aardgaswoning een warmtepomp, elke woning 5 panelen | 5.42 | 0.45 | 155% | 5 van 16 | 0.955 tot 1.000 |
-| winter | laadpalen bij 10% van de woningen | 3.93 | 0.95 | 114% | 5 van 16 | 0.969 tot 1.000 |
-| zonnig | nu | 1.53 | 0.62 | 48% | 0 van 16 | 0.988 tot 1.000 |
-| zonnig | elke aardgaswoning een warmtepomp, elke woning 5 panelen | 2.04 | -3.54 | 135% | 2 van 16 | 0.985 tot 1.017 |
-| zonnig | laadpalen bij 10% van de woningen | 3.04 | 0.77 | 87% | 0 van 16 | 0.976 tot 1.000 |
+| winter | nu | 2.08 | 0.64 | 64% | 0 van 16 | 0.983 tot 1.000 |
+| winter | elke aardgaswoning een warmtepomp, elke woning 5 panelen | 4.95 | 0.09 | 164% | 5 van 16 | 0.954 tot 1.000 |
+| winter | laadpalen bij 10% van de woningen | 3.51 | 0.78 | 114% | 1 van 16 | 0.969 tot 1.000 |
+| zonnig | nu | 1.24 | 0.49 | 38% | 0 van 16 | 0.990 tot 1.000 |
+| zonnig | elke aardgaswoning een warmtepomp, elke woning 5 panelen | 1.72 | -3.77 | 131% | 4 van 16 | 0.986 tot 1.016 |
+| zonnig | laadpalen bij 10% van de woningen | 2.78 | 0.63 | 92% | 0 van 16 | 0.975 tot 1.000 |
 
 Een negatieve waarde voor de ring is teruglevering naar het onderstation.
 
 ## Trafo's
 
-| Id | Capaciteit kVA | Trafopiek Liander kW | Piek als % | Woningen | Waarvan op gas | Piek woningen kW | Piek niet-woningen kW | Piek in de winterweek kW |
-|---|---|---|---|---|---|---|---|---|
-| S01 | 400 | 271 | 68% | 272 | 220 | 142 | 143 | 262 |
-| S02 | 250 | 101 | 40% | 86 | 70 | 46 | 60 | 96 |
-| S03 | 630 | 255 | 40% | 291 | 236 | 173 | 99 | 255 |
-| S04 | 630 | 146 | 23% | 136 | 110 | 107 | 47 | 146 |
-| S05 | 250 | 106 | 42% | 93 | 75 | 56 | 56 | 102 |
-| S06 | 250 | 185 | 74% | 164 | 133 | 78 | 115 | 174 |
-| S07 | 250 | 135 | 54% | 225 | 182 | 124 | 14 | 135 |
-| S08 | 400 | 131 | 33% | 194 | 157 | 112 | 23 | 131 |
-| S09 | 400 | 175 | 44% | 201 | 163 | 111 | 75 | 174 |
-| S10 | 630 | 129 | 20% | 142 | 115 | 68 | 68 | 124 |
-| S11 | 630 | 185 | 29% | 147 | 119 | 92 | 102 | 177 |
-| S12 | 200 | 65 | 32% | 69 | 56 | 34 | 34 | 63 |
-| S13 | 250 | 152 | 61% | 183 | 148 | 89 | 72 | 149 |
-| S14 | 250 | 197 | 79% | 172 | 139 | 103 | 104 | 190 |
-| S15 | 400 | 240 | 60% | 75 | 61 | 36 | 208 | 210 |
-| S16 | 630 | 112 | 18% | 228 | 185 | 138 | 0 | 138 |
+| Id | Capaciteit kVA | Woningen | Waarvan op gas | Piek woningen kW | Piek niet-woningen kW | Jaarpiek kW | Jaarpiek als % | Piek in de winterweek kW | Toets: piek Liander kW |
+|---|---|---|---|---|---|---|---|---|---|
+| S01 | 400 | 272 | 220 | 142 | 9 | 149 | 38% | 149 | 271 |
+| S02 | 250 | 86 | 70 | 46 | 1 | 47 | 19% | 47 | 101 |
+| S03 | 630 | 291 | 236 | 173 | 17 | 186 | 30% | 186 | 255 |
+| S04 | 630 | 136 | 110 | 107 | 28 | 130 | 21% | 130 | 146 |
+| S05 | 250 | 93 | 75 | 56 | 0 | 56 | 23% | 56 | 106 |
+| S06 | 250 | 164 | 133 | 78 | 43 | 113 | 46% | 113 | 185 |
+| S07 | 250 | 225 | 182 | 124 | 37 | 154 | 63% | 154 | 135 |
+| S08 | 400 | 194 | 157 | 112 | 30 | 137 | 35% | 137 | 131 |
+| S09 | 400 | 201 | 163 | 111 | 4 | 114 | 29% | 114 | 175 |
+| S10 | 630 | 142 | 115 | 68 | 0 | 68 | 11% | 68 | 129 |
+| S11 | 630 | 147 | 119 | 92 | 258 | 341 | 55% | 309 | 185 |
+| S12 | 200 | 69 | 56 | 34 | 23 | 54 | 27% | 53 | 65 |
+| S13 | 250 | 183 | 148 | 89 | 59 | 138 | 56% | 138 | 152 |
+| S14 | 250 | 172 | 139 | 103 | 12 | 113 | 46% | 113 | 197 |
+| S15 | 400 | 75 | 61 | 36 | 63 | 94 | 24% | 88 | 240 |
+| S16 | 630 | 228 | 185 | 138 | 93 | 217 | 35% | 215 | 112 |
 
 ## Bestanden
 
