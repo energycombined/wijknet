@@ -1,5 +1,7 @@
 # Startprompt
 
+> **Let op: dit is een met AI gegenereerd experiment, gemaakt voor een AI-workshop.** Het bevat nadrukkelijk geen door TNO gevalideerde aannames, cijfers, data of oplossingen. Zie [DISCLAIMER.md](DISCLAIMER.md).
+
 Kopieer het blok hieronder naar je AI-assistent. Vul alleen de twee regels bovenaan in.
 
 ```text

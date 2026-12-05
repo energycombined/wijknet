@@ -1,5 +1,7 @@
 # Hoe het verbruik over de trafo's is verdeeld
 
+> **Let op: dit is een met AI gegenereerd experiment, gemaakt voor een AI-workshop.** Het bevat nadrukkelijk geen door TNO gevalideerde aannames, cijfers, data of oplossingen. Zie [DISCLAIMER.md](../DISCLAIMER.md).
+
 De workshop vertrekt vanuit de energiegebiedsprofielen (EDSN): stroom en gas per buurt. Die zeggen niets over trafo's of woningen. Dit document beschrijft hoe het buurtverbruik over de wijktrafo's is verdeeld, wat daarbij een aanname is en hoe goed het klopt.
 
 Het script is `opbouw/verdeel.py`. Per trafo staat de uitkomst in `casussen/<buurt>/verdeling.csv`.

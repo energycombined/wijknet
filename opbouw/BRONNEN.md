@@ -1,5 +1,7 @@
 # Bronnen en licenties
 
+> **Let op: dit is een met AI gegenereerd experiment, gemaakt voor een AI-workshop.** Het bevat nadrukkelijk geen door TNO gevalideerde aannames, cijfers, data of oplossingen. Zie [DISCLAIMER.md](../DISCLAIMER.md).
+
 | Dataset | Eigenaar | Waar | Licentie | In deze repo |
 |---|---|---|---|---|
 | Netbewust publiek laden 2026-01 (trafo's) | Liander | liander.nl, open data | open data Liander: nagaan | `bronnen/liander_trafos.csv` |

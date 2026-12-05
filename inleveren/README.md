@@ -1,5 +1,7 @@
 # Inleveren
 
+> **Let op: dit is een met AI gegenereerd experiment, gemaakt voor een AI-workshop.** Het bevat nadrukkelijk geen door TNO gevalideerde aannames, cijfers, data of oplossingen. Zie [DISCLAIMER.md](../DISCLAIMER.md).
+
 Tijdens de workshop van 1 december 2026 lever je in via deze uploadlink (geen account nodig):
 
 **https://www.dropbox.com/request/lz881xb6euoa3cwgdela**

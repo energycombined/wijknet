@@ -1,5 +1,7 @@
 # Valkuilen
 
+> **Let op: dit is een met AI gegenereerd experiment, gemaakt voor een AI-workshop.** Het bevat nadrukkelijk geen door TNO gevalideerde aannames, cijfers, data of oplossingen. Zie [DISCLAIMER.md](../DISCLAIMER.md).
+
 Fouten die we bij het bouwen zelf maakten of tegenkwamen. Een model rekent ze allemaal zonder klagen door.
 
 1. **Eenheden.** Een zonprofiel stond een factor duizend te klein in een eerder bestand. Niemand zag het, want "één paneel doet weinig" klonk plausibel.

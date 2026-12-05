@@ -1,5 +1,7 @@
 # Het bord
 
+> **Let op: dit is een met AI gegenereerd experiment, gemaakt voor een AI-workshop.** Het bevat nadrukkelijk geen door TNO gevalideerde aannames, cijfers, data of oplossingen. Zie [DISCLAIMER.md](../DISCLAIMER.md).
+
 Eén scherm met de zes buurten samen op onderstation Leiden Noord: de winterweek, de zonnigste week, en per buurt het aantal wijktrafo's boven 100%.
 
 ```bash

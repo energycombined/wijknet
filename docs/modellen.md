@@ -1,5 +1,7 @@
 # Modellen die je hierop kunt loslaten
 
+> **Let op: dit is een met AI gegenereerd experiment, gemaakt voor een AI-workshop.** Het bevat nadrukkelijk geen door TNO gevalideerde aannames, cijfers, data of oplossingen. Zie [DISCLAIMER.md](../DISCLAIMER.md).
+
 Tijden gemeten op een laptop, met de data klaar. Voor PyPSA en `opbouw/` eerst: `pip install -r requirements-extra.txt`.
 
 | Model | Waarvoor | Hier | Tijd |

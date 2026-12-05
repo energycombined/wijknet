@@ -1,5 +1,7 @@
 # Skills voor een AI-assistent
 
+> **Let op: dit is een met AI gegenereerd experiment, gemaakt voor een AI-workshop.** Het bevat nadrukkelijk geen door TNO gevalideerde aannames, cijfers, data of oplossingen. Zie [DISCLAIMER.md](../DISCLAIMER.md).
+
 Vier instructiesets uit de **Energy Agent Harness** van TNO (Vrijlandt, Barkhof, Saini), ongewijzigd overgenomen. Een assistent die skills kan laden, leest de `SKILL.md` die bij de taak past.
 
 | Skill | Waarvoor |

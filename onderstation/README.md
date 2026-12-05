@@ -1,5 +1,7 @@
 # Onderstation: de zes ringen samen
 
+> **Let op: dit is een met AI gegenereerd experiment, gemaakt voor een AI-workshop.** Het bevat nadrukkelijk geen door TNO gevalideerde aannames, cijfers, data of oplossingen. Zie [DISCLAIMER.md](../DISCLAIMER.md).
+
 Dezelfde zes buurten in één ESDL-bestand per week, voor wie op het niveau van het onderstation wil rekenen.
 
 ```bash

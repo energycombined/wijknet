@@ -1,5 +1,7 @@
 # De opdracht: een advies aan de wethouder
 
+> **Let op: dit is een met AI gegenereerd experiment, gemaakt voor een AI-workshop.** Het bevat nadrukkelijk geen door TNO gevalideerde aannames, cijfers, data of oplossingen. Zie [DISCLAIMER.md](../DISCLAIMER.md).
+
 De gemeente wil van het gas af en zon op elk dak. De wethouder vraagt jullie tafel: **wat kan het net in deze buurt aan, en wat moet ik doen?**
 
 Jullie hebben 30 minuten, één laptop, één AI-assistent en één buurt.

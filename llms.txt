@@ -1,5 +1,7 @@
 # wijknet
 
+> **Let op: dit is een met AI gegenereerd experiment, gemaakt voor een AI-workshop.** Het bevat nadrukkelijk geen door TNO gevalideerde aannames, cijfers, data of oplossingen. Zie [DISCLAIMER.md](DISCLAIMER.md).
+
 > Zes buurten in Leiden als doorrekenbaar elektriciteitsnet (ESDL en CGMES), gebouwd uit open data, met gereedschap om assets toe te voegen en per kwartier een loadflow te draaien.
 
 - [AGENTS.md](AGENTS.md): regels en commando's voor AI-assistenten. Begin hier.

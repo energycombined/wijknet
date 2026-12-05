@@ -1,5 +1,7 @@
 # Voor AI-assistenten
 
+> **Let op: dit is een met AI gegenereerd experiment, gemaakt voor een AI-workshop.** Het bevat nadrukkelijk geen door TNO gevalideerde aannames, cijfers, data of oplossingen. Zie [DISCLAIMER.md](DISCLAIMER.md).
+
 Lees dit helemaal voordat je iets doet. Het is kort.
 
 ## Wat dit is

@@ -1,5 +1,7 @@
 # Twee vergelijkingsgevallen, vooraf doorgerekend
 
+> **Let op: dit is een met AI gegenereerd experiment, gemaakt voor een AI-workshop.** Het bevat nadrukkelijk geen door TNO gevalideerde aannames, cijfers, data of oplossingen. Zie [DISCLAIMER.md](../DISCLAIMER.md).
+
 Aantal wijktrafo's boven 100% in de week, met tussen haakjes de zwaarst belaste trafo. Doorgerekend met `gereedschap/reken.py` op de net-bestanden.
 
 | Buurt | trafo's | winter: nu | winter: WP + 5 panelen | winter: 10% laadpalen | zonnig: nu | zonnig: WP + 5 panelen | zonnig: 10% laadpalen |

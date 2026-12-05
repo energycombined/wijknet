@@ -1,5 +1,7 @@
 # De zes casussen
 
+> **Let op: dit is een met AI gegenereerd experiment, gemaakt voor een AI-workshop.** Het bevat nadrukkelijk geen door TNO gevalideerde aannames, cijfers, data of oplossingen. Zie [DISCLAIMER.md](../DISCLAIMER.md).
+
 Alle zes hangen aan OS Leiden Noord (50/10 kV, aanname 2 x 20 MVA).
 
 ![Kaart](overzicht_kaart.png)

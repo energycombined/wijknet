@@ -1,0 +1,18 @@
+wijknet
+Copyright 2026 de makers van wijknet (Thomas van Dijk, Joep van Genuchten en bijdragers)
+
+Deze repository valt onder de Apache License, Version 2.0 (zie LICENSE),
+met de volgende uitzonderingen:
+
+- skills/: instructiesets uit de Energy Agent Harness van TNO (Vrijlandt,
+  Barkhof, Saini), ongewijzigd overgenomen. Hiervoor gelden de voorwaarden
+  van die bron.
+- Gegevens van derden (Liander, EDSN, Kadaster, CBS, KNMI, Open-Meteo, PVGIS,
+  OpenStreetMap) en wat daar direct uit is afgeleid: hiervoor gelden de
+  licenties van de bron. Zie opbouw/BRONNEN.md.
+- Het TNO-logo in web/index.html is een merk van TNO en valt niet onder deze
+  licentie.
+
+Dit is een met AI gegenereerd experiment voor een AI-workshop. Het bevat
+nadrukkelijk geen door TNO gevalideerde aannames, cijfers, data of
+oplossingen. Zie DISCLAIMER.md.

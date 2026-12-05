@@ -1,5 +1,7 @@
 # Groenoord
 
+> **Let op: dit is een met AI gegenereerd experiment, gemaakt voor een AI-workshop.** Het bevat nadrukkelijk geen door TNO gevalideerde aannames, cijfers, data of oplossingen. Zie [DISCLAIMER.md](../../DISCLAIMER.md).
+
 Buurt BU05460300 in Leiden. Casus 2 van 6 aan OS Leiden Noord.
 
 ![Kaart van Groenoord](kaart.png)

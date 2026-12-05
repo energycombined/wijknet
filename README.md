@@ -1,5 +1,7 @@
 # wijknet
 
+> **Let op: dit is een met AI gegenereerd experiment, gemaakt voor een AI-workshop.** Het bevat nadrukkelijk geen door TNO gevalideerde aannames, cijfers, data of oplossingen. Zie [DISCLAIMER.md](DISCLAIMER.md).
+
 **Zon op elk dak, van het gas af: wat kan het net in jouw buurt aan?**
 
 Zes buurten in Leiden als doorrekenbaar elektriciteitsnet, gebouwd uit open data. Per buurt een 10 kV-ring met wijktrafo's, de woningen erachter, en twee weken met kwartierwaarden: de koudste winterweek en de zonnigste week van het jaar. Klaar in ESDL en CGMES, met gereedschap om zon, warmtepompen, laadpalen of een batterij toe te voegen en binnen tien seconden te zien wat dat doet.
@@ -50,3 +52,9 @@ Het laagspanningsnet in de straat is niet doorgerekend. Uitkomsten zijn een orde
 Liander (trafo's, kabelligging) · gezamenlijke netbeheerders via EDSN (gebiedsprofielen), met dank aan de documentatie van [Zenmo](https://github.com/Zenmo/gebiedsprofielen) · Kadaster (BAG) · CBS (buurtgrenzen) · OpenStreetMap-bijdragers (onderstation, kaartondergrond) · KNMI (straling en temperatuur) · Open-Meteo. Details en licenties: [opbouw/BRONNEN.md](opbouw/BRONNEN.md).
 
 Gemaakt door Thomas van Dijk (TNO) en Joep van Genuchten (uuidea) voor een workshop over AI en open energiedata, 1 december 2026.
+
+## Licentie en disclaimer
+
+De code en de eigen inhoud vallen onder de [Apache License 2.0](LICENSE): vrij te gebruiken, aan te passen en te verspreiden, zonder garantie. Uitzonderingen staan in [NOTICE](NOTICE): de skills uit de Energy Agent Harness, de gegevens van derden (zie [opbouw/BRONNEN.md](opbouw/BRONNEN.md)) en het TNO-logo.
+
+Dit is een met AI gegenereerd experiment voor een AI-workshop. Het bevat nadrukkelijk geen door TNO gevalideerde aannames, cijfers, data of oplossingen: [DISCLAIMER.md](DISCLAIMER.md).
